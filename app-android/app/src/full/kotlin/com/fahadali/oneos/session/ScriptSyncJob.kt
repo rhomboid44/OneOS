@@ -57,13 +57,39 @@ object ScriptSyncJob : BackgroundJob<ScriptSyncJob.State>(State(), "oneos-script
 
     fun sourceSpec(ctx: Context): String = "${repo(ctx)}@${branch(ctx)}"
 
-    /** Parses `"owner/repo"` or `"owner/repo@branch"`; returns null if invalid. */
+    /**
+     * Parses `"owner/repo"`, `"owner/repo@branch"`, or a pasted GitHub URL
+     * (e.g. `https://github.com/owner/repo/tree/branch/...`); returns null if invalid.
+     */
     fun parseSource(raw: String): Pair<String, String>? {
-        val s = raw.trim()
+        var s = raw.trim()
         if (s.isEmpty()) return DEFAULT_REPO to DEFAULT_BRANCH
+        s = s.removePrefix("https://github.com/")
+            .removePrefix("http://github.com/")
+            .removePrefix("https://raw.githubusercontent.com/")
+            .removePrefix("http://raw.githubusercontent.com/")
+            .trim('/')
+        // Handle pasted GitHub tree/blob/raw URLs: owner/repo/(tree|blob)/branch/... -> owner/repo@branch
+        val parts = s.split('/')
+        if (parts.size >= 2 && !parts[0].contains('@') && !parts[1].contains('@')) {
+            val owner = parts[0].trim()
+            val repo = parts[1].removeSuffix(".git").trim()
+            val restStart = if (parts.size >= 3 && (parts[2] == "tree" || parts[2] == "blob")) 3 else 2
+            if (parts.size == 2) {
+                s = "$owner/$repo"
+            } else {
+                val branchPart = parts.drop(restStart).joinToString("/")
+                    .replace(Regex("/switcher(/assets(/.*)?)?$"), "")
+                    .trim('/')
+                s = if (branchPart.isNotEmpty()) "$owner/$repo@$branchPart" else "$owner/$repo"
+            }
+        }
         val at = s.indexOf('@')
         val repoPart = (if (at >= 0) s.substring(0, at) else s).trim()
-        val branchPart = (if (at >= 0) s.substring(at + 1) else DEFAULT_BRANCH).trim()
+        val branchPart = (if (at >= 0) s.substring(at + 1) else DEFAULT_BRANCH)
+            .replace(Regex("/switcher(/assets(/.*)?)?$"), "")
+            .trim()
+            .ifEmpty { DEFAULT_BRANCH }
         if (!REPO_RE.matches(repoPart) || ".." in repoPart) return null
         if (!BRANCH_RE.matches(branchPart) || ".." in branchPart || branchPart.startsWith("/") || branchPart.endsWith("/")) return null
         return repoPart to branchPart
@@ -95,11 +121,19 @@ object ScriptSyncJob : BackgroundJob<ScriptSyncJob.State>(State(), "oneos-script
             var updated = 0
             var unchanged = 0
             val changedNames = mutableListOf<String>()
+            val bust = System.currentTimeMillis()
             try {
                 for ((idx, name) in names.withIndex()) {
                     update(State(Phase.SYNCING, done = idx, total = names.size, current = name, updated = updated, unchanged = unchanged))
-                    val url = "https://raw.githubusercontent.com/$repoName/$branchName/switcher/assets/$name"
-                    val bytes = downloadScript(url, name)
+                    val rawUrl = "https://raw.githubusercontent.com/$repoName/$branchName/switcher/assets/$name?t=$bust"
+                    val bytes = try {
+                        downloadScript(rawUrl, "$name ($repoName@$branchName)", "text/plain")
+                    } catch (e: HttpStatusException) {
+                        if (e.code != HttpURLConnection.HTTP_NOT_FOUND) throw e
+                        // Fallback to GitHub Contents API when raw CDN edge caches a stale 404.
+                        val apiUrl = "https://api.github.com/repos/$repoName/contents/switcher/assets/$name?ref=$branchName"
+                        downloadScript(apiUrl, "$name ($repoName@$branchName)", "application/vnd.github.raw+json")
+                    }
                     if (!startsWithShebang(bytes)) {
                         throw IOException("$name from $repoName@$branchName is not a shell script")
                     }
@@ -138,20 +172,23 @@ object ScriptSyncJob : BackgroundJob<ScriptSyncJob.State>(State(), "oneos-script
         }
     }
 
-    private fun downloadScript(urlStr: String, name: String): ByteArray {
+    private class HttpStatusException(val code: Int, message: String) : IOException(message)
+
+    private fun downloadScript(urlStr: String, label: String, accept: String): ByteArray {
         val conn = (URL(urlStr).openConnection() as HttpURLConnection).apply {
             requestMethod = "GET"
             connectTimeout = 15_000
             readTimeout = 20_000
-            instanceFollowRedirects = false
+            instanceFollowRedirects = true
             useCaches = false
             setRequestProperty("Cache-Control", "no-cache")
-            setRequestProperty("Accept", "text/plain")
+            setRequestProperty("Accept", accept)
+            setRequestProperty("User-Agent", "OneOS-ScriptSync")
         }
         try {
             val code = conn.responseCode
             if (code != HttpURLConnection.HTTP_OK) {
-                throw IOException("$name: HTTP $code")
+                throw HttpStatusException(code, "$label: HTTP $code")
             }
             val out = ByteArrayOutputStream()
             val buf = ByteArray(16 * 1024)
@@ -160,12 +197,12 @@ object ScriptSyncJob : BackgroundJob<ScriptSyncJob.State>(State(), "oneos-script
                     val n = input.read(buf)
                     if (n < 0) break
                     if (out.size() + n > MAX_SCRIPT_BYTES) {
-                        throw IOException("$name exceeds 2 MiB limit")
+                        throw IOException("$label exceeds 2 MiB limit")
                     }
                     out.write(buf, 0, n)
                 }
             }
-            if (out.size() == 0) throw IOException("$name is empty")
+            if (out.size() == 0) throw IOException("$label is empty")
             return out.toByteArray()
         } finally {
             conn.disconnect()
