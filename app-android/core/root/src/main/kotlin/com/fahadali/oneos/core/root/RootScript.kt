@@ -176,6 +176,13 @@ object RootScript {
          * Refused while a session runs; the image is never changed.
          */
         DEBLOAT("debloat", Stdin.DATA),
+
+        /**
+         * In-app switcher script sync: updates one plain `.sh` switcher script in `$STAGE/` and refreshes
+         * its hash in `$STAGE/files.sha256` without rebuilding the APK. Refused while a session runs or
+         * for non-`.sh` files; never touches binaries, DEX, or system images.
+         */
+        SYNC_SCRIPT("sync-script", Stdin.DATA),
     }
 
     /**
@@ -197,6 +204,9 @@ object RootScript {
     )
 
     const val RAW_NAME = "system.raw"
+
+    /** Plain POSIX shell switcher scripts eligible for in-app script sync (never binaries, DEX, or APKs). */
+    val HOT_SCRIPTS: Set<String> = SCRIPTS.filter { it.endsWith(".sh") }.toSet()
 
     /** Every name `receive` may get: the image, the scripts and the files of the built-in sets. */
     val RECEIVE_NAMES: Set<String> = (listOf(RAW_NAME) + SCRIPTS + PackageSets.ALL.flatMap { it.names }).toSet()
@@ -285,6 +295,12 @@ object RootScript {
             Verb.BRING_COLLECT, Verb.BRING_CATALOG, Verb.DEBLOAT -> {
                 need(1)
                 arg(0, DEC, "a size")
+            }
+            Verb.SYNC_SCRIPT -> {
+                need(3)
+                args.getOrNull(0)?.let { if (it !in HOT_SCRIPTS) p += "sync-script: '$it' is not a switcher shell script" }
+                arg(1, DEC, "a size")
+                arg(2, HEX64, "a SHA-256")
             }
             Verb.BRING_FORGET, Verb.BRING_ADD -> {
                 need(1)

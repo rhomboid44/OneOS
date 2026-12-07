@@ -478,4 +478,17 @@
     <string name="guest_fp_clear_action">Remove</string>
     <string name="guest_fp_clear_done">Fingerprints added in other systems were removed. Your One UI fingerprints stay.</string>
     <string name="guest_fp_clear_failed">Could not remove them: %1$s</string>
+    <string name="sync_scripts_title">Sync switcher scripts</string>
+    <string name="sync_scripts_summary">Pull the latest switcher scripts from %1$s without rebuilding the app</string>
+    <string name="sync_scripts_running">Syncing switcher scripts…</string>
+    <string name="sync_scripts_progress">Checking %1$d of %2$d (%3$s)…</string>
+    <string name="sync_scripts_busy">OneOS is busy with your phone. Try again in a moment.</string>
+    <string name="sync_scripts_confirm_title">Sync switcher scripts?</string>
+    <string name="sync_scripts_confirm_message">Downloads the latest switcher shell scripts from %1$s, checks their syntax, and updates your staged scripts without rebuilding the app. Your system image and guest data are not touched.</string>
+    <string name="sync_scripts_confirm_run">Sync now</string>
+    <string name="sync_scripts_change_source">Change source</string>
+    <string name="sync_scripts_source_title">Script source</string>
+    <string name="sync_scripts_source_hint">owner/repo@branch (leave blank for default)</string>
+    <string name="sync_scripts_source_saved">Script source set to %1$s</string>
+    <string name="sync_scripts_source_invalid">Enter owner/repo or owner/repo@branch</string>
 </resources>

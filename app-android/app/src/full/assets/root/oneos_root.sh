@@ -3072,6 +3072,54 @@ do_debloat() {
     say "@@OK debloat $n"
 }
 
+# In-app switcher script sync: updates one plain `.sh` switcher script in `$STAGE/`
+# and refreshes its entry in `$STAGE/files.sha256` without rebuilding the APK.
+# Refuses non-`.sh` names, links, missing hash match, non-shebang payloads, or an active session.
+do_sync_script() {
+    [ $# -eq 3 ] || usage "sync-script <name> <bytes> <sha256>"
+    name=$1; size=$2; want=$3
+    case "$name" in
+        ''|.*|*[!A-Za-z0-9._+-]*) usage "sync-script '$name'" ;;
+        *.sh) ;;
+        *) usage "sync-script '$name'" ;;
+    esac
+    in_list "$name" "$SCRIPTS" || refuse "$name is not a switcher script"
+    is_dec "$size" && [ "$size" -gt 0 ] && ge 2097152 "$size" || usage "sync-script size $size"
+    is_hex64 "$want" || usage "sync-script sha256"
+    read_marker || refuse "no system is set up (prepare one first)"
+    if session_starting launch; then refuse "a session is starting or running: return to One UI first"; fi
+    [ -f "$STAGE/files.sha256" ] && mine "$STAGE/files.sha256" || refuse "files.sha256 is missing or not root's"
+    dst="$STAGE/$name"
+    [ ! -L "$dst" ] || refuse "${STAGE#$T}/$name is a link"
+    if [ -f "$dst" ] && mine "$dst" && [ "0$(stat -c %a "$dst")" = "0755" ] && [ "$(sha "$dst")" = "$want" ] &&
+       [ "$(awk -v n="$name" 'NF == 2 && $2 == n { print $1 }' "$STAGE/files.sha256")" = "$want" ]; then
+        head -c "$size" > /dev/null || true
+        say "@@RESULT unchanged $name $want"
+        say "@@OK sync-script $name"
+        return 0
+    fi
+    mkdir_mine "$STAGE/incoming" || die "could not make $STAGE/incoming"
+    part="$STAGE/incoming/$name.part"
+    rm -f "$part"
+    head -c "$size" > "$part" || { rm -f "$part"; die "could not read $name"; }
+    [ "$(stat -c %s "$part")" = "$size" ] || { rm -f "$part"; refuse "$name arrived incomplete"; }
+    [ "$(sha "$part")" = "$want" ] || { rm -f "$part"; refuse "$name did not match its hash"; }
+    case "$(head -n 1 "$part")" in
+        '#!'*) ;;
+        *) rm -f "$part"; refuse "$name is not a shell script" ;;
+    esac
+    own "$part" 0755 || { rm -f "$part"; die "could not set mode on $name"; }
+    mv -f "$part" "$dst" || { rm -f "$part"; die "could not install $name"; }
+    part="$STAGE/files.sha256.tmp"
+    { awk -v n="$name" 'NF == 2 && $2 != n { print }' "$STAGE/files.sha256"
+      printf '%s  %s\n' "$want" "$name"
+    } | LC_ALL=C sort -k2 > "$part" || { rm -f "$part"; die "could not write files.sha256"; }
+    own "$part" 0644 || { rm -f "$part"; die "could not own files.sha256"; }
+    mv -f "$part" "$STAGE/files.sha256" || { rm -f "$part"; die "could not update files.sha256"; }
+    say "@@RESULT synced $name $want"
+    say "@@OK sync-script $name"
+}
+
 # Remove one brought app (idle only): its copy in the stage goes, the way
 # bring-clear removes them (bring_drop: root's own folders only, anything else
 # is left and refused, nothing is followed through a link), and the package is
@@ -3189,13 +3237,13 @@ do_bring_clear() {
 [ -n "$T" ] || [ "$(id -u)" = 0 ] || refuse "not root"
 verb=$1
 case "$verb" in
-    begin|receive|keep-raw|keep-files|table|env|finish|launch|recover|restore|remove|remove-system|reset-data|selfupdate|guest-runtime|guest-module|guest-module-state|bring-collect|bring-clear|bring-forget|bring-catalog|debloat) migrate_legacy stage ;;
+    begin|receive|keep-raw|keep-files|table|env|finish|launch|recover|restore|remove|remove-system|reset-data|selfupdate|guest-runtime|guest-module|guest-module-state|bring-collect|bring-clear|bring-forget|bring-catalog|debloat|sync-script) migrate_legacy stage ;;
     old-list|purge) migrate_legacy copies ;;
 esac
 [ -d "$STAGE" ] && mine "$STAGE" || refuse "$STAGE is not root's folder"
 [ -d "$STAGE/bin" ] && mine "$STAGE/bin" || refuse "$STAGE/bin is not root's folder"
 case "$verb" in
-    begin|receive|keep-raw|keep-files|table|env|finish|launch|recover|restore|remove|remove-system|reset-data|tool-app|purge|selfupdate|guest-module|guest-module-state|bring-collect|bring-clear|bring-forget|bring-catalog|bring-add|debloat|guest-fp-clear) take_lock ;;
+    begin|receive|keep-raw|keep-files|table|env|finish|launch|recover|restore|remove|remove-system|reset-data|tool-app|purge|selfupdate|guest-module|guest-module-state|bring-collect|bring-clear|bring-forget|bring-catalog|bring-add|debloat|sync-script|guest-fp-clear) take_lock ;;
 esac
 [ $# -gt 0 ] && shift
 case "$verb" in
@@ -3227,5 +3275,6 @@ case "$verb" in
     bring-catalog) do_bring_catalog "$@" ;;
     bring-add) do_bring_add "$@" ;;
     debloat) do_debloat "$@" ;;
+    sync-script) do_sync_script "$@" ;;
     *) usage "unknown verb '$verb'" ;;
 esac

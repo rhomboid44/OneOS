@@ -7,7 +7,10 @@ import androidx.preference.PreferenceCategory
 import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.SwitchPreferenceCompat
 import androidx.appcompat.app.AlertDialog
+import android.widget.EditText
+import android.widget.Toast
 import com.fahadali.oneos.session.RemoveJob
+import com.fahadali.oneos.session.ScriptSyncJob
 import com.fahadali.oneos.R
 import com.fahadali.oneos.session.LogJob
 import com.fahadali.oneos.session.SessionPrefs
@@ -20,6 +23,8 @@ class SettingsPreferenceFragment : InsetPreferenceFragment() {
     // Remove OneOS data says while it runs and how it ended (0.4.43, UX audit: no feedback at all before).
     private var unsubscribe: (() -> Unit)? = null
     private var lastRemove: RemoveJob.Phase? = null
+    private var unsubscribeSync: (() -> Unit)? = null
+    private var lastSync: ScriptSyncJob.Phase? = null
     override fun onStart() {
         super.onStart()
         lastRemove = RemoveJob.state.phase
@@ -32,8 +37,22 @@ class SettingsPreferenceFragment : InsetPreferenceFragment() {
                 AlertDialog.Builder(requireContext()).setTitle(R.string.remove_title).setMessage(msg).setPositiveButton(android.R.string.ok, null).show()
             }
         }
+        lastSync = ScriptSyncJob.state.phase
+        unsubscribeSync = ScriptSyncJob.observe { st ->
+            if (!isAdded) return@observe
+            val ended = lastSync == ScriptSyncJob.Phase.SYNCING && (st.phase == ScriptSyncJob.Phase.DONE || st.phase == ScriptSyncJob.Phase.FAILED)
+            lastSync = st.phase
+            onCreatePreferences(null, null)
+            if (ended) st.message?.let { msg ->
+                AlertDialog.Builder(requireContext()).setTitle(R.string.sync_scripts_title).setMessage(msg).setPositiveButton(android.R.string.ok, null).show()
+            }
+        }
     }
-    override fun onStop() { unsubscribe?.invoke(); unsubscribe = null; super.onStop() }
+    override fun onStop() {
+        unsubscribe?.invoke(); unsubscribe = null
+        unsubscribeSync?.invoke(); unsubscribeSync = null
+        super.onStop()
+    }
     override fun onCreatePreferences(state: Bundle?, rootKey: String?) {
         val ctx = preferenceManager.context
         preferenceScreen = preferenceManager.createPreferenceScreen(ctx)
@@ -52,6 +71,53 @@ class SettingsPreferenceFragment : InsetPreferenceFragment() {
         row(setup, R.string.image_title, R.string.advanced_file_summary, OuiIcons.drawable.ic_oui_folder_open, ImageActivity::class.java)
         row(setup, R.string.space_title, R.string.advanced_space_summary, OuiIcons.drawable.ic_oui_manage_storage_outline, OldStagesActivity::class.java)
         row(setup, R.string.prepare_title, R.string.advanced_setup_summary, OuiIcons.drawable.ic_oui_refresh, PrepareActivity::class.java)
+        setup.addDescribedPreference(Preference(ctx).apply {
+            key = "sync_scripts"
+            val ss = ScriptSyncJob.state
+            val spec = ScriptSyncJob.sourceSpec(ctx)
+            setTitle(if (ss.busy) R.string.sync_scripts_running else R.string.sync_scripts_title)
+            summary = when {
+                ss.busy && ss.current != null -> getString(R.string.sync_scripts_progress, ss.done + 1, ss.total.coerceAtLeast(1), ss.current)
+                !ss.busy && ss.message != null -> ss.message
+                else -> getString(R.string.sync_scripts_summary, spec)
+            }
+            isEnabled = !ss.busy
+            setIcon(OuiIcons.drawable.ic_oui_download)
+            setOnPreferenceClickListener {
+                if (!ScriptSyncJob.canStart()) {
+                    Toast.makeText(ctx, R.string.sync_scripts_busy, Toast.LENGTH_LONG).show()
+                } else {
+                    val act = activity ?: return@setOnPreferenceClickListener true
+                    AlertDialog.Builder(act)
+                        .setTitle(R.string.sync_scripts_confirm_title)
+                        .setMessage(getString(R.string.sync_scripts_confirm_message, spec))
+                        .setPositiveButton(R.string.sync_scripts_confirm_run) { _, _ -> ScriptSyncJob.start(act) }
+                        .setNeutralButton(R.string.sync_scripts_change_source) { _, _ ->
+                            val input = EditText(act).apply {
+                                setSingleLine(true)
+                                hint = getString(R.string.sync_scripts_source_hint)
+                                setText(ScriptSyncJob.sourceSpec(act))
+                            }
+                            AlertDialog.Builder(act)
+                                .setTitle(R.string.sync_scripts_source_title)
+                                .setView(input)
+                                .setPositiveButton(android.R.string.ok) { _, _ ->
+                                    if (ScriptSyncJob.setSource(act, input.text.toString())) {
+                                        Toast.makeText(act, getString(R.string.sync_scripts_source_saved, ScriptSyncJob.sourceSpec(act)), Toast.LENGTH_SHORT).show()
+                                        if (isAdded) onCreatePreferences(null, null)
+                                    } else {
+                                        Toast.makeText(act, R.string.sync_scripts_source_invalid, Toast.LENGTH_LONG).show()
+                                    }
+                                }
+                                .setNegativeButton(android.R.string.cancel, null)
+                                .show()
+                        }
+                        .setNegativeButton(android.R.string.cancel, null)
+                        .show()
+                }
+                true
+            }
+        })
         setup.addDescribedPreference(Preference(ctx).apply {
             key = "remove_data"
             val rs = RemoveJob.state
@@ -185,6 +251,7 @@ class SettingsPreferenceFragment : InsetPreferenceFragment() {
     private fun badgeIcons() {
         val ctx = preferenceManager.context
         val icons = mapOf(
+            "sync_scripts" to OuiIcons.drawable.ic_oui_download,
             "setting_download_source" to OuiIcons.drawable.ic_oui_download,
             "remove_data" to OuiIcons.drawable.ic_oui_delete_outline,
             "setting_${R.string.last_title}" to OuiIcons.drawable.ic_oui_time,

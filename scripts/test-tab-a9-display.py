@@ -202,7 +202,10 @@ class TabA9ConfigWiringTest(unittest.TestCase):
         self.assertIn('my_*/media/bootanimation/*bootanimation*.zip', PREP_SRC)
 
     def test_app_version_code_bumped_to_trigger_stage_script_refresh(self):
-        self.assertIn('versionCode = 206', APP_GRADLE_SRC)
+        import re
+        m = re.search(r'versionCode\s*=\s*(\d+)', APP_GRADLE_SRC)
+        self.assertIsNotNone(m)
+        self.assertGreaterEqual(int(m.group(1)), 206)
 
 
 if __name__ == '__main__':
