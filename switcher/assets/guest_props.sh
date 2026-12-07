@@ -633,9 +633,20 @@ add)
     # Both at the density OneOS gives the guest (the UI activator's last choice, data/oneos_auto_density, else One
     # UI's), for the session; One UI has neither, the return drops them. Tablets only for now: ColorOS phones keep
     # their path (oplus_resolution_tables.py). ONEOS_GUEST_OPLUS_DENSITY=0 leaves them out.
+    HOST_TAB_A9=0
+    case "${ONEOS_PROFILE:-}:$(getprop ro.product.model):$(getprop ro.product.device)" in
+        tab-a9:*|*:SM-X115*:*|*:*:gta9) HOST_TAB_A9=1 ;;
+    esac
     if [ "$GUEST_OPLUS" = 1 ] && [ "${ONEOS_GUEST_FORM:-fold}" = tablet ] && [ "${ONEOS_GUEST_OPLUS_DENSITY:-1}" = 1 ]; then
-        od=$(head -n 1 "$STAGE/data/oneos_auto_density" 2>/dev/null)
-        case "$od" in ''|*[!0-9]*) od=$(sed -n 's/^density=\([0-9]*\) .*/\1/p' "$STAGE/host_display" 2>/dev/null) ;; esac
+        if [ "$HOST_TAB_A9" = 1 ]; then
+            case "${ONEOS_GUEST_TAB_A9_DENSITY:-240}" in
+                [0-9]*) od="${ONEOS_GUEST_TAB_A9_DENSITY:-240}"; [ "$od" -ge 120 ] && [ "$od" -le 640 ] || od=240 ;;
+                *) od=240 ;;
+            esac
+        else
+            od=$(head -n 1 "$STAGE/data/oneos_auto_density" 2>/dev/null)
+            case "$od" in ''|*[!0-9]*) od=$(sed -n 's/^density=\([0-9]*\) .*/\1/p' "$STAGE/host_display" 2>/dev/null) ;; esac
+        fi
         case "$od" in
             ''|*[!0-9]*) echo "guest_props: OPPO default densities left unset (no density from the activator or One UI)" ;;
             *)
@@ -648,6 +659,20 @@ add)
                     echo "guest_props: ro.oplus.density.qhd_default and .fhd_default = $od for the session (OPPO's screens at the guest's density, not 640/480)"
                 fi ;;
         esac
+        # Phone OxygenOS/ColorOS images (e.g. oxygenos16-cph2745) carry phone screenzoom DPI tables
+        # (480/560/640 dpi) and FHD/QHD resolution-switch flags in my_product/build.prop. Dropping them
+        # on Tab A9 prevents SettingsReceiver.restoreScreenZoomSettings and the resolution switcher from
+        # overriding the 800x1340 @ 240 dpi tablet panel with phone DPIs or a 20:9 phone resolution.
+        if [ "$HOST_TAB_A9" = 1 ]; then
+            sed -i \
+                -e '/^ro\.density\.screenzoom/d' \
+                -e '/^ro\.oplus\.density\.screenzoom/d' \
+                -e '/^ro\.oplus\.display\.wm_size_resolution_switch_support=/d' \
+                -e '/^ro\.oplus\.resolution\.switch\.support=/d' \
+                -e '/^ro\.oplus\.display\.resolution\.switch=/d' \
+                -e '/^persist\.sys\.oplus\.display\.density=/d' "$NEW"
+            echo "guest_props: stripped phone OxygenOS screenzoom/resolution-switch props for Tab A9"
+        fi
     fi
     # ColorOS's records of its last boot's kind, when One UI's own property store holds one
     # (owner's Fold, 11-10: persist.sys.oplus.my_carrier.data_utc_backup with a date of August,
@@ -1013,13 +1038,25 @@ add)
     # 4933a41d), and below QHD+ an Ultra's rect was 3/4 size (695,0:747,96).
     # ONEOS_GUEST_INNER_HOLE=image keeps the image's value here too.
     if [ "${ONEOS_GUEST_FORM:-fold}" != fold ] && [ "${ONEOS_GUEST_INNER_HOLE:-none}" = none ] &&
-        grep -q '^ro\.oplus\.display\.screenhole\.positon=' "$NEW"; then
-        h=$(cat "$STAGE/host_screenhole" 2>/dev/null) what="this phone's camera hole"
-        echo "$h" | grep -qx '[0-9]\{1,5\},[0-9]\{1,5\}:[0-9]\{1,5\},[0-9]\{1,5\}' ||
-            { h="0,0:0,0"; what="no hole, this phone's was not read"; }
-        was=$(sed -n 's/^ro\.oplus\.display\.screenhole\.positon=//p' "$NEW" | tail -n 1)
-        sed -i "s/^ro\.oplus\.display\.screenhole\.positon=.*/ro.oplus.display.screenhole.positon=$h/" "$NEW" &&
-            echo "guest_props: ro.oplus.display.screenhole.positon=$h for the session ($what; the image's: $was)"
+        { grep -q '^ro\.oplus\.display\.screenhole\.positon=' "$NEW" || [ "$HOST_TAB_A9" = 1 ] || [ -f "$STAGE/host_no_cutout" ]; }; then
+        if [ "$HOST_TAB_A9" = 1 ] || [ -f "$STAGE/host_no_cutout" ]; then
+            h="0,0:0,0"; what="cutout-free tablet panel"
+        else
+            h=$(cat "$STAGE/host_screenhole" 2>/dev/null) what="this phone's camera hole"
+            echo "$h" | grep -qx '[0-9]\{1,5\},[0-9]\{1,5\}:[0-9]\{1,5\},[0-9]\{1,5\}' ||
+                { h="0,0:0,0"; what="no hole, this phone's was not read"; }
+        fi
+        if grep -q '^ro\.oplus\.display\.screenhole\.positon=' "$NEW"; then
+            was=$(sed -n 's/^ro\.oplus\.display\.screenhole\.positon=//p' "$NEW" | tail -n 1)
+            sed -i "s/^ro\.oplus\.display\.screenhole\.positon=.*/ro.oplus.display.screenhole.positon=$h/" "$NEW" &&
+                echo "guest_props: ro.oplus.display.screenhole.positon=$h for the session ($what; the image's: $was)"
+        elif [ "$GUEST_OPLUS" = 1 ] && ! grep -qxF "ro.oplus.display.screenhole.positon" "$HOST"; then
+            echo "ro.oplus.display.screenhole.positon=$h" >> "$NEW" &&
+                echo "guest_props: ro.oplus.display.screenhole.positon=$h added for the session ($what)"
+        fi
+        if { [ "$HOST_TAB_A9" = 1 ] || [ -f "$STAGE/host_no_cutout" ]; } && grep -q '^ro\.oplus\.display\.screenhole\.position=' "$NEW"; then
+            sed -i "s/^ro\.oplus\.display\.screenhole\.position=.*/ro.oplus.display.screenhole.position=$h/" "$NEW"
+        fi
     fi
     # Bar-phone ColorOS app-open / recents corner radius (SmoothCornerV2):
     # OplusLauncher (vq5.e) multiplies ro.oplus.display.rc.size by 1.25f at
@@ -1050,7 +1087,7 @@ add)
     # layer, apps rounding to the display's radius showed grey corners; on the A36 PixelOS's composer
     # takes the layer (composition DISPLAY_DECORATION, no GPU composition, live 11-22).
     case "$(getprop ro.product.model)" in
-        SM-A*|SM-M*|SM-X51*)
+        SM-A*|SM-M*|SM-X51*|SM-X115*)
             if [ -f "$STAGE/oem/overlay/OneOSPixelCorners.apk" ] && [ "${ONEOS_GUEST_SCREEN_DECOR:-}" != 0 ]; then
                 echo "guest_props: screen decorations kept on (PixelOS's corners at this phone's radius)"
             elif [ "${ONEOS_GUEST_SCREEN_DECOR:-0}" != 1 ]; then
@@ -1250,6 +1287,31 @@ add)
                    echo "guest_props: HyperOS base density left at One UI's $ld (the guest at $pw px, $pws)"
                fi ;;
         esac
+    fi
+    # Galaxy Tab A9 LTE (SM-X115 / gta9, 800x1340 8.7" 16:10 panel): enforce native 240 dpi
+    # for the session so phone guest images (e.g. OxygenOS 16) do not inherit a phone density
+    # (480/560 dpi) and scale up to ~70% fit. Original host values are recorded in $OVR (and
+    # non-host props go into $NEW so the batch write journals them in $ADDED for clean return).
+    if [ "$HOST_TAB_A9" = 1 ] && [ "${ONEOS_GUEST_TAB_A9_DENSITY:-1}" != 0 ]; then
+        a9d=240
+        case "${ONEOS_GUEST_TAB_A9_DENSITY:-}" in
+            [0-9]*) [ "$ONEOS_GUEST_TAB_A9_DENSITY" -ge 120 ] && [ "$ONEOS_GUEST_TAB_A9_DENSITY" -le 640 ] && a9d="$ONEOS_GUEST_TAB_A9_DENSITY" ;;
+        esac
+        for LD in ro.sf.lcd_density ro.sf.init.lcd_density; do
+            sed -i "/^$(echo "$LD" | sed 's/\./\\./g')=/d" "$NEW"
+            ld=$(getprop "$LD")
+            if [ "$ld" = "$a9d" ]; then
+                echo "guest_props: $LD already $a9d for Tab A9"
+            elif [ -n "$ld" ] && grep -qxF "$LD" "$HOST"; then
+                if "$RP" -n "$LD" "$a9d" 2>/dev/null; then
+                    echo "$LD=$ld" >> "$OVR"
+                    echo "guest_props: $LD=$a9d for the session (Tab A9 native 800x1340 panel; One UI's: $ld)"
+                fi
+            elif ! grep -qxF "$LD" "$HOST"; then
+                echo "$LD=$a9d" >> "$NEW"
+                echo "guest_props: $LD=$a9d queued for the session (Tab A9 native 800x1340 panel)"
+            fi
+        done
     fi
     # HyperOS's rust runtime (its launcher among the packages): the image's
     # init.hyos_spawner.rc sets rust.runtime_version when zygote runs and

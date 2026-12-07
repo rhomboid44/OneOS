@@ -343,4 +343,27 @@ class CompatEvaluatorTest {
             assertEquals(ids.size, ids.toSet().size)
         }
     }
+
+    @Test
+    fun galaxyTabA9OnOneUi8IsInScopeForOxygen16() {
+        val oxygen = Images.byId(Images.ID_OXYGEN16)!!
+        for (oneUi in listOf("80000", "80500")) {
+            val facts = Fixtures.facts(
+                model = "SM-X115", device = "gta9",
+                soc = SocProps(manufacturer = "Mediatek", model = "MT8781V/CA", platform = "mt6789"),
+                oneUi = oneUi, sdk = 36,
+                storage = StorageInfo(100_000_000_000, 128_000_000_000),
+                panels = listOf(Panel(0, "Built-in Screen", 800, 1340, 179f, 179f)),
+                hinge = false, inputs = listOf("sec_touchscreen"),
+            ).copy(androidRelease = "16")
+            assertEquals(Profiles.TAB_A9, Profiles.resolve(facts).profile)
+            assertEquals("tablet", SessionEnv.values(Profiles.TAB_A9)["ONEOS_GUEST_FORM"])
+            val report = eval(facts)
+            assertEquals(0, report.count(Level.BLOCK))
+            assertNull(oneUi, report.find(CompatEvaluator.ID_OUT_OF_SCOPE))
+            assertNull(oneUi, report.find("oneui-unseen"))
+            assertNull(oneUi, report.find(CompatEvaluator.ID_ANDROID_DIFFERS))
+            assertTrue(oneUi, report.find(CompatEvaluator.ID_ANDROID_MATCHES)!!.detail.startsWith(oxygen.label))
+        }
+    }
 }

@@ -366,6 +366,8 @@ class ProfilesTest {
                 Profiles.TAB_S11_ULTRA,
                 // 0.5.57: the Galaxy Tab S11 Ultra 5G (findings of 2026-12-01).
                 Profiles.TAB_S11_ULTRA_5G,
+                // Galaxy Tab A9 LTE (SM-X115, gta9, MT8781V/CA, One UI 8 / SDK 36).
+                Profiles.TAB_A9,
                 // 0.5.51: the au Galaxy S25 (SCG31).
                 Profiles.S_8750_JP,
                 // 0.5.57: the au S22 (SCG13), the docomo S22 (SC-51C) and S22 Ultra (SC-52C).
@@ -385,7 +387,7 @@ class ProfilesTest {
         // 0.4.67: the phones still on One UI 8 take OxygenOS 16 only, untested, as bar phones.
         for (p in listOf(Profiles.A06, Profiles.A07_5G, Profiles.A24, Profiles.A25, Profiles.A33, Profiles.A53, Profiles.E55,
                 Profiles.S_FE_9925, Profiles.S_FE_8450, Profiles.S_PLUS_9925, Profiles.S_ULTRA_9925, Profiles.S_ULTRA_8450, Profiles.S_8450, Profiles.M55S, Profiles.S_ULTRA_8450_JP,
-                Profiles.S_9925, Profiles.A16_MTK, Profiles.A15_5G, Profiles.S_8450_JP, Profiles.S_8450_DCM, Profiles.S_ULTRA_8450_DCM)) {
+                Profiles.S_9925, Profiles.A16_MTK, Profiles.A15_5G, Profiles.S_8450_JP, Profiles.S_8450_DCM, Profiles.S_ULTRA_8450_DCM, Profiles.TAB_A9)) {
             assertEquals(p.id, listOf(ImageChoice(Images.ID_OXYGEN16, PackageSets.ID_OXYGEN16, tested = false)), p.choices)
             assertEquals(p.id, FormFactor.BAR, p.form)
         }
@@ -516,7 +518,20 @@ class ProfilesTest {
         assertEquals(listOf(Profiles.TAB_S11_ULTRA.choices, Profiles.TAB_S11_ULTRA.notes), listOf(Profiles.TAB_S11_ULTRA_5G.choices, Profiles.TAB_S11_ULTRA_5G.notes))
         assertTrue(Profiles.TAB_S11_ULTRA_5G in Profiles.TABLETS)
         assertEquals(listOf(Profiles.TAB_S11.choices, Profiles.TAB_S11.notes), listOf(Profiles.TAB_S11_ULTRA.choices, Profiles.TAB_S11_ULTRA.notes))
-        for (t in Profiles.TABLETS) assertEquals(t.id, listOf(Images.ID_OXYGEN17_PAD, Images.ID_ONEUI95), t.choices.map { it.imageId })
+        // Galaxy Tab A9 LTE (SM-X115, gta9, MT8781V/CA): One UI 8 (SDK 36), OxygenOS 16 only, tablet form factor.
+        assertEquals(Profiles.TAB_A9, Profiles.resolve("SM-X115", "gta9", "MT8781V/CA").profile)
+        assertEquals(Profiles.TAB_A9, Profiles.resolve("SM-X115B", "gta9", "MT8781V/CA").profile)
+        assertNull(Profiles.resolve("SM-X115", "gta9wifi", "MT8781V/CA").profile)
+        assertNull(Profiles.resolve("SM-X115", "gta9", "MT6789").profile)
+        assertEquals(listOf("tab-a9", "Galaxy Tab A9", FormFactor.BAR), listOf(Profiles.TAB_A9.id, Profiles.TAB_A9.label, Profiles.TAB_A9.form))
+        assertEquals(listOf(Profiles.ID_NOTE_TABLET, Profiles.ID_NOTE_MEDIATEK), Profiles.TAB_A9.notes.map { it.id })
+        assertEquals(DisplayProfile(widthPx = 800, heightPx = 1340, densityDpi = 240, hasCutout = false), Profiles.TAB_A9.display)
+        assertNull(Profiles.A07.display)
+        assertTrue(Profiles.TAB_A9 in Profiles.TABLETS)
+        for (t in Profiles.TABLETS) {
+            val expected = if (t.id == Profiles.ID_TAB_A9) listOf(Images.ID_OXYGEN16) else listOf(Images.ID_OXYGEN17_PAD, Images.ID_ONEUI95)
+            assertEquals(t.id, expected, t.choices.map { it.imageId })
+        }
         // Owner (2026-11-25): the tablet system and One UI 9.5 only.
         assertEquals(
             listOf(

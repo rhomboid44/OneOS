@@ -704,6 +704,8 @@ fi
 # model cases runs only here.
 HOST_TAB_S9_FE=0
 case "${ONEOS_PROFILE:-}:$(getprop ro.product.model)" in tab-s9-fe:*|tab-s9-fe-5g:*|*:SM-X51*) HOST_TAB_S9_FE=1 ;; esac
+HOST_TAB_A9=0
+case "${ONEOS_PROFILE:-}:$(getprop ro.product.model):$(getprop ro.product.device)" in tab-a9:*|*:SM-X115*:*|*:*:gta9) HOST_TAB_A9=1 ;; esac
 rm -f "$STAGE/host_statusbar" "$STAGE/host_no_cutout"
 if [ "$(printf '%s\n' "$HLINE" | grep -c .)" = 1 ]; then
     cut_after "$HLINE" 'cutoutSpec={' '}'; HCS=$R
@@ -742,13 +744,20 @@ if [ "$(printf '%s\n' "$HLINE" | grep -c .)" = 1 ]; then
     # the guest's 695,0:746,96 for One UI's 686,0:754,128).
     HMP=$(printf '%s\n' "$HOLES" | sed -n 's/^main //p' | head -n 1)
     echo "preflight: display hmp done $(date +%T)"
-    if [ -n "$HCS$HSB$HRC" ]; then
+    HOST_NO_CUTOUT_TABLET=0
+    if [ "$HOST_TAB_A9" = 1 ] || [ "$HOST_TAB_S9_FE" = 1 ]; then
+        HOST_NO_CUTOUT_TABLET=1
+    elif [ "${ONEOS_GUEST_FORM:-fold}" = tablet ] && [ -z "$HOLES" ] && [ -z "$HCS" ]; then
+        HOST_NO_CUTOUT_TABLET=1
+    fi
+    if [ "$HOST_TAB_A9" = 1 ] || { [ "$HOST_NO_CUTOUT_TABLET" = 1 ] && [ -z "$HOLES" ] && [ -z "$HCS" ]; }; then
+        if [ -n "$HSB" ]; then echo "height=$HSB" > "$STAGE/host_no_cutout"; else : > "$STAGE/host_no_cutout"; fi
+        echo "Host status bar: cutout-free tablet panel (cutout '${HCS:-none}', host statusbar ${HSB:-not read} px); clearing guest phone cutout"
+    elif [ -n "$HCS$HSB$HRC" ]; then
         { echo "spec=$HCS"; echo "height=$HSB"; echo "radius=$HRC"
           [ -n "$HMP" ] && printf '%s\n' "$HMP" | awk -F'|' '{ split($1, f, " "); print "hole=" f[4]; print "rect_px=" $2; print "hole_px=" $3 }'
         } > "$STAGE/host_statusbar"
         echo "Host status bar: cutout '${HCS:-none}', height ${HSB:-not read} px, corner radius ${HRC:-not read} px on the $HPW px panel; $(grep -E '^(hole|rect_px|hole_px)=' "$STAGE/host_statusbar" | tr '\n' ' ')"
-    elif [ "$HOST_TAB_S9_FE" = 1 ] && [ -z "$HOLES" ] && [ -z "$HCS" ]; then
-        : > "$STAGE/host_no_cutout"
     fi
 fi
 echo "preflight: display statusbar block done $(date +%T)"
@@ -828,6 +837,13 @@ case "$HUD:$MDW:$MPW:$H0W" in
        fi ;;
 esac
 echo "preflight: display scale done $(date +%T)"
+if [ "$HOST_TAB_A9" = 1 ]; then
+    [ -s "$STAGE/host_panel_size" ] || echo "800 1340" > "$STAGE/host_panel_size"
+    [ -s "$STAGE/host_display" ] || echo "density=240 width=800 physical=800" > "$STAGE/host_display"
+    [ -f "$STAGE/host_no_cutout" ] || { if [ -n "$HSB" ]; then echo "height=$HSB" > "$STAGE/host_no_cutout"; else : > "$STAGE/host_no_cutout"; fi; }
+    rm -f "$STAGE/host_statusbar"
+    echo "Host display (Tab A9): panel $(cat "$STAGE/host_panel_size" 2>/dev/null | tr ' ' 'x') @ 240 dpi, cutout-free tablet panel"
+fi
 # The main panel's installOrientation (0..3, multiples of 90 deg), for guest_props.sh:
 # tablets such as the Galaxy Tab S12 Ultra (SM-X940, MT6993) expose a landscape HWC
 # mode (2960x1848) with a portrait touchscreen (1848x2960) and host SurfaceFlinger
@@ -2697,6 +2713,7 @@ if [ "${ONEOS_PROFILE:-}" = f8 ] && grep -q '^  "image": "infinityx41-findx9u",$
 fi
 GUEST_POSTURE_LIVE=0; [ "${ONEOS_GUEST_POSTURE:-$POSTURE_DEFAULT}" = live ] && GUEST_POSTURE_LIVE=1
 GUEST_FOLD_FORM=0; [ "${ONEOS_GUEST_FORM:-fold}" = fold ] && GUEST_FOLD_FORM=1
+GUEST_TAB_A9=$HOST_TAB_A9
 HOST_WIFI_ONLY=0
 if [ "$(getprop ro.radio.noril)" = yes ] || [ "$(getprop ro.radio.noril)" = true ] || [ "$(getprop ro.radio.noril)" = 1 ] || \
    [ "$(getprop ro.carrier)" = wifi-only ]; then
@@ -2767,9 +2784,12 @@ for f in "$ST"/OneOS*; do
     case "$a" in
         "fabricate "*)
             set -f; set -- $a; set +f
-            [ $# -ge 8 ] || continue
-            h="$1 $2 $3 $4 $5 $6 $7"; shift 7
-            ( G /system/bin/cmd overlay $h "$*" >/dev/null 2>&1 && G /system/bin/cmd overlay enable --user 0 "com.android.shell:$n" >/dev/null 2>&1 ) &
+            if [ $# -eq 7 ] && [ "$7" = string ]; then
+                ( G /system/bin/cmd overlay "$1" "$2" "$3" "$4" "$5" "$6" "$7" "" >/dev/null 2>&1 && G /system/bin/cmd overlay enable --user 0 "com.android.shell:$n" >/dev/null 2>&1 ) &
+            elif [ $# -ge 8 ]; then
+                h="$1 $2 $3 $4 $5 $6 $7"; shift 7
+                ( G /system/bin/cmd overlay $h "$*" >/dev/null 2>&1 && G /system/bin/cmd overlay enable --user 0 "com.android.shell:$n" >/dev/null 2>&1 ) &
+            fi
             ;;
         "$n "*)
             set -f; set -- $a; set +f
@@ -3533,6 +3553,80 @@ while true; do
                     echo \"[UI Activator] fold line: display_features \$CF -> \$($BB nsenter -t \$PID -m /system/bin/sh /data/oneos_genv.sh /system/bin/settings get global display_features 2>/dev/null)\"
                 else
                     echo \"[UI Activator] density and fold line: inner panel \$IN not found in dumpsys display, left alone\"
+                fi
+            elif [ $GUEST_TAB_A9 = 1 ]; then
+                # Galaxy Tab A9 LTE (SM-X115 / gta9): 8.7-inch 16:10 LCD panel (800x1340 @ 240 dpi, no cutout).
+                # Phone guest images (e.g. OxygenOS 16) otherwise inherit a 20:9 aspect ratio / phone DPI.
+                # Match official Galaxy Tab ColorOS/OxygenOS Display size handling (display_density_index_manual
+                # from settingslib's table around base density) so SettingsReceiver does not revert DPI on boot.
+                TAB_DENS_CHG=0
+                WSZ=\$($BB nsenter -t \$PID -m /system/bin/sh /data/oneos_genv.sh /system/bin/wm size -d 0 2>/dev/null)
+                PSZ=\$(printf '%s\\n' \"\$WSZ\" | sed -n 's/^Physical size: \\([0-9]*x[0-9]*\\)\$/\\1/p' | head -n 1)
+                OSZ=\$(printf '%s\\n' \"\$WSZ\" | sed -n 's/^Override size: \\([0-9]*x[0-9]*\\)\$/\\1/p' | head -n 1)
+                if [ \"\$PSZ\" = 800x1340 ] || [ \"\$PSZ\" = 1340x800 ]; then
+                    if [ -n \"\$OSZ\" ]; then
+                        $BB nsenter -t \$PID -m /system/bin/sh /data/oneos_genv.sh /system/bin/wm size reset -d 0 >/dev/null 2>&1
+                        TAB_DENS_CHG=1
+                    fi
+                elif [ \"\$OSZ\" != 800x1340 ]; then
+                    $BB nsenter -t \$PID -m /system/bin/sh /data/oneos_genv.sh /system/bin/wm size 800x1340 -d 0 >/dev/null 2>&1
+                    TAB_DENS_CHG=1
+                fi
+                GW=\${PSZ%x*}; GH=\${PSZ#*x}
+                case \"\$GW:\$GH\" in *[!0-9:]*|:*|*:) GW=800; GH=1340 ;; esac
+                [ -L $STAGE/data/oneos_guest_width ] || echo \$GW > $STAGE/data/oneos_guest_width
+                echo \"[UI Activator] Tab A9 display size: physical=\${PSZ:-?} override=\${OSZ:-none} -> \$($BB nsenter -t \$PID -m /system/bin/sh /data/oneos_genv.sh /system/bin/wm size -d 0 2>&1 | tr '\n' ' ')\"
+                D=\"${ONEOS_GUEST_TAB_A9_DENSITY:-240}\"
+                case \"\$D\" in ''|*[!0-9]*) D=240 ;; *) [ \$D -ge 120 ] && [ \$D -le 640 ] || D=240 ;; esac
+                CUR=\$($BB nsenter -t \$PID -m /system/bin/sh /data/oneos_genv.sh /system/bin/settings get secure display_density_forced 2>/dev/null)
+                AUTO=\$(cat $STAGE/data/oneos_auto_density 2>/dev/null)
+                if [ -L $STAGE/data/oneos_auto_density ] || [ -L $STAGE/data/oneos_auto_density_index ]; then
+                    echo \"[UI Activator] Tab A9 density: data/oneos_auto_density(_index) is a link; left as it is\"
+                elif [ $GUEST_OPLUS = 1 ]; then
+                    BD=\$($BB nsenter -t \$PID -m /system/bin/sh /data/oneos_genv.sh /system/bin/wm density -d 0 2>/dev/null | sed -n 's/^Physical density: \\([0-9]*\\)\$/\\1/p' | head -n 1)
+                    MAN=\$($BB nsenter -t \$PID -m /system/bin/sh /data/oneos_genv.sh /system/bin/settings get system display_density_index_manual 2>/dev/null)
+                    case \"\$MAN\" in ''|*[!0-9]*) MAN= ;; esac
+                    MARK=\$(cat $STAGE/data/oneos_auto_density_index 2>/dev/null)
+                    ZL=\$(awk -v b=\"\$BD\" -v w=\"\$GW\" -v h=\"\$GH\" -v d=\"\$D\" 'BEGIN {
+                        if (b !~ /^[0-9]+\$/ || w !~ /^[0-9]+\$/ || h !~ /^[0-9]+\$/ || b + 0 == 0) exit
+                        m = (w + 0 < h + 0) ? w : h
+                        mx = int(160 * m / 320) / b; if (mx > 1.5) mx = 1.5; if (mx < 1) mx = 1
+                        nl = int((mx - 1) / 0.09); if (nl > 3) nl = 3
+                        n = 0; v[n++] = int(b * 0.85 + 0.001); v[0] -= v[0] % 2
+                        v[n++] = b + 0
+                        for (i = 1; i <= nl; i++) { x = int(b * (1 + i * (mx - 1) / nl) + 0.001); v[n++] = x - x % 2 }
+                        k = 0; for (i = 1; i < n; i++) if ((v[i] - d) ^ 2 < (v[k] - d) ^ 2) k = i
+                        s = v[0]; for (i = 1; i < n; i++) s = s \",\" v[i]
+                        print 1, k, v[k], s
+                    }')
+                    DI=\$(echo \"\$ZL\" | cut -d' ' -f1); K=\$(echo \"\$ZL\" | cut -d' ' -f2); VK=\$(echo \"\$ZL\" | cut -d' ' -f3); ZS=\$(echo \"\$ZL\" | cut -d' ' -f4)
+                    EFF=\$CUR; case \"\$EFF\" in ''|null|*[!0-9]*) EFF=\$BD ;; esac
+                    if [ -n \"\$ZL\" ] && [ -n \"\$MAN\" ] && { { [ -n \"\$MARK\" ] && [ \"\$MAN\" != \"\$MARK\" ]; } || { [ -z \"\$MARK\" ] && [ \"\$MAN\" != \"\$DI\" ]; }; }; then
+                        echo \"[UI Activator] Tab A9 density: \$EFF kept (Display size \$MAN of \$ZS chosen in ColorOS; target \$D)\"
+                    else
+                        TD=\$D
+                        if [ -n \"\$VK\" ]; then
+                            DIFF=\$((VK - D)); [ \$DIFF -lt 0 ] && DIFF=\$((-DIFF))
+                            [ \$DIFF -le 24 ] && TD=\$VK
+                        fi
+                        if [ -n \"\$K\" ]; then
+                            $BB nsenter -t \$PID -m /system/bin/sh /data/oneos_genv.sh /system/bin/settings put system display_density_index_manual \$K 2>/dev/null
+                            echo \$K > $STAGE/data/oneos_auto_density_index
+                        fi
+                        echo \$TD > $STAGE/data/oneos_auto_density
+                        if [ \"\$EFF\" != \"\$TD\" ]; then
+                            $BB nsenter -t \$PID -m /system/bin/sh /data/oneos_genv.sh /system/bin/wm density \$TD -d 0 >/dev/null 2>&1
+                            TAB_DENS_CHG=1
+                        fi
+                        echo \"[UI Activator] Tab A9 density: \$TD dpi, Display size \${K:-?} of \${ZS:-?} (base \${BD:-?}, was \${EFF:-unforced}, index \${MAN:-unset}) -> \$($BB nsenter -t \$PID -m /system/bin/sh /data/oneos_genv.sh /system/bin/wm density -d 0 2>&1 | tr '\n' ' ')\"
+                    fi
+                elif [ -n \"\$CUR\" ] && [ \"\$CUR\" != null ] && [ \"\$AUTO\" = \"\$D\" ] && [ \"\$CUR\" != \"\$D\" ]; then
+                    echo \"[UI Activator] Tab A9 density: \$CUR kept (chosen in the guest; native is \$D)\"
+                else
+                    $BB nsenter -t \$PID -m /system/bin/sh /data/oneos_genv.sh /system/bin/wm density \$D -d 0 >/dev/null 2>&1
+                    echo \$D > $STAGE/data/oneos_auto_density
+                    [ \"\$CUR\" = \"\$D\" ] || TAB_DENS_CHG=1
+                    echo \"[UI Activator] Tab A9 density: \$D dpi (native \${GW}x\${GH} panel; was \${CUR:-unforced}) -> \$($BB nsenter -t \$PID -m /system/bin/sh /data/oneos_genv.sh /system/bin/wm density -d 0 2>&1 | tr '\n' ' ')\"
                 fi
             else
                 # A bar phone or flip (ONEOS_GUEST_FORM=phone): One UI's dp scale
@@ -4316,16 +4410,49 @@ while true; do
                 fi
                 echo \"[UI Activator] status bar: One UI's cutout '\${HCS:-none}', as \$CUTU: '\${CUT:-none}', rect '\${CUTR:-none}'; height \${HSB:-?} px\${SBK:+ (\$HSBG px at the \${SBK% *} px the guest runs)}, corner radius \${HRCG:-?} px (One UI \${HRC:-?} px on the panel); overlays on:\${ON:- none}\${DIMS:+ (not made:\$DIMS)}\"
             elif [ \"${ONEOS_GUEST_HOST_CUTOUT:-1}\" = 1 ] && [ -f $STAGE/host_no_cutout ] && [ ! -L $STAGE/host_no_cutout ]; then
-                # Single internal panel with no cutout (e.g. Tab S9 FE, camera in the bezel): override the
-                # phone image's display cutout so it does not reserve a phantom notch at the top of the screen.
-                NCON=''
-                gxo fabricate --target android --name OneOSCutout android:string/config_mainBuiltInDisplayCutout string ' ' &&
+                # Single internal panel with no cutout (e.g. Tab A9, Tab S9 FE, camera in the bezel): override the
+                # phone image's display cutout with an empty string (DisplayCutout.NO_CUTOUT) so it does not reserve
+                # a phantom punch-hole notch at the top of the screen, set a bezel-free tablet status bar height
+                # (instead of the phone ROM's ~132-156 px punch-hole bar), and disable any cutout emulation overlays.
+                PRE_NC=\$(timeout 20 $BB nsenter -t \$PID -m /system/bin/sh /data/oneos_genv.sh /system/bin/cmd overlay list --user 0 2>/dev/null)
+                NCON=''; NCOFF=''; NCCHG=0; TSBH=''
+                gxo fabricate --target android --name OneOSCutout android:string/config_mainBuiltInDisplayCutout string \"\" &&
                     gxo enable --user 0 com.android.shell:OneOSCutout && NCON=\"\$NCON OneOSCutout\"
-                gxo fabricate --target android --name OneOSCutoutRect android:string/config_mainBuiltInDisplayCutoutRectApproximation string ' ' &&
+                gxo fabricate --target android --name OneOSCutoutRect android:string/config_mainBuiltInDisplayCutoutRectApproximation string \"\" &&
                     gxo enable --user 0 com.android.shell:OneOSCutoutRect && NCON=\"\$NCON OneOSCutoutRect\"
                 gxo fabricate --target android --name OneOSCutoutFill android:bool/config_fillMainBuiltInDisplayCutout 0x12 0x0 &&
                     gxo enable --user 0 com.android.shell:OneOSCutoutFill && NCON=\"\$NCON OneOSCutoutFill\"
-                echo \"[UI Activator] status bar: host panel has no cutout; cleared guest cutout overlays on:\${NCON:- none}\"
+                if [ -f $STAGE/data/oneos_overlay_dimen.dex ]; then
+                    HSB_NC=\$(sed -n 's/^height=//p' $STAGE/host_no_cutout 2>/dev/null | head -n 1)
+                    GDN=\$($BB nsenter -t \$PID -m /system/bin/sh /data/oneos_genv.sh /system/bin/wm density -d 0 2>/dev/null | sed -n 's/^[A-Za-z]* density: \\([0-9]*\\)\$/\\1/p' | tail -n 1)
+                    case \"\$GDN\" in ''|*[!0-9]*) GDN=240 ;; esac
+                    case \"\$HSB_NC\" in
+                        ''|*[!0-9]*) ;;
+                        *) [ \$HSB_NC -ge 20 ] && [ \$HSB_NC -le 72 ] && TSBH=\$HSB_NC ;;
+                    esac
+                    [ -n \"\$TSBH\" ] || TSBH=\$(awk -v d=\"\$GDN\" 'BEGIN { printf \"%d\", int(24 * d / 160 + 0.5) }')
+                    r=\$(gdim OneOSStatusBarHeight android android:dimen/status_bar_height=\$TSBH android:dimen/status_bar_height_default=\$TSBH android:dimen/status_bar_height_portrait=\$TSBH android:dimen/status_bar_height_landscape=\$TSBH)
+                    case \"\$r\" in
+                        registered*) ;;
+                        *) r=\$(gdim OneOSStatusBarHeight android android:dimen/status_bar_height_default=\$TSBH android:dimen/status_bar_height_portrait=\$TSBH) ;;
+                    esac
+                    case \"\$r\" in
+                        registered*) gxo enable --user 0 com.android.shell:OneOSStatusBarHeight && NCON=\"\$NCON OneOSStatusBarHeight\" ;;
+                    esac
+                fi
+                for o in \$NCON; do
+                    printf '%s\\n' \"\$PRE_NC\" | grep -q -x -F \"[x] com.android.shell:\$o\" || NCCHG=1
+                done
+                for eo in \$(printf '%s\\n' \"\$PRE_NC\" | sed -n 's/^.*\\[x\\] \\(com\\.android\\.internal\\.display\\.cutout\\.emulation\\.[A-Za-z0-9._-]*\\)\$/\\1/p' | sort -u); do
+                    gxo disable --user 0 \"\$eo\" && NCOFF=\"\$NCOFF \$eo\" && NCCHG=1
+                done
+                for po in OneOSStatusBarTop OneOSCornerPadding OneOSNtStatusBar OneOSIslandCenter; do
+                    if printf '%s\\n' \"\$PRE_NC\" | grep -q -x -F \"[x] com.android.shell:\$po\"; then
+                        gxo disable --user 0 \"com.android.shell:\$po\" && NCOFF=\"\$NCOFF \$po\" && NCCHG=1
+                    fi
+                done
+                [ \$NCCHG = 1 ] && SUIR=\"\$SUIR cutout-free tablet status bar;\"
+                echo \"[UI Activator] status bar: host panel has no cutout (height \${TSBH:-default} px); overlays on:\${NCON:- none}; disabled:\${NCOFF:- none}\"
             else
                 # No host cutout this session (ONEOS_GUEST_HOST_CUTOUT=0, or a
                 # phone with two panels): an earlier session's overlays go off.
@@ -4431,21 +4558,6 @@ while true; do
                     fi
                 fi
             fi
-            if [ -n \"\$SUIR\" ]; then
-                sp=\$(timeout 10 $BB nsenter -t \$PID -m /system/bin/pidof com.android.systemui 2>/dev/null)
-                case \"\$sp\" in ''|*[!0-9\ ]*) ;; *) kill \$sp 2>/dev/null && echo \"[UI Activator] SystemUI restarted for:\$SUIR\" ;; esac
-            fi
-            if [ -n \"\$CRAD\" ]; then
-                r=\$(gdim OneOSCornerRadius android android:dimen/rounded_corner_radius=\$CRAD android:dimen/rounded_corner_radius_top=\$CRAD android:dimen/rounded_corner_radius_bottom=\$CRAD)
-                case \"\$r\" in
-                    registered*) if gxo enable --user 0 com.android.shell:OneOSCornerRadius; then
-                                     echo \"[UI Activator] corner radius: this phone's \$CRAD px for the guest's windows (overlay OneOSCornerRadius on)\"
-                                 else
-                                     echo \"[UI Activator] corner radius: !!! OneOSCornerRadius (\$CRAD px) registered but not enabled\"
-                                 fi ;;
-                    *) echo \"[UI Activator] corner radius: !!! not made (\$CRAD px): \${r:-no answer}\" ;;
-                esac
-            fi
             # OxygenOS's status bar on another phone's panel, the second way (0.4.90).
             # Its SystemUI takes the width it sorts the camera hole by from the
             # framework's resource itself, not from DisplayManager (\"ScreenSizeHelper-->
@@ -4457,15 +4569,20 @@ while true; do
             # 1272 ... HOLE_LEFT_TYPE\" (Galaxy A35 b06d044f: the clock 607 px in,
             # right of a centred camera; HOLE_RIGHT_TYPE on the 1440 px Ultras).
             # The resource gets the size the guest runs its display at, as two
-            # fabricated overlays like the cutout's; later sessions start with them.
+            # fabricated overlays like the cutout's; placed before the SystemUI
+            # restart below so SystemUI picks up the new stable size in the same
+            # session as well as subsequent boots.
             # Only where the image sets one (ColorOS has none and goes by its
-            # display), bar phones only (a fold has two panels, one such size).
+            # display), bar phones / single-panel tablets only (a fold has two panels).
             # ONEOS_GUEST_STABLE_SIZE=0 leaves it and turns the overlays off.
             if [ $GUEST_OPLUS = 1 ] && [ $GUEST_AOSP_SYSUI = 0 ] && [ $GUEST_FOLD_FORM = 0 ]; then
                 gsd() { timeout 20 $BB nsenter -t \$PID -m /system/bin/sh /data/oneos_genv.sh /system/bin/cmd overlay lookup android android:integer/config_stableDeviceDisplay\$1 2>/dev/null | tr -d '\r' | head -n 1; }
                 if [ \"${ONEOS_GUEST_STABLE_SIZE:-1}\" = 1 ]; then
                     SDW=\$(gsd Width)
-                    SDS=\$($BB nsenter -t \$PID -m /system/bin/sh /data/oneos_genv.sh /system/bin/wm size -d 0 2>/dev/null | sed -n 's/^Physical size: \([0-9]*\)x\([0-9]*\)$/\1 \2/p' | head -n 1)
+                    SDS=\$($BB nsenter -t \$PID -m /system/bin/sh /data/oneos_genv.sh /system/bin/wm size -d 0 2>/dev/null | sed -n 's/^Physical size: \\([0-9]*\\)x\\([0-9]*\\)\$/\\1 \\2/p' | head -n 1)
+                    if [ $GUEST_TAB_A9 = 1 ]; then
+                        case \"\$SDS\" in '800 1340'|'1340 800') ;; *) SDS='800 1340' ;; esac
+                    fi
                     SGW=\${SDS% *}; SGH=\${SDS#* }
                     SDNEED=0
                     # No answer from the lookup on an OxygenOS image: its resource is
@@ -4483,6 +4600,11 @@ while true; do
                             gxo enable --user 0 com.android.shell:OneOSStableWidth && SDON=\"\$SDON OneOSStableWidth\"
                         gxo fabricate --target android --name OneOSStableHeight android:integer/config_stableDeviceDisplayHeight 0x10 \$(printf '0x%x' \$SGH) &&
                             gxo enable --user 0 com.android.shell:OneOSStableHeight && SDON=\"\$SDON OneOSStableHeight\"
+                        SDCHG=0
+                        for o in \$SDON; do
+                            case \" \$OVL_PRE \" in *\" \$o \"*) ;; *) SDCHG=1 ;; esac
+                        done
+                        [ \$SDCHG = 1 ] && SUIR=\"\$SUIR stable display size (\${SGW}x\${SGH});\"
                         echo \"[UI Activator] stable display size: the image's resource said \${SDW:-nothing (not read)} px wide, the guest's display is \${SGW}x\${SGH}; overlays on:\${SDON:- none}; now \$(gsd Width) x \$(gsd Height)\"
                     elif [ \"\$SDW\" = \"\$SGW\" ]; then
                         echo \"[UI Activator] stable display size: \$SDW px wide already, the guest's display (\${SGW}x\${SGH})\"
@@ -4491,11 +4613,30 @@ while true; do
                     fi
                 else
                     SDOFF=''
-                    for o in \$(timeout 20 $BB nsenter -t \$PID -m /system/bin/sh /data/oneos_genv.sh /system/bin/cmd overlay list --user 0 2>/dev/null | sed -n 's/^.*\\[x\\] com\\.android\\.shell:\\(OneOSStable[A-Za-z]*\\)$/\\1/p'); do
+                    for o in \$(timeout 20 $BB nsenter -t \$PID -m /system/bin/sh /data/oneos_genv.sh /system/bin/cmd overlay list --user 0 2>/dev/null | sed -n 's/^.*\\[x\\] com\\.android\\.shell:\\(OneOSStable[A-Za-z]*\\)\$/\\1/p'); do
                         gxo disable --user 0 com.android.shell:\$o && SDOFF=\"\$SDOFF \$o\"
                     done
                     [ -z \"\$SDOFF\" ] || echo \"[UI Activator] stable display size: ONEOS_GUEST_STABLE_SIZE=${ONEOS_GUEST_STABLE_SIZE:-1}; overlays off:\$SDOFF\"
                 fi
+            fi
+            if [ -n \"\$SUIR\" ]; then
+                sp=\$(timeout 10 $BB nsenter -t \$PID -m /system/bin/pidof com.android.systemui 2>/dev/null)
+                case \"\$sp\" in ''|*[!0-9\ ]*) ;; *) kill \$sp 2>/dev/null && echo \"[UI Activator] SystemUI restarted for:\$SUIR\" ;; esac
+            fi
+            if [ $GUEST_TAB_A9 = 1 ] && [ $GUEST_OPLUS = 1 ] && { [ -n \"\$SUIR\" ] || [ \"\${TAB_DENS_CHG:-0}\" = 1 ]; }; then
+                lp=\$(timeout 10 $BB nsenter -t \$PID -m /system/bin/pidof com.android.launcher 2>/dev/null)
+                case \"\$lp\" in ''|*[!0-9\ ]*) ;; *) kill \$lp 2>/dev/null && echo \"[UI Activator] Tab A9: com.android.launcher restarted for display layout update\" ;; esac
+            fi
+            if [ -n \"\$CRAD\" ]; then
+                r=\$(gdim OneOSCornerRadius android android:dimen/rounded_corner_radius=\$CRAD android:dimen/rounded_corner_radius_top=\$CRAD android:dimen/rounded_corner_radius_bottom=\$CRAD)
+                case \"\$r\" in
+                    registered*) if gxo enable --user 0 com.android.shell:OneOSCornerRadius; then
+                                     echo \"[UI Activator] corner radius: this phone's \$CRAD px for the guest's windows (overlay OneOSCornerRadius on)\"
+                                 else
+                                     echo \"[UI Activator] corner radius: !!! OneOSCornerRadius (\$CRAD px) registered but not enabled\"
+                                 fi ;;
+                    *) echo \"[UI Activator] corner radius: !!! not made (\$CRAD px): \${r:-no answer}\" ;;
+                esac
             fi
             # 0.5.57: Evolution X's About > Model card (owner, A36: show the Samsung device and the maintainer as OneOS -
             # the OneOS maintainer with its picture; remove the Support button). Its config_deviceImageDrawable names a Settings

@@ -16,6 +16,14 @@ data class ImageChoice(
     val tested: Boolean,
 )
 
+/** Native display profile for devices whose guest image defaults do not match the panel. */
+data class DisplayProfile(
+    val widthPx: Int,
+    val heightPx: Int,
+    val densityDpi: Int,
+    val hasCutout: Boolean = true,
+)
+
 /**
  * A phone this build has OS images and file sets for (build 2, AA3). A
  * phone matches only when its model number starts with [modelPrefix] AND
@@ -43,6 +51,8 @@ data class PhoneProfile(
     val disabledReason: String? = null,
     /** Extra switch-time warnings for this phone (no tick needed). */
     val notes: List<Finding> = emptyList(),
+    /** Optional native panel geometry/DPI override enforced by the session scripts (e.g. cutout-free tablets). */
+    val display: DisplayProfile? = null,
 ) {
     fun matches(model: String, device: String, soc: String): Boolean =
         model.trim().uppercase(Locale.ROOT).startsWith(modelPrefix) &&
@@ -134,6 +144,7 @@ object Profiles {
     const val ID_TAB_S11 = "tab-s11"
     const val ID_TAB_S11_ULTRA = "tab-s11-ultra"
     const val ID_TAB_S11_ULTRA_5G = "tab-s11-ultra-5g"
+    const val ID_TAB_A9 = "tab-a9"
     const val ID_S_ULTRA_8550 = "s-ultra-8550"
     const val ID_FLIP6 = "flip6"
     const val ID_S_9945 = "s-9945"
@@ -1510,10 +1521,22 @@ object Profiles {
     val TAB_S11_ULTRA_5G = TAB_S11_ULTRA.copy(id = ID_TAB_S11_ULTRA_5G, label = "Galaxy Tab S11 Ultra 5G", modelPrefix = "SM-X936", codename = "gts11u")
 
     /**
-     * The Galaxy Tab profiles: the tablet system and, since 0.5.48 (owner), One UI 9.5 on every Tab (its own model kept,
-     * as on the Tab S9 FE); never the tester build's One UI 9.5 on One UI 8 set ([withOneUi95OnA16]).
+     * Galaxy Tab A9 LTE (SM-X115, gta9, Helio G99 MT8781V/CA on platform mt6789): One UI 8.0/8.5 (Android 16, SDK 36),
+     * 8.7" 16:10 LCD panel (800 x 1340 at 240 dpi, no camera cutout). OxygenOS 16 is its native SDK-matched system
+     * with tablet form factor; session scripts enforce 800x1340 @ 240 dpi, cutout-free status bar, and scaled bootanim.
      */
-    val TABLETS: List<PhoneProfile> = listOf(TAB_S9, TAB_S10_FE, TAB_S10_FE_WIFI, TAB_S10_FE_PLUS_WIFI, TAB_S12_ULTRA, TAB_S9_FE_PLUS, TAB_S9_FE, TAB_S9_FE_5G, TAB_S9_ULTRA, TAB_S11, TAB_S11_ULTRA, TAB_S11_ULTRA_5G, TAB_S11_ULTRA_5G)
+    val TAB_A9 = PhoneProfile(
+        id = ID_TAB_A9, label = "Galaxy Tab A9", modelPrefix = "SM-X115", codename = "gta9", socModel = "MT8781V/CA",
+        form = FormFactor.BAR, choices = listOf(OXYGEN16_CHOICE), notes = listOf(TABLET, MEDIATEK),
+        display = DisplayProfile(widthPx = 800, heightPx = 1340, densityDpi = 240, hasCutout = false),
+    )
+
+    /**
+     * The Galaxy Tab profiles: One UI 9 Tabs offer the tablet system and One UI 9.5; the One UI 8 Tab A9 offers
+     * OxygenOS 16 (and takes One UI 9.5 on One UI 8 in tester builds via [withOneUi95OnA16]). Every Tab gets
+     * `ONEOS_GUEST_FORM=tablet` in [SessionEnv].
+     */
+    val TABLETS: List<PhoneProfile> = listOf(TAB_S9, TAB_S10_FE, TAB_S10_FE_WIFI, TAB_S10_FE_PLUS_WIFI, TAB_S12_ULTRA, TAB_S9_FE_PLUS, TAB_S9_FE, TAB_S9_FE_5G, TAB_S9_ULTRA, TAB_S11, TAB_S11_ULTRA, TAB_S11_ULTRA_5G, TAB_S11_ULTRA_5G, TAB_A9)
 
     /** Every profile with the choices of a normal build ([BUILT_IN] unless this is a tester build). */
     val STABLE: List<PhoneProfile> = listOf(
@@ -1523,7 +1546,7 @@ object Profiles {
         S_ULTRA_8550, FLIP6, S_9945, S_EDGE_8750, S_FE_9945, A26, A17, A16, S_9965, A16_4G, A16_S166, A35, A54, A27, A17_5G, FLIP7_FE,
         A06, A07_5G, A15, A24, A25, A33, A34, A53, E55, S_FE_9925, S_FE_8450, S_PLUS_9925, S_ULTRA_9925, S_ULTRA_8450,
         A55, S25_FE, S_8450, M55S, S_ULTRA_8450_JP, S_PLUS_9945, S_ULTRA_8550_JP, S_9925, A16_MTK, S_8550_JP, M35, M36, A15_5G, S_PLUS_8650,
-        S26_FE, S_PLUS_8450, TAB_S9, TAB_S10_FE, TAB_S10_FE_WIFI, TAB_S10_FE_PLUS_WIFI, TAB_S12_ULTRA, TAB_S9_FE_PLUS, TAB_S9_FE, TAB_S9_FE_5G, TAB_S9_ULTRA, TAB_S11, TAB_S11_ULTRA, TAB_S11_ULTRA_5G,
+        S26_FE, S_PLUS_8450, TAB_S9, TAB_S10_FE, TAB_S10_FE_WIFI, TAB_S10_FE_PLUS_WIFI, TAB_S12_ULTRA, TAB_S9_FE_PLUS, TAB_S9_FE, TAB_S9_FE_5G, TAB_S9_ULTRA, TAB_S11, TAB_S11_ULTRA, TAB_S11_ULTRA_5G, TAB_A9,
         S_8750_JP, S_8450_JP, S_8450_DCM, S_ULTRA_8450_DCM,
     )
 

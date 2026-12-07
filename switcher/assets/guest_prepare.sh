@@ -541,6 +541,10 @@ TAB_S9_FE_HOST=0
 case "${ONEOS_PROFILE:-}:$(getprop ro.product.model)" in
     tab-s9-fe:*|tab-s9-fe-5g:*|*:SM-X51*) TAB_S9_FE_HOST=1 ;;
 esac
+TAB_A9_HOST=0
+case "${ONEOS_PROFILE:-}:$(getprop ro.product.model):$(getprop ro.product.device)" in
+    tab-a9:*|*:SM-X115*:*|*:*:gta9) TAB_A9_HOST=1 ;;
+esac
 ONEUI95_TAB_S9_FE=0
 [ "$ONEUI95_IMAGE" = 1 ] && [ "$TAB_S9_FE_HOST" = 1 ] && ONEUI95_TAB_S9_FE=1
 TAB_HOST=0
@@ -2665,6 +2669,216 @@ if [ "${ONEOS_GUEST_BOOTANIM_ALL:-1}" = 1 ]; then
         fi
     done
 fi
+# Tablet bootanimation.zip rescaling patch (Galaxy Tab A9 800x1340 and other tablet profiles):
+# Phone guest images (e.g. OxygenOS 16) ship a bootanimation.zip whose desc.txt targets a
+# 1080x2400 / 1272x2772 phone canvas, cropping everything except a few center elements on
+# smaller/16:10 tablet panels. Inspects the guest's bootanimation.zip (never mutating
+# system.raw), backs up the original under $STAGE/data/oneos_bootanim_tablet/, scales desc.txt
+# (supporting both AOSP "W H FPS" and OPPO "g W H OFFX OFFY FPS" headers) to fit the tablet
+# panel, repacks uncompressed (ZIP STORE mode, 0644), caches by source SHA-256, and bind-mounts
+# over the guest's bootanimation.zip. ONEOS_GUEST_BOOTANIM_FIT=0 leaves it alone.
+oneos_le16() {
+    "$BB" printf "\\$(printf %03o $(( $1 & 255 )))\\$(printf %03o $(( ($1 >> 8) & 255 )))"
+}
+oneos_le32() {
+    "$BB" printf "\\$(printf %03o $(( $1 & 255 )))\\$(printf %03o $(( ($1 >> 8) & 255 )))\\$(printf %03o $(( ($1 >> 16) & 255 )))\\$(printf %03o $(( ($1 >> 24) & 255 )))"
+}
+oneos_repack_store_zip() {
+    _zdir=$1; _zout=$2; _zcd="$_zout.cd"; _zcrc="$_zout.crc"
+    rm -f "$_zout" "$_zcd" "$_zcrc"
+    : > "$_zout" && : > "$_zcd" || return 1
+    _zoff=0; _zcnt=0
+    _zlist=$(cd "$_zdir" && { [ -f desc.txt ] && echo desc.txt; "$BB" find . -type f | "$BB" sed 's|^\./||' | "$BB" grep -vx 'desc.txt' | "$BB" sort; })
+    for _zf in $_zlist; do
+        [ -f "$_zdir/$_zf" ] && [ ! -L "$_zdir/$_zf" ] || continue
+        _zsz=$("$BB" stat -c %s "$_zdir/$_zf" 2>/dev/null)
+        case "$_zsz" in ''|*[!0-9]*) rm -f "$_zout" "$_zcd" "$_zcrc"; return 1 ;; esac
+        _znlen=${#_zf}
+        "$BB" gzip -1 -c "$_zdir/$_zf" | "$BB" tail -c 8 | "$BB" head -c 4 > "$_zcrc" || { rm -f "$_zout" "$_zcd" "$_zcrc"; return 1; }
+        [ "$("$BB" stat -c %s "$_zcrc" 2>/dev/null)" = 4 ] || { rm -f "$_zout" "$_zcd" "$_zcrc"; return 1; }
+        {
+            "$BB" printf 'PK\003\004\024\000\000\000\000\000\000\000\041\000'
+            cat "$_zcrc"
+            oneos_le32 "$_zsz"
+            oneos_le32 "$_zsz"
+            oneos_le16 "$_znlen"
+            "$BB" printf '\000\000'
+            "$BB" printf '%s' "$_zf"
+            cat "$_zdir/$_zf"
+        } >> "$_zout" || { rm -f "$_zout" "$_zcd" "$_zcrc"; return 1; }
+        {
+            "$BB" printf 'PK\001\002\024\000\024\000\000\000\000\000\000\000\041\000'
+            cat "$_zcrc"
+            oneos_le32 "$_zsz"
+            oneos_le32 "$_zsz"
+            oneos_le16 "$_znlen"
+            "$BB" printf '\000\000\000\000\000\000\000\000\000\000\000\000'
+            oneos_le32 "$_zoff"
+            "$BB" printf '%s' "$_zf"
+        } >> "$_zcd" || { rm -f "$_zout" "$_zcd" "$_zcrc"; return 1; }
+        _zoff=$((_zoff + 30 + _znlen + _zsz))
+        _zcnt=$((_zcnt + 1))
+    done
+    [ "$_zcnt" -gt 0 ] || { rm -f "$_zout" "$_zcd" "$_zcrc"; return 1; }
+    _zcdsz=$("$BB" stat -c %s "$_zcd" 2>/dev/null)
+    {
+        cat "$_zcd"
+        "$BB" printf 'PK\005\006\000\000\000\000'
+        oneos_le16 "$_zcnt"
+        oneos_le16 "$_zcnt"
+        oneos_le32 "$_zcdsz"
+        oneos_le32 "$_zoff"
+        "$BB" printf '\000\000'
+    } >> "$_zout" || { rm -f "$_zout" "$_zcd" "$_zcrc"; return 1; }
+    rm -f "$_zcd" "$_zcrc"
+    return 0
+}
+oneos_fit_bootanim_desc() {
+    # Args: <desc.txt path> <target_w> <target_h> [work_dir]
+    # Prints "<old_hdr> -> <new_hdr>" and rewrites desc.txt (and any part*/trim.txt in work_dir)
+    # when oversized or overflowing.
+    _bd=$1; _tw=$2; _th=$3; _wd=${4:-}
+    _hdr=$(head -n 1 "$_bd" 2>/dev/null | tr -d '\r')
+    _res=$(printf '%s\n' "$_hdr" | "$BB" awk -v tw="$_tw" -v th="$_th" '
+        function fit(w, h,   sw, sh, s, nw, nh) {
+            sw = tw / w; sh = th / h; s = (sw < sh) ? sw : sh
+            nw = int(w * s + 0.5); nw -= nw % 2; if (nw > tw) nw = tw; if (nw < 2) nw = 2
+            nh = int(h * s + 0.5); nh -= nh % 2; if (nh > th) nh = th; if (nh < 2) nh = 2
+            return nw " " nh
+        }
+        NF >= 3 && $1 ~ /^[0-9]+$/ && $2 ~ /^[0-9]+$/ && $3 ~ /^[0-9]+$/ {
+            w = $1 + 0; h = $2 + 0; fps = $3 + 0
+            if (w > tw || h > th) {
+                split(fit(w, h), d, " "); nw = d[1] + 0; nh = d[2] + 0
+                tail = ""
+                for (i = 4; i <= NF; i++) tail = tail " " $i
+                print w " " h " " nw " " nh "|" nw " " nh " " fps tail
+            }
+            exit
+        }
+        NF >= 6 && $1 == "g" && $2 ~ /^[0-9]+$/ && $3 ~ /^[0-9]+$/ && $4 ~ /^-?[0-9]+$/ && $5 ~ /^-?[0-9]+$/ && $6 ~ /^[0-9]+$/ {
+            w = $2 + 0; h = $3 + 0; ox = $4 + 0; oy = $5 + 0; fps = $6 + 0
+            if (w > tw || h > th || ox < 0 || oy < 0 || ox + w > tw || oy + h > th) {
+                if (w > tw || h > th) { split(fit(w, h), d, " "); nw = d[1] + 0; nh = d[2] + 0 }
+                else { nw = w; nh = h }
+                nox = int((tw - nw) / 2); noy = int((th - nh) / 2)
+                tail = ""
+                for (i = 7; i <= NF; i++) tail = tail " " $i
+                print w " " h " " nw " " nh "|g " nw " " nh " " nox " " noy " " fps tail
+            }
+            exit
+        }
+    ')
+    [ -n "$_res" ] || return 1
+    _dims=${_res%%|*}
+    _new=${_res#*|}
+    {
+        printf '%s\n' "$_new"
+        "$BB" tail -n +2 "$_bd" | tr -d '\r'
+    } > "$_bd.new" && mv -f "$_bd.new" "$_bd" || { rm -f "$_bd.new"; return 1; }
+    if [ -n "$_wd" ] && [ -d "$_wd" ]; then
+        set -- $_dims
+        _ow=$1; _oh=$2; _nw=$3; _nh=$4
+        if [ "$_ow" != "$_nw" ] || [ "$_oh" != "$_nh" ]; then
+            for _tf in "$_wd"/*/trim.txt; do
+                [ -f "$_tf" ] && [ ! -L "$_tf" ] || continue
+                "$BB" awk -v ow="$_ow" -v oh="$_oh" -v nw="$_nw" -v nh="$_nh" '
+                    {
+                        sub(/\r$/, "")
+                        if ($0 ~ /^[0-9]+x[0-9]+\+[0-9]+\+[0-9]+$/) {
+                            split($0, a, /[x+]/)
+                            tw2 = int(a[1] * nw / ow + 0.5); if (tw2 < 1) tw2 = 1; if (tw2 > nw) tw2 = nw
+                            th2 = int(a[2] * nh / oh + 0.5); if (th2 < 1) th2 = 1; if (th2 > nh) th2 = nh
+                            tx2 = int(a[3] * nw / ow + 0.5); if (tx2 < 0) tx2 = 0; if (tx2 + tw2 > nw) tx2 = nw - tw2
+                            ty2 = int(a[4] * nh / oh + 0.5); if (ty2 < 0) ty2 = 0; if (ty2 + th2 > nh) ty2 = nh - th2
+                            printf "%dx%d+%d+%d\n", tw2, th2, tx2, ty2
+                        } else {
+                            print
+                        }
+                    }
+                ' "$_tf" > "$_tf.new" && mv -f "$_tf.new" "$_tf" || rm -f "$_tf.new"
+            done
+        fi
+    fi
+    printf '%s -> %s\n' "$_hdr" "$_new"
+    return 0
+}
+if [ "${ONEOS_GUEST_BOOTANIM_FIT:-1}" = 1 ] && { [ "$TAB_A9_HOST" = 1 ] || [ "${ONEOS_GUEST_FORM:-fold}" = tablet ]; }; then
+    BA_TW=""; BA_TH=""
+    if [ "$TAB_A9_HOST" = 1 ]; then
+        _hps=$(cat "$STAGE/host_panel_size" 2>/dev/null)
+        if [ "$(echo "$_hps" | wc -w)" = 2 ]; then
+            BA_TW=${_hps% *}; BA_TH=${_hps#* }
+        else
+            BA_TW=800; BA_TH=1340
+        fi
+    else
+        _hps=$(cat "$STAGE/host_panel_size" 2>/dev/null)
+        if [ "$(echo "$_hps" | wc -w)" = 2 ]; then
+            BA_TW=${_hps% *}; BA_TH=${_hps#* }
+        fi
+    fi
+    case "$BA_TW:$BA_TH" in
+        *[!0-9:]*|:*|*:) BA_TW=""; BA_TH="" ;;
+        *) [ "$BA_TW" -ge 320 ] && [ "$BA_TH" -ge 320 ] || { BA_TW=""; BA_TH=""; } ;;
+    esac
+    BA_DIR="$STAGE/data/oneos_bootanim_tablet"
+    if [ -n "$BA_TW" ] && [ ! -L "$BA_DIR" ]; then
+        mkdir -p "$BA_DIR" && chmod 755 "$BA_DIR"
+        for BA_SRC in \
+            "$ROOTFS"/my_*/media/bootanimation/*bootanimation*.zip \
+            "$ROOTFS/product/media/bootanimation.zip" \
+            "$ROOTFS/system/product/media/bootanimation.zip" \
+            "$ROOTFS/system_ext/media/bootanimation.zip" \
+            "$ROOTFS/system/system_ext/media/bootanimation.zip" \
+            "$ROOTFS/system/media/bootanimation.zip"; do
+            [ -f "$BA_SRC" ] && [ ! -L "$BA_SRC" ] || continue
+            BA_SHA=$(sha256sum "$BA_SRC" 2>/dev/null | cut -d' ' -f1)
+            case "$BA_SHA" in [0-9a-f]*) ;; *) continue ;; esac
+            BA_KEY=$(printf '%s' "$BA_SHA" | cut -c1-16)
+            BA_OUT="$BA_DIR/bootanim_${BA_KEY}_${BA_TW}x${BA_TH}.zip"
+            BA_STAMP="$BA_DIR/bootanim_${BA_KEY}_${BA_TW}x${BA_TH}.stamp"
+            BA_BAK="$BA_DIR/backup_${BA_KEY}.orig.zip"
+            if [ -s "$BA_OUT" ] && [ ! -L "$BA_OUT" ] && [ "$(cat "$BA_STAMP" 2>/dev/null)" = "$BA_SHA ${BA_TW}x${BA_TH} v2" ]; then
+                $BB umount -l "$BA_SRC" 2>/dev/null || true
+                $BB mount --bind "$BA_OUT" "$BA_SRC" &&
+                    echo "Boot animation: bound cached ${BA_TW}x${BA_TH} tablet bootanimation.zip -> ${BA_SRC#$ROOTFS}"
+                continue
+            fi
+            BA_DESC_RAW=$("$BB" unzip -p "$BA_SRC" desc.txt 2>/dev/null | tr -d '\r')
+            [ -n "$BA_DESC_RAW" ] || continue
+            BA_WORK="$BA_DIR/work_${BA_KEY}_$$"
+            rm -rf "$BA_WORK"
+            mkdir -p "$BA_WORK" || continue
+            printf '%s\n' "$BA_DESC_RAW" > "$BA_WORK/desc.txt"
+            BA_DIFF=$(oneos_fit_bootanim_desc "$BA_WORK/desc.txt" "$BA_TW" "$BA_TH")
+            if [ -z "$BA_DIFF" ]; then
+                rm -rf "$BA_WORK"
+                echo "Boot animation: ${BA_SRC#$ROOTFS} already fits ${BA_TW}x${BA_TH}, kept as-is"
+                continue
+            fi
+            if [ ! -f "$BA_BAK" ] && [ ! -L "$BA_BAK" ]; then
+                cp "$BA_SRC" "$BA_BAK" 2>/dev/null && chmod 644 "$BA_BAK"
+            fi
+            if "$BB" unzip -q -o "$BA_SRC" -d "$BA_WORK" 2>/dev/null &&
+               oneos_fit_bootanim_desc "$BA_WORK/desc.txt" "$BA_TW" "$BA_TH" "$BA_WORK" >/dev/null &&
+               oneos_repack_store_zip "$BA_WORK" "$BA_OUT.tmp" &&
+               "$BB" unzip -t "$BA_OUT.tmp" >/dev/null 2>&1; then
+                chmod 644 "$BA_OUT.tmp"
+                $BB chcon u:object_r:system_file:s0 "$BA_OUT.tmp" 2>/dev/null || true
+                mv -f "$BA_OUT.tmp" "$BA_OUT"
+                echo "$BA_SHA ${BA_TW}x${BA_TH} v2" > "$BA_STAMP"
+                $BB umount -l "$BA_SRC" 2>/dev/null || true
+                $BB mount --bind "$BA_OUT" "$BA_SRC" &&
+                    echo "Boot animation: rescaled ${BA_SRC#$ROOTFS} ($BA_DIFF; store mode, 0644, backup ${BA_BAK##*/})"
+            else
+                rm -f "$BA_OUT.tmp"
+                echo "!!! Boot animation: could not rescale ${BA_SRC#$ROOTFS}; keeping original"
+            fi
+            rm -rf "$BA_WORK"
+        done
+    fi
+fi
 # The guest's own vold as "gvld" (run 44; scripts/make-overlays.sh,
 # docs/inplace-return.md): vold_patched registers "gvld" and not
 # android.system.vold.IVold/default, so One UI's vold keeps both its names all
@@ -4139,7 +4353,17 @@ PANO
             if [ "${ONEOS_GUEST_COMPACT_WINDOW:-1}" = 1 ]; then
                 ADDED="$ADDED oplus.software.windowmode.compact"
             fi ;;
-        tablet) ADDED="$ADDED oplus.hardware.type.tablet" ;;
+        tablet)
+            # Phone OxygenOS 16 builds (e.g. oxygenos16-cph2745 on Tab A9) are not Pad firmware:
+            # injecting oplus.hardware.type.tablet triggers OPPO's off-screen pad grid / dock chin
+            # (run 29, docs/app/patch-catalog.md). Official Galaxy Tabs run oxygenos17-opd2514 (Pad 4)
+            # and keep oplus.hardware.type.tablet. ONEOS_GUEST_OPLUS_TABLET_FEATURE=1 forces it on.
+            if [ "$TAB_A9_HOST" = 1 ] && [ "${ONEOS_GUEST_OPLUS_TABLET_FEATURE:-0}" != 1 ] &&
+               grep -q '^  "image": "oxygenos16-' "$STAGE/.oneos_stage" 2>/dev/null; then
+                echo "ColorOS form: phone OxygenOS 16 image on Tab A9 (oplus.hardware.type.tablet left out to avoid off-screen pad grid/chin)"
+            else
+                ADDED="$ADDED oplus.hardware.type.tablet"
+            fi ;;
     esac
     if [ "${ONEOS_GUEST_5G:-1}" = 1 ]; then
         ADDED="$ADDED oplus.software.radio.support_5g"
@@ -5647,7 +5871,7 @@ fi
 # boot. A new session starts without it: an entry with forcedWidth loses forcedWidth, forcedHeight and its
 # forcedDensity (the resolution switch sets them together); a density chosen alone (Screen zoom) stays.
 # ONEOS_GUEST_KEEP_FORCED_SIZE=1 leaves the file alone.
-if grep -q '^ro.build.version.oneui=' "$ROOTFS/system/build.prop" 2>/dev/null && [ -s "$DSET" ] && [ "${ONEOS_GUEST_KEEP_FORCED_SIZE:-0}" != 1 ]; then
+if { grep -q '^ro.build.version.oneui=' "$ROOTFS/system/build.prop" 2>/dev/null || [ "$TAB_A9_HOST" = 1 ]; } && [ -s "$DSET" ] && [ "${ONEOS_GUEST_KEEP_FORCED_SIZE:-0}" != 1 ]; then
     DTXT="$STAGE/display_settings.txt"
     rm -f "$DTXT" "$DTXT.new"
     if [ "$(head -c 3 "$DSET")" = ABX ]; then
@@ -5697,6 +5921,7 @@ echo "=== 5.3 $(date +%T) cover density ==="
 # size"). This write stays: DisplayManager's own value, right from the boot on.
 DMS="$STAGE/data/system/display-manager-state.xml"
 HPS=$(cat "$STAGE/host_panel_size" 2>/dev/null)
+[ "$TAB_A9_HOST" = 1 ] && HPS="800 1340"
 if [ "${ONEOS_GUEST_STABLE_SIZE:-1}" != 1 ] || [ "$FORM" = fold ] ||
         ! grep -qE '^  "image": "(oxygenos|coloros)' "$STAGE/.oneos_stage" 2>/dev/null; then
     :
