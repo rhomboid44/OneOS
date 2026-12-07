@@ -12,7 +12,7 @@ import java.security.MessageDigest
 
 /**
  * In-app switcher script sync: fetches the latest plain `.sh` switcher scripts from
- * GitHub (`switcher/assets/*.sh`), checks POSIX shell syntax locally (`sh -n`), and
+ * GitHub (`switcher/assets/`), checks POSIX shell syntax locally (`sh -n`), and
  * installs changed scripts into `/data/local/tmp/oneos/` via root's `sync-script` verb
  * while updating `files.sha256`—so script fixes take seconds without rebuilding the APK.
  *
