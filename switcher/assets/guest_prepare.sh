@@ -3787,8 +3787,11 @@ if [ ! -e "$MIUI_FW/miui-services.jar" ] && [ ! -L "$MIUI_FW/miui-services.jar" 
                     apm_variants "$GAPM_OV/audio_policy_configuration.xml"
                     case "$APM_NOTE" in
                         *"vendor's Bluetooth module"*)
-                            # Software A2DP for the module's stream on Qualcomm (see apm_a2dp).
-                            [ "$(getprop ro.soc.manufacturer)" = QTI ] && echo module > "$STAGE/guest_bt_sw"
+                            # Software A2DP for the module's stream on Qualcomm and MediaTek (see apm_a2dp).
+                            case "$(getprop ro.soc.manufacturer):$(getprop ro.board.platform):$(getprop ro.soc.model)" in
+                                QTI:*|*[Mm]edia[Tt]ek*:*|*:*mt[0-9]*:*|*:*MT[0-9]*:*|*:*:MT[0-9]*|*:*:mt[0-9]*)
+                                    echo module > "$STAGE/guest_bt_sw" ;;
+                            esac
                             # ColorOS and OxygenOS (libaudiopolicycomponents) read
                             # /vendor/etc/audio/sku_<sku>_qssi/ before this file: every
                             # S23 ColorOS session loaded sku_kalama_qssi's (Config source

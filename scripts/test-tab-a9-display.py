@@ -207,6 +207,74 @@ class TabA9ConfigWiringTest(unittest.TestCase):
         self.assertIsNotNone(m)
         self.assertGreaterEqual(int(m.group(1)), 206)
 
+    def test_tab_a9_bluetooth_audio_software_a2dp_and_watch_wiring(self):
+        start_src = (ROOT / 'switcher/assets/guest_start.sh').read_text()
+        self.assertIn('guest_props: Tab A9 dropped guest Bluetooth offload props:', PROPS_SRC)
+        self.assertIn('Tab A9: software LE Audio', PROPS_SRC)
+        self.assertIn('if [ "${ONEOS_GUEST_BT_OFFLOAD:-0}" = 0 ] && [ "$HOST_TAB_A9" = 1 ]; then', PROPS_SRC)
+        self.assertIn('QTI:*|*[Mm]edia[Tt]ek*:*|*:*mt[0-9]*:*', PREP_SRC)
+        self.assertIn('if [ -n "$BT_SKUFRAG" ] && grep -qs \'ISehBluetoothAudioProviderFactory\' "$BT_SKUFRAG"; then', SWITCH_SRC)
+        self.assertIn('BT_PLAT=$(getprop ro.board.platform)', SWITCH_SRC)
+        self.assertIn('tab-a9:*|*:SM-X115*:*|*:*:gta9) HOST_TAB_A9_GS=1 ;;', start_src)
+        self.assertIn('Samsung:*|*:SM-X115*:*|*:*:gta9) ;;', start_src)
+        self.assertIn('setprop log.tag.AHAL_BluetoothAudioPort I 2>/dev/null', start_src)
+
+    def test_tab_a9_guest_props_disables_a2dp_and_le_offload(self):
+        block_start = '    drop_new() {\n'
+        block_end = '    # Exynos (0.5.10):'
+        code = block_start + PROPS_SRC.split(block_start, 1)[1].split(block_end, 1)[0]
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            stage = t / 'stage'
+            rootfs = t / 'rootfs'
+            (rootfs / 'system/framework').mkdir(parents=True)
+            (rootfs / 'system/framework/oplus-services.jar').write_text('')
+            stage.mkdir()
+            new = t / 'new'
+            host = t / 'host'
+            ovr = t / 'ovr'
+            rp_log = t / 'rp.log'
+            new.write_text(
+                'ro.bluetooth.a2dp_offload.supported=true\n'
+                'persist.bluetooth.a2dp_offload.disabled=false\n'
+                'ro.bluetooth.leaudio_offload.supported=true\n'
+                'persist.bluetooth.leaudio_offload.disabled=false\n'
+                'bluetooth.sco.managed_by_audio=true\n'
+            )
+            host.write_text('ro.product.model\nro.product.device\n')
+            rp = t / 'rp'
+            rp.write_text(f'#!/bin/sh\necho "$*" >> "{rp_log}"\n')
+            rp.chmod(0o755)
+            prelude = (
+                'getprop() {\n'
+                '  case "$1" in\n'
+                '    ro.product.model) echo SM-X115 ;;\n'
+                '    ro.product.device) echo gta9 ;;\n'
+                '    *) echo "" ;;\n'
+                '  esac\n'
+                '}\n'
+            )
+            env = dict(os.environ)
+            env.update({
+                'STAGE': str(stage),
+                'ROOTFS': str(rootfs),
+                'NEW': str(new),
+                'HOST': str(host),
+                'OVR': str(ovr),
+                'RP': str(rp),
+                'ONEOS_PROFILE': 'tab-a9',
+                'ONEOS_GUEST_FORM': 'tablet',
+            })
+            res = subprocess.run(['sh', '-c', prelude + code], env=env, capture_output=True, text=True, check=True)
+            self.assertEqual('', res.stderr)
+            out_new = new.read_text()
+            self.assertNotIn('ro.bluetooth.a2dp_offload.supported=', out_new)
+            self.assertNotIn('ro.bluetooth.leaudio_offload.supported=', out_new)
+            self.assertNotIn('bluetooth.sco.managed_by_audio=', out_new)
+            self.assertIn('persist.bluetooth.a2dp_offload.disabled=true\n', out_new)
+            self.assertIn('persist.bluetooth.leaudio_offload.disabled=true\n', out_new)
+            self.assertTrue((stage / 'guest_bt_sw').exists())
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -727,6 +727,36 @@ add)
        grep -qxE 'ro.build.PDA=S948BXXU6ZZK[NU]' "$ROOTFS/system/build.prop" 2>/dev/null; then
         : > "$STAGE/guest_bt_sw"
     fi
+    # Galaxy Tab A9 (SM-X115 / gta9, MediaTek Helio G99 MT8781V/CA on mt6789):
+    # MediaTek's Samsung audio HAL (AIDL IModule/bluetooth or HIDL audio.bluetooth.*.so)
+    # streams A2DP in software mode (A2DP_SOFTWARE_ENCODING_DATAPATH), not Qualcomm DSP
+    # hardware offload. Phone OxygenOS 16 (CPH2745) brings Qualcomm A2DP/LE offload props;
+    # force software A2DP and LE Audio for the session so AudioPolicyManager routes audio
+    # to the earbuds instead of rejecting hardware offload (-38) and keeping the speakers.
+    if [ "${ONEOS_GUEST_BT_OFFLOAD:-0}" = 0 ] && [ "$HOST_TAB_A9" = 1 ]; then
+        : > "$STAGE/guest_bt_sw"
+        out=""
+        for k in ro.bluetooth.a2dp_offload.supported ro.bluetooth.leaudio_offload.supported \
+                 persist.bluetooth.leaudio_sw_offload persist.vendor.audio.leaudio_sw_offload; do
+            drop_new "$k" && out="$out $k"
+        done
+        [ -z "$out" ] || echo "guest_props: Tab A9 dropped guest Bluetooth offload props:$out"
+        k=persist.bluetooth.leaudio_offload.disabled
+        if grep -qxF "$k" "$HOST"; then
+            hv=$(getprop "$k")
+            if [ "$hv" != true ] && "$RP" -n "$k" true 2>/dev/null; then
+                echo "$k=$hv" >> "$OVR"
+                echo "guest_props: $k=$hv overridden to true for the session (Tab A9: software LE Audio)"
+            fi
+        else
+            sed -i "/^persist\.bluetooth\.leaudio_offload\.disabled=/d" "$NEW"
+            echo "$k=true" >> "$NEW"
+            echo "guest_props: $k=true for the session (Tab A9: software LE Audio)"
+        fi
+        if [ "${ONEOS_GUEST_SCO_MANAGED:-0}" != 1 ] && drop_new bluetooth.sco.managed_by_audio; then
+            echo "guest_props: bluetooth.sco.managed_by_audio left out for the session (Tab A9: AudioService opens SCO through Bluetooth stack)"
+        fi
+    fi
     if [ "${ONEOS_GUEST_BT_OFFLOAD:-0}" = 0 ] && [ -f "$STAGE/guest_bt_sw" ]; then
         k=persist.bluetooth.a2dp_offload.disabled
         if grep -qxF "$k" "$HOST"; then

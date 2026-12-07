@@ -140,11 +140,15 @@ fi
 # can fail the return.
 LOGS=/data/local/tmp/oneos_logs
 if [ -d "$LOGS" ] && [ ! -L "$LOGS" ]; then
-    for f in call_audio.log audio_keeper.log oneos_a2dp.log hyos_spawner.log dt2w.log oneos_reverse_wireless.log oneos_guest_adbd.log; do
+    for f in call_audio.log audio_keeper.log oneos_a2dp.log oneos_bt_recover.log hyos_spawner.log dt2w.log oneos_reverse_wireless.log oneos_guest_adbd.log; do
         [ -f "$S/data/$f" ] && [ ! -L "$S/data/$f" ] || continue
         rm -f "$LOGS/$f" 2>/dev/null
         cp "$S/data/$f" "$LOGS/$f" 2>/dev/null
     done
+    if [ -f "$S/oneos_btaudio.log" ] && [ ! -L "$S/oneos_btaudio.log" ]; then
+        rm -f "$LOGS/oneos_btaudio.log" 2>/dev/null
+        cp "$S/oneos_btaudio.log" "$LOGS/oneos_btaudio.log" 2>/dev/null
+    fi
 fi
 
 # Bluetooth and audio as the guest has them at the end, also before anything

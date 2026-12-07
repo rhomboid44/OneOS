@@ -1525,9 +1525,13 @@ if [ -f /data/guest_audio.flag ]; then
     # OneOSAudioParam --reroute: media off A2DP for 300 ms and back, so the policy requests the route again with
     # A2DP enabled. Same limits (3 s, 5 tries, never in a call).
     # ONEOS_GUEST_A2DP_NUDGE=0 leaves it out.
+    HOST_TAB_A9_GS=0
+    case "${ONEOS_PROFILE:-}:$(getprop ro.product.model):$(getprop ro.product.device)" in
+        tab-a9:*|*:SM-X115*:*|*:*:gta9) HOST_TAB_A9_GS=1 ;;
+    esac
     if [ "${ONEOS_GUEST_A2DP_NUDGE:-1}" = 1 ] &&
        { service check android.hardware.audio.core.IModule/bluetooth 2>/dev/null | grep -q ": found" ||
-         [ "$(getprop ro.soc.manufacturer)" = Samsung ]; }; then
+         [ "$(getprop ro.soc.manufacturer)" = Samsung ] || [ "$HOST_TAB_A9_GS" = 1 ]; }; then
         echo "=== $(date '+%F %T') session: Bluetooth stream watch (A2dpSuspended=false when the HAL drops A2DP writes)" >> /data/oneos_a2dp.log
         # 0.5.59 (A56 ColorOS 003a2832: the watch never fired, 0 HAL lines below E): One UI's global log.tag is E and
         # ColorOS keeps it, so the HAL lines it reads were never written. Those five tags at the levels it reads, for
@@ -1648,9 +1652,12 @@ if [ -f /data/guest_audio.flag ]; then
         # stream stayed shut (S26 02e9ebd1: a2dp-suspend 0, still not ready). Again after
         # each restart of this audioserver (a new HAL starts suspended).
         unsusp() {
-            [ "$(getprop ro.soc.manufacturer)" = Samsung ] || return 0
+            case "$(getprop ro.soc.manufacturer):$(getprop ro.product.model):$(getprop ro.product.device)" in
+                Samsung:*|*:SM-X115*:*|*:*:gta9) ;;
+                *) return 0 ;;
+            esac
             r=$({ /system/bin/sh /data/oneos_genv.sh /system/bin/env CLASSPATH=/data/oneos_edm_stub.dex /system/bin/app_process /system/bin OneOSAudioParam "A2dpSuspended=false" || service call media.audio_flinger 18 i32 0 s16 "A2dpSuspended=false"; } 2>&1 | tr -s " \n" " " | head -c 60)
-            echo "$(date +%T) A2dpSuspended=false to the HAL before Bluetooth connects (Samsung SoC): $r"
+            echo "$(date +%T) A2dpSuspended=false to the HAL before Bluetooth connects: $r"
         }
         unsusp
         # Keep it the one servicemanager hands out (host init can bring
@@ -2068,6 +2075,7 @@ case "$bt_soc" in
     *) bt_mtk= ;;
 esac
 if [ "$bt_mtk" = 1 ] && [ "${ONEOS_GUEST_BT_RECOVER:-1}" = 1 ]; then
+    setprop log.tag.AHAL_BluetoothAudioPort I 2>/dev/null
     cat > /data/oneos_bt_recover.sh <<'BTRECOVEREOF'
 #!/system/bin/sh
 LOG=/data/oneos_bt_recover.log

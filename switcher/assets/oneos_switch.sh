@@ -2095,8 +2095,13 @@ BT_FRAG=$(grep -l -s "vendor.samsung.hardware.bluetooth.audio" /vendor/etc/vintf
 BT_SKUFRAG=""
 if [ -z "$BT_FRAG" ]; then
     BT_SKU=$(getprop ro.boot.product.vendor.sku)
+    BT_PLAT=$(getprop ro.board.platform)
     BT_SKUFRAG=$(grep -l -s "vendor.samsung.hardware.bluetooth.audio" ${BT_SKU:+"/vendor/etc/vintf/manifest_${BT_SKU}.xml"} \
+        ${BT_PLAT:+"/vendor/etc/vintf/manifest_${BT_PLAT}.xml"} \
         /odm/etc/vintf/manifest*.xml /odm/etc/vintf/manifest/*.xml 2>/dev/null | head -n 1)
+    if [ -n "$BT_SKUFRAG" ] && grep -qs 'ISehBluetoothAudioProviderFactory' "$BT_SKUFRAG"; then
+        BT_FRAG="$BT_SKUFRAG"
+    fi
 fi
 if [ "${ONEOS_GUEST_BT_AUDIO_BRIDGE:-1}" != 1 ]; then
     BT_WHY="off (ONEOS_GUEST_BT_AUDIO_BRIDGE=$ONEOS_GUEST_BT_AUDIO_BRIDGE)"
@@ -2109,7 +2114,7 @@ elif [ -z "$BT_FRAG" ]; then
     BT_WHY="not needed (no vendor manifest declares Samsung's Bluetooth audio HAL)"
 elif chmod 755 "$STAGE/oneos_btaudio" && [ "$(timeout 5 "$STAGE/oneos_btaudio" --declared "$BTA_AOSP" 2>/dev/null)" = 1 ]; then
     BT_WHY="not needed (the vendor declares Android's factory itself)"
-elif ! grep -qs 'ISehBluetoothAudioProviderFactory' /vendor/etc/vintf/manifest/*.xml /vendor/etc/vintf/manifest.xml && grep -q 'ISehBluetoothAudioProvidersFactory' "$BT_FRAG"; then
+elif ! grep -qs 'ISehBluetoothAudioProviderFactory' "$BT_FRAG" /vendor/etc/vintf/manifest/*.xml /vendor/etc/vintf/manifest.xml && grep -q 'ISehBluetoothAudioProvidersFactory' "$BT_FRAG"; then
     # A25, A33, S23 FE: Samsung's older HIDL factory (...ProvidersFactory). The
     # bridge speaks AIDL to Samsung's AIDL one, which never registers here: no
     # 15 s wait for it.
