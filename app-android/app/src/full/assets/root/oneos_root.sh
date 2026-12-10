@@ -1573,6 +1573,17 @@ a17_on_a16_set() { # <profile> <image>
     if [ "$ONEOS_A17_ON_A16" = 1 ] && [ "$2" = nothingos5-asteroids ] && in_list "$1" "$COLOROS_A16_PROFILES"; then
         echo nothing-a-a16; return 0
     fi
+    # Any other enabled phone running on One UI 8 / 8.5 (SDK 36): use the dedicated One UI 8 sets where they exist.
+    if [ "$ONEOS_A17_ON_A16" = 1 ] && [ "$(getprop ro.build.version.sdk 2>/dev/null)" = 36 ]; then
+        case "$2" in
+            coloros17-findx9u-in-1105)
+                case "$1" in f8u|f8|f7|f6|f5|f4) ;; *) in_list "$1" "$A17_ON_A16_PROFILES" && { echo x9u-in-1105-a16; return 0; } ;; esac ;;
+            evox17-garnet)
+                [ "$ONEOS_AOSP_ON_A16" = 1 ] && { in_list "$1" "$A17_ON_A16_PROFILES" || [ "$1" = f8u ] || [ "$1" = f8 ]; } && { echo evox-a16; return 0; } ;;
+            nothingos5-asteroids)
+                case "$1" in a*|m*|e*|tab-a9) in_list "$1" "$A17_ON_A16_PROFILES" && { echo nothing-a-a16; return 0; } ;; esac ;;
+        esac
+    fi
     [ "$ONEOS_A17_ON_A16" = 1 ] && [ "$2" = oneui95-s948b ] && in_list "$1" "$A17_ON_A16_PROFILES" || return 1
     # 0.5.57 (One UI 9.5 beta 2): only on a One UI 8 phone (SDK 36), as Profiles.withOneUi95OnA16 with the app's
     # Experimental.hostSdk. A One UI 9 phone keeps the plain oneui95 set: the One UI 8 set's jars are still beta 1
@@ -1986,19 +1997,9 @@ check_env() { # <file> <form> <profile> <image>
 image_sdk() { # <image id>
     if in_list "$1" "$IMAGES_SDK36"; then echo 36; else echo "$IMAGE_SDK"; fi
 }
-# a17_on_a16 <image id>: the tester build's one pair, One UI 9.5 (SDK 37) on this phone's One UI 8 (SDK 36).
+# a17_on_a16 <image id>: when ONEOS_A17_ON_A16=1, any Android 17 (SDK 37) image may run on One UI 8 / 8.5 (SDK 36).
 a17_on_a16() {
-    [ "$ONEOS_A17_ON_A16" = 1 ] && [ "$(image_sdk "$1")" = 37 ] && [ "$(getprop ro.build.version.sdk)" = 36 ] || return 1
-    case "$1" in
-        oneui95-s948b) return 0 ;;
-        # 0.5.51: ColorOS 17 on the S22s held on One UI 8 (a17_on_a16_set); its set reads the codes at runtime too.
-        coloros17-findx9u-in-1105) in_list "${M_PROFILE:-${P_PROFILE:-}}" "$COLOROS_A16_PROFILES" ;;
-        # 0.5.57 testing APK (ONEOS_AOSP_ON_A16=1): Evolution X on the same S22s; its set reads the codes at runtime too.
-        evox17-garnet) [ "$ONEOS_AOSP_ON_A16" = 1 ] && in_list "${M_PROFILE:-${P_PROFILE:-}}" "$COLOROS_A16_PROFILES" ;;
-        # 0.5.59 (pull request #416): Nothing OS 5 on the same S22s; its set reads the codes at runtime too.
-        nothingos5-asteroids) in_list "${M_PROFILE:-${P_PROFILE:-}}" "$COLOROS_A16_PROFILES" ;;
-        *) return 1 ;;
-    esac
+    [ "$ONEOS_A17_ON_A16" = 1 ] && [ "$(image_sdk "$1")" = 37 ] && [ "$(getprop ro.build.version.sdk)" = 36 ]
 }
 check_table() { # <file> <image id>
     f=$1

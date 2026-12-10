@@ -55,19 +55,15 @@ object Experimental {
     const val A17_IMAGE_SDK = 37
 
     /**
-     * One UI 9.5 on a One UI 8 phone, in a build with [on]; and 0.5.51 (owner: ColorOS for the S22s) ColorOS 17 Find X9
-     * Ultra IN, only with its One UI 8 set [PackageSets.ID_X9U_IN_1105_A16] ([setId], the choice's set): its plain set
-     * lacks the image's Android 17 modules One UI 8 cannot lend. 0.5.57: Evolution X the same way, only with
-     * [PackageSets.ID_EVOX_A16] ([AOSP_A16_SETS]). 0.5.59 (pull request #416): Nothing OS 5 (Asteroids), only with
-     * [PackageSets.ID_NOTHING_A_A16].
+     * Any Android 17 (SDK 37) image on a One UI 8 / 8.5 (Android 16, SDK 36) phone when [on] is enabled.
+     * Every Android 17 package set reads the phone's installd codes at runtime (OneOSInstalldCodes), and
+     * where dedicated One UI 8 sets exist (oneui95-a16, x9u-in-1105-a16, nothing-a-a16, evox-a16), the
+     * profile builders swap them in automatically on SDK 36 hosts.
      */
     fun a17OnA16Pair(hostSdk: Int, image: ImageRef?, on: Boolean = a17OnA16, setId: String? = null): Boolean =
-        on && hostSdk == A16_HOST_SDK && image != null && image.sdk == A17_IMAGE_SDK &&
-            (image.id == Images.ID_ONEUI95 || (image.id == Images.ID_FIND_X9U_IN_1105 && setId == PackageSets.ID_X9U_IN_1105_A16) ||
-                (image.id == Images.ID_NOTHING_ASTEROIDS && setId == PackageSets.ID_NOTHING_A_A16) ||
-                (setId != null && AOSP_A16_SETS[image.id] == setId))
+        on && hostSdk == A16_HOST_SDK && image != null && image.sdk == A17_IMAGE_SDK
 
-    /** [profile] offers One UI 9.5 to this SDK [hostSdk] phone in a build with [on] (no system chosen yet). */
+    /** [profile] offers an Android 17 image to this SDK [hostSdk] phone in a build with [on] (no system chosen yet). */
     fun a17OnA16Offered(hostSdk: Int, profile: PhoneProfile?, on: Boolean = a17OnA16, images: List<ImageRef> = Images.ALL): Boolean =
         profile != null && profile.choices.any { a17OnA16Pair(hostSdk, Images.byId(it.imageId, images), on, it.packageSetId) }
 }

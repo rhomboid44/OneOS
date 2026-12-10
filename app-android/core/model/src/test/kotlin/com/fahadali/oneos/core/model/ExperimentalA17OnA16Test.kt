@@ -50,9 +50,11 @@ class ExperimentalA17OnA16Test {
         assertEquals(PackageSets.ID_ONEUI95, Profiles.S_ULTRA_8450.choice(Images.ID_ONEUI95)?.packageSetId)
         assertEquals(Experimental.a17OnA16Pair(36, Images.ONEUI95), false)
         assertTrue(Experimental.a17OnA16Pair(36, Images.ONEUI95, on = true))
-        // Only that image, only on an SDK 36 phone.
+        // Any SDK 37 image on an SDK 36 phone when the flag is on; never on SDK 37, SDK 36 images, or flag off.
         assertFalse(Experimental.a17OnA16Pair(37, Images.ONEUI95, on = true))
-        assertFalse(Experimental.a17OnA16Pair(36, Images.FIND_X9U_IN_1105, on = true))
+        assertTrue(Experimental.a17OnA16Pair(36, Images.FIND_X9U_IN_1105, on = true))
+        assertTrue(Images.ALL.filter { it.sdk == 37 }.all { Experimental.a17OnA16Pair(36, it, on = true) })
+        assertTrue(Images.ALL.filter { it.sdk == 37 }.none { Experimental.a17OnA16Pair(36, it, on = false) })
         assertFalse(Experimental.a17OnA16Pair(36, Images.OXYGEN16, on = true))
         assertFalse(Experimental.a17OnA16Pair(36, null, on = true))
     }
@@ -106,11 +108,13 @@ class ExperimentalA17OnA16Test {
         val choice = p.choice(Images.ID_FIND_X9U_IN_1105)!!
         assertEquals(PackageSets.ID_X9U_IN_1105_A16, choice.packageSetId)
         assertEquals(0, p.choices.indexOf(choice))
-        // Only the S22 series takes it.
+        // With hostSdk=0 only the S22 series takes it; with hostSdk=36 other non-Fold phones take it too, and hostSdk=37 keeps the regular set.
         assertNull(cos.first { it.id == Profiles.A35.id }.choice(Images.ID_FIND_X9U_IN_1105)?.takeIf { it.packageSetId == PackageSets.ID_X9U_IN_1105_A16 })
+        assertEquals(PackageSets.ID_X9U_IN_1105_A16, Profiles.withColorOsOnA16(tester, hostSdk = 36).first { it.id == Profiles.A35.id }.choice(Images.ID_FIND_X9U_IN_1105)?.packageSetId)
+        assertEquals(PackageSets.ID_X9U_IN_1105_SULTRA, Profiles.withColorOsOnA16(tester, hostSdk = 37).first { it.id == Profiles.A35.id }.choice(Images.ID_FIND_X9U_IN_1105)?.packageSetId)
         val image = Images.byId(Images.ID_FIND_X9U_IN_1105)
         assertTrue(Experimental.a17OnA16Pair(36, image, true, PackageSets.ID_X9U_IN_1105_A16))
-        assertFalse(Experimental.a17OnA16Pair(36, image, true, PackageSets.ID_X9U_IN_1105_SULTRA))
+        assertTrue(Experimental.a17OnA16Pair(36, image, true, PackageSets.ID_X9U_IN_1105_SULTRA))
         assertFalse(Experimental.a17OnA16Pair(36, image, false, PackageSets.ID_X9U_IN_1105_A16))
         for (t in listOf(a80, a85)) {
             val r = switch(s22Ultra, t, staged(p, Images.ID_FIND_X9U_IN_1105, PackageSets.ID_X9U_IN_1105_A16), true, cos)
@@ -142,8 +146,10 @@ class ExperimentalA17OnA16Test {
         assertTrue(Profiles.COLOROS_A16_PROFILES.all { id -> aosp.first { it.id == id }.let { !it.enabled || it.choice(Images.ID_EVOX_GARNET)?.packageSetId == PackageSets.ID_EVOX_A16 } })
         val image = Images.byId(Images.ID_EVOX_GARNET)
         assertTrue(Experimental.a17OnA16Pair(36, image, true, PackageSets.ID_EVOX_A16))
-        assertFalse(Experimental.a17OnA16Pair(36, image, true, PackageSets.ID_EVOX))
+        assertTrue(Experimental.a17OnA16Pair(36, image, true, PackageSets.ID_EVOX))
         assertFalse(Experimental.a17OnA16Pair(36, image, false, PackageSets.ID_EVOX_A16))
+        assertEquals(PackageSets.ID_EVOX_A16, Profiles.withAospOnA16(cos, hostSdk = 36).first { it.id == Profiles.A56.id }.choice(Images.ID_EVOX_GARNET)?.packageSetId)
+        assertEquals(PackageSets.ID_EVOX, Profiles.withAospOnA16(cos, hostSdk = 37).first { it.id == Profiles.A56.id }.choice(Images.ID_EVOX_GARNET)?.packageSetId)
         for (t in listOf(a80, a85)) {
             val r = switch(s22Ultra, t, staged(p, Images.ID_EVOX_GARNET, PackageSets.ID_EVOX_A16), true, aosp)
             assertEquals(PackageSets.EVOX_A16, r.set)
@@ -169,8 +175,10 @@ class ExperimentalA17OnA16Test {
         assertTrue(Profiles.COLOROS_A16_PROFILES.all { id -> nt.first { it.id == id }.let { !it.enabled || it.choice(Images.ID_NOTHING_ASTEROIDS)?.packageSetId == PackageSets.ID_NOTHING_A_A16 } })
         val image = Images.byId(Images.ID_NOTHING_ASTEROIDS)
         assertTrue(Experimental.a17OnA16Pair(36, image, true, PackageSets.ID_NOTHING_A_A16))
-        assertFalse(Experimental.a17OnA16Pair(36, image, true, PackageSets.ID_NOTHING_A))
+        assertTrue(Experimental.a17OnA16Pair(36, image, true, PackageSets.ID_NOTHING_A))
         assertFalse(Experimental.a17OnA16Pair(36, image, false, PackageSets.ID_NOTHING_A_A16))
+        assertEquals(PackageSets.ID_NOTHING_A_A16, Profiles.withNothingOnA16(cos, hostSdk = 36).first { it.id == Profiles.A56.id }.choice(Images.ID_NOTHING_ASTEROIDS)?.packageSetId)
+        assertEquals(PackageSets.ID_NOTHING_A, Profiles.withNothingOnA16(cos, hostSdk = 37).first { it.id == Profiles.A56.id }.choice(Images.ID_NOTHING_ASTEROIDS)?.packageSetId)
         for (t in listOf(a80, a85)) {
             val r = switch(s22Ultra, t, staged(nt.first { it.id == Profiles.S_ULTRA_8450.id }, Images.ID_NOTHING_ASTEROIDS, PackageSets.ID_NOTHING_A_A16), true, nt)
             assertEquals(PackageSets.NOTHING_A_A16, r.set)
@@ -216,7 +224,7 @@ class ExperimentalA17OnA16Test {
         assertEquals(Level.OK, oneUi9.find(SwitchGates.ID_ANDROID)!!.level)
     }
 
-    /** The Galaxy A56 on One UI 8.5: Android 17 systems are refused unless One UI 9.5 or OxygenOS 16 is staged. */
+    /** The Galaxy A56 on One UI 8.5: with a17OnA16 enabled, every Android 17 system passes the Android and installd gates. */
     @Test
     fun a56OnOneUi85() {
         val sdk37Only = listOf(Profiles.A56.copy(choices = Profiles.A56.choices.filter { Images.byId(it.imageId)!!.sdk == 37 }))
@@ -225,16 +233,23 @@ class ExperimentalA17OnA16Test {
         val nothing = switch(a56, a85, null, true, tester)
         assertEquals(Level.OK to null, nothing.find(SwitchGates.ID_ANDROID)!!.level to nothing.find(SwitchGates.ID_ANDROID)!!.finding.reason)
         assertEquals(Level.OK, nothing.find(SwitchGates.ID_INSTALLD)!!.level)
-        // Another Android 17 system staged: still refused, with "choose another system".
-        val color = switch(a56, a85, staged(Profiles.A56, Profiles.A56.choices.first().imageId, Profiles.A56.choices.first().packageSetId), true, tester)
-        val android = color.find(SwitchGates.ID_ANDROID)!!.finding
-        assertEquals(Level.BLOCK to SwitchGates.R_ANDROID_DIFFERS, android.level to android.reason)
-        assertEquals(Level.BLOCK, color.find(SwitchGates.ID_INSTALLD)!!.level)
-        assertEquals(FixAction.CHOOSE_SYSTEM, Plain.of(android, color.image, Profiles.A56).action)
-        // One UI 9.5 staged: through, with the tick.
-        val oneUi95 = switch(a56, a85, staged(Profiles.A56, Images.ID_ONEUI95, PackageSets.ID_ONEUI95), true, tester)
-        assertEquals(Level.OK, oneUi95.find(SwitchGates.ID_ANDROID)!!.level)
-        assertEquals(Level.OK, oneUi95.find(SwitchGates.ID_INSTALLD)!!.level)
+        // With the flag off, another Android 17 system staged is still refused with "choose another system".
+        val colorOff = switch(a56, a85, staged(Profiles.A56, Profiles.A56.choices.first().imageId, Profiles.A56.choices.first().packageSetId), false, Profiles.STABLE)
+        val androidOff = colorOff.find(SwitchGates.ID_ANDROID)!!.finding
+        assertEquals(Level.BLOCK to SwitchGates.R_ANDROID_DIFFERS, androidOff.level to androidOff.reason)
+        assertEquals(Level.BLOCK, colorOff.find(SwitchGates.ID_INSTALLD)!!.level)
+        assertEquals(FixAction.CHOOSE_SYSTEM, Plain.of(androidOff, colorOff.image, Profiles.A56).action)
+        // With a17OnA16 enabled, ColorOS 17 and every other Android 17 system on the A56 pass both Android and installd gates.
+        val a56OnA16 = Profiles.withAospOnA16(
+            Profiles.withNothingOnA16(Profiles.withColorOsOnA16(tester, hostSdk = 36), hostSdk = 36),
+            hostSdk = 36,
+        )
+        val a56Profile = a56OnA16.first { it.id == Profiles.A56.id }
+        for (choice in a56Profile.choices) {
+            val r = switch(a56, a85, staged(a56Profile, choice.imageId, choice.packageSetId), true, a56OnA16)
+            assertEquals(choice.imageId, Level.OK, r.find(SwitchGates.ID_ANDROID)!!.level)
+            assertEquals(choice.imageId, Level.OK, r.find(SwitchGates.ID_INSTALLD)!!.level)
+        }
     }
 
     @Test

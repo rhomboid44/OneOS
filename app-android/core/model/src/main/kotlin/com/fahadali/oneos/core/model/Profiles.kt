@@ -1584,19 +1584,23 @@ object Profiles {
     private val X9U_IN_1105_A16_CHOICE = ImageChoice(Images.ID_FIND_X9U_IN_1105, PackageSets.ID_X9U_IN_1105_A16, tested = true)
 
     /**
-     * 0.5.51: the S22s in [COLOROS_A16_PROFILES] take ColorOS 17 (Find X9 Ultra IN) with its One UI 8 set
-     * ([PackageSets.X9U_IN_1105_A16]).
+     * 0.5.51: the S22s in [COLOROS_A16_PROFILES] (and any enabled profile running on an Android 16 / SDK 36 host)
+     * take ColorOS 17 (Find X9 Ultra IN) with its One UI 8 set ([PackageSets.X9U_IN_1105_A16]).
      */
-    fun withColorOsOnA16(profiles: List<PhoneProfile>): List<PhoneProfile> = profiles.map { p ->
+    fun withColorOsOnA16(profiles: List<PhoneProfile>, hostSdk: Int = Experimental.hostSdk): List<PhoneProfile> = profiles.map { p ->
+        val apply = p.enabled && ((p.id in COLOROS_A16_PROFILES && (hostSdk == 0 || hostSdk == Experimental.A16_HOST_SDK)) || hostSdk == Experimental.A16_HOST_SDK)
         when {
-            !p.enabled || p.id !in COLOROS_A16_PROFILES -> p
+            !apply -> p
             p.choices.any { it.imageId == Images.ID_FIND_X9U_IN_1105 } -> p.copy(choices = p.choices.map {
-                if (it.imageId == Images.ID_FIND_X9U_IN_1105) X9U_IN_1105_A16_CHOICE else it
+                if (it.imageId == Images.ID_FIND_X9U_IN_1105) {
+                    if (p.id in COLOROS_A16_PROFILES) X9U_IN_1105_A16_CHOICE else it.copy(packageSetId = PackageSets.ID_X9U_IN_1105_A16)
+                } else it
             })
-            else -> {
+            p.id in COLOROS_A16_PROFILES -> {
                 val at = p.choices.indexOfFirst { it.imageId == Images.ID_ONEUI95 }.let { if (it < 0) p.choices.size else it + 1 }
                 p.copy(choices = p.choices.subList(0, at) + X9U_IN_1105_A16_CHOICE + p.choices.subList(at, p.choices.size))
             }
+            else -> p
         }
     }
 
@@ -1605,36 +1609,42 @@ object Profiles {
 
     /**
      * 0.5.59 (pull request #416, ItsJustJoshDev: "Nothing OS 5 S22 Support", owner approved): the S22s in
-     * [COLOROS_A16_PROFILES] take Nothing OS 5 with its One UI 8 set ([PackageSets.NOTHING_A_A16]). Root's
-     * a17_on_a16_set routes the same pairs.
+     * [COLOROS_A16_PROFILES] (and any enabled profile with Asteroids running on an Android 16 / SDK 36 host)
+     * take Nothing OS 5 with its One UI 8 set ([PackageSets.NOTHING_A_A16]). Root's a17_on_a16_set routes the same pairs.
      */
-    fun withNothingOnA16(profiles: List<PhoneProfile>): List<PhoneProfile> = profiles.map { p ->
+    fun withNothingOnA16(profiles: List<PhoneProfile>, hostSdk: Int = Experimental.hostSdk): List<PhoneProfile> = profiles.map { p ->
+        val apply = p.enabled && ((p.id in COLOROS_A16_PROFILES && (hostSdk == 0 || hostSdk == Experimental.A16_HOST_SDK)) || hostSdk == Experimental.A16_HOST_SDK)
         when {
-            !p.enabled || p.id !in COLOROS_A16_PROFILES -> p
+            !apply -> p
             p.choices.any { it.imageId == Images.ID_NOTHING_ASTEROIDS } -> p.copy(choices = p.choices.map {
                 if (it.imageId == Images.ID_NOTHING_ASTEROIDS) it.copy(packageSetId = PackageSets.ID_NOTHING_A_A16) else it
             })
-            else -> {
+            p.id in COLOROS_A16_PROFILES -> {
                 val at = (p.choices.indexOfFirst { it.packageSetId == PackageSets.ID_X9U_IN_1105_A16 }.takeIf { it >= 0 }
                     ?: p.choices.indexOfFirst { it.imageId == Images.ID_ONEUI95 }).let { if (it < 0) p.choices.size else it + 1 }
                 p.copy(choices = p.choices.subList(0, at) + NOTHING_A_A16_CHOICE + p.choices.subList(at, p.choices.size))
             }
+            else -> p
         }
     }
 
     /**
-     * 0.5.57: the S22s in [COLOROS_A16_PROFILES] take the AOSP-family systems of [Experimental.AOSP_A16_SETS] with
-     * their One UI 8 sets (Evolution X: [PackageSets.EVOX_A16]). Root's AOSP_A16 rows (oneos_root.sh a17_on_a16_set) agree.
+     * 0.5.57: the S22s in [COLOROS_A16_PROFILES] (and any enabled profile running on an Android 16 / SDK 36 host)
+     * take the AOSP-family systems of [Experimental.AOSP_A16_SETS] with their One UI 8 sets (Evolution X:
+     * [PackageSets.EVOX_A16]). Root's a17_on_a16_set routes the same pairs.
      */
-    fun withAospOnA16(profiles: List<PhoneProfile>): List<PhoneProfile> = profiles.map { p ->
-        if (!p.enabled || p.id !in COLOROS_A16_PROFILES) p
+    fun withAospOnA16(profiles: List<PhoneProfile>, hostSdk: Int = Experimental.hostSdk): List<PhoneProfile> = profiles.map { p ->
+        val apply = p.enabled && ((p.id in COLOROS_A16_PROFILES && (hostSdk == 0 || hostSdk == Experimental.A16_HOST_SDK)) || hostSdk == Experimental.A16_HOST_SDK)
+        if (!apply) p
         else {
             val swapped = p.choices.map { c ->
                 val set = Experimental.AOSP_A16_SETS[c.imageId]
                 if (set != null && c.packageSetId != set) c.copy(packageSetId = set) else c
             }
-            val add = Experimental.AOSP_A16_SETS.filter { (image, _) -> swapped.none { it.imageId == image } }
-                .map { (image, set) -> ImageChoice(image, set, tested = false) }
+            val add = if (p.id in COLOROS_A16_PROFILES) {
+                Experimental.AOSP_A16_SETS.filter { (image, _) -> swapped.none { it.imageId == image } }
+                    .map { (image, set) -> ImageChoice(image, set, tested = false) }
+            } else emptyList()
             val result = if (add.isEmpty()) swapped else {
                 val at = (swapped.indexOfFirst { it.packageSetId == PackageSets.ID_X9U_IN_1105_A16 }.takeIf { it >= 0 }
                     ?: swapped.indexOfFirst { it.imageId == Images.ID_ONEUI95 }).let { if (it < 0) swapped.size else it + 1 }

@@ -2465,19 +2465,33 @@ class StageScriptTest {
             fr.writeProps()
             refused(s.launch(), "not its file set")
         }
-        // The Galaxy A56 on One UI 8.5 in the tester build: One UI 9.5 launches, its usual Android 17 system does not.
-        eachShell(testerScript) { fr ->
+        // The Galaxy A56 on One UI 8.5: refused in the shipped script (ONEOS_A17_ON_A16=0), allowed for Android 17
+        // systems in the tester script (ONEOS_A17_ON_A16=1).
+        eachShell(shipped) { fr ->
             phone(fr, "SM-A566B", "a56x", "s5e8855")
             val color = Stager(fr, Profiles.A56)
             val runs = stage(fr, color, a85)
             for (r in runs.dropLast(3)) color.ok(r)
             refused(runs[runs.size - 3], "installd table differs")
         }
-        eachShell(testerScript) { fr ->
+        eachShell(shipped) { fr ->
             phone(fr, "SM-A566B", "a56x", "s5e8855")
             val color = Stager(fr, Profiles.A56)
             for (r in stage(fr, color, File(patches, "host_installd.txt").readText())) color.ok(r)
             refused(color.launch(), "Android SDK 36, the image is 37")
+        }
+        val a56OnA16 = Profiles.withColorOsOnA16(tester, hostSdk = 36).first { it.id == Profiles.A56.id }
+        eachShell(testerScript) { fr ->
+            phone(fr, "SM-A566B", "a56x", "s5e8855")
+            val color = Stager(fr, a56OnA16, Images.ID_FIND_X9U_IN_1105)
+            for (r in stage(fr, color, a85)) color.ok(r)
+            refused(color.launch(), "test root: every launch check passed")
+        }
+        eachShell(testerScript) { fr ->
+            phone(fr, "SM-A566B", "a56x", "s5e8855")
+            val hyper = Stager(fr, a56OnA16, Images.ID_HYPEROS_LHASA)
+            for (r in stage(fr, hyper, a85)) hyper.ok(r)
+            refused(hyper.launch(), "test root: every launch check passed")
         }
         // 0.5.51's ColorOS testing APK: ColorOS 17 on an S22 Ultra held on One UI 8 takes One UI 8.0's and 8.5's tables
         // (tester abhera, 11-26: refused "installd table differs" at Get app installs ready).
