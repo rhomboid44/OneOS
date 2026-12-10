@@ -4,25 +4,19 @@
 
 The OneOS phone app, application id and package `com.fahadali.oneos`: Kotlin,
 One UI look (SESL + `io.github.oneuiproject:design`). Design and milestones: `docs/app/DESIGN.md`.
-This is **Friend build 2, `0.3.7`** (versionCode 11). Friend build 2 (0.3.0)
-is the first build that switches: it checks the ColorOS image the user
-downloaded, prepares it in `/data/local/tmp/oneos` as root, runs every
-safety gate and starts ColorOS; Volume Up+Down (3 s) returns to One UI. It
+This is **OneOS `0.5.65`** (versionCode 208). OneOS
+checks the downloaded guest system image, prepares it in `/data/local/tmp/oneos` as root, runs every
+safety gate and switches to the selected OS; Volume Up+Down (3 s) returns to One UI. It
 keeps everything of M1 and Friend build 1 (the device report, the read-only
-tests and the findings). Phones and images (0.3.7): the Z Fold (F8U) takes
-the Find N6 image or, from 0.3.7, the Pixel 11 Fold image (both have run on
-it; the Pixel one so far staged over adb only); the Galaxy S26 Ultra
-(SM-S948), S25 Ultra (SM-S938, on from 0.3.1) and, from 0.3.4, the Galaxy
-S25 (SM-S931) take the Find X9 Ultra CN image (first sessions). No adb, no
-server and no OneLineage switcher on the phone.
+tests and the findings).
 
 From 0.3.4 one codebase builds **two apps** (Gradle flavor dimension
 `edition`):
 
 | Flavor | App | Application id | Version | What it has |
 | --- | --- | --- | --- | --- |
-| `full` | **OneOS** | `com.fahadali.oneos` | `0.3.7` (11) | everything below: device report, Run tests, findings, OS image, Prepare, Switch, gap splash, Last session |
-| `probe` | **OneOS Probe** | `com.fahadali.oneos.probe` | `0.3.7-probe` (11) | only the device report, Before you start (its own text: it only reads), Run tests (the read-only probe), Findings (redacted bundle, preview, Share, Save) and About |
+| `full` | **OneOS** | `com.fahadali.oneos` | `0.5.65` (208) | everything below: device report, Run tests, findings, OS image, Prepare, Switch, gap splash, Last session |
+| `probe` | **OneOS Probe** | `com.fahadali.oneos.probe` | `0.5.65-probe` (208) | only the device report, Before you start (its own text: it only reads), Run tests (the read-only probe), Findings (redacted bundle, preview, Share, Save) and About |
 
 OneOS Probe is for anyone who only wants to run the read-only tests and share
 the findings (kept separate so people can use it on its own). It
@@ -455,11 +449,16 @@ git; 0.3.3-0.3.6 also needed `../out/overlays_x9u_in`) and `dash` or
 `busybox` for the root script's tests.
 
 ```sh
+# From repo root: build and stage guest_manager.apk first for full builds:
+./scripts/build-guest-manager.sh --debug
+
 cd app-android
-# Both apps, release (what testers get) and debug, all tests, lint of both:
+# Both apps (debug) and unit tests:
+./gradlew --max-workers=3 :core:model:test :core:safety:test :core:root:test assembleProbeDebug assembleFullDebug
+# Both apps, release and debug, all tests, lint of both:
 ./gradlew --max-workers=3 assembleFullRelease assembleProbeRelease assembleFullDebug assembleProbeDebug test lintFullDebug lintProbeDebug
-# Only OneOS Probe (needs no ../out overlay sets):
-./gradlew --max-workers=3 assembleProbeRelease
+# Only OneOS Probe (needs no guest_manager.apk or ../out overlay sets):
+./gradlew --max-workers=3 assembleProbeDebug
 ```
 
 - OneOS: `app/build/outputs/apk/full/{debug,release}/app-full-{debug,release}.apk`:
@@ -535,7 +534,9 @@ shared debug key, keeping the root grant. Keep an offline copy of the key.
 R8 is off (`isMinifyEnabled = false`), so the release has the same code as
 the debug build; SESL and dexlib2 use reflection that shrinking could break.
 
-Versions (`gradle/libs.versions.toml`): Gradle 9.5.0 (wrapper), AGP 9.3.3,
+`switcher/assets/guest_vector.bundle` is optional: when omitted from a clean checkout, `:app:oneosFiles` skips it and `guest_runtime.sh` leaves `zygisk_vector` unpacked only if the bundle was staged.
+
+Versions (`gradle/libs.versions.toml`): Gradle 9.8.0 (wrapper), AGP 9.4.1,
 Kotlin 2.4.21 for every module (AGP's built-in Kotlin picks up the same KGP),
 `compileSdk release(37)`, `targetSdk 36`, `minSdk 31`, JVM target 21. SESL:
 `io.github.oneuiproject.sesl:{core 1.3.0, appcompat 1.4.0, material 1.5.0,

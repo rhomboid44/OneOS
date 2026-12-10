@@ -229,18 +229,25 @@ class GatesTest {
             assertEquals(model, SwitchGates.R_ANDROID_DIFFERS, s23Color.find(SwitchGates.ID_ANDROID)!!.finding.reason)
         }
 
-        // Galaxy A56: every system is Android 17. "Update One UI first", and the installd gate has nothing to say.
-        val older = on(bar("SM-A566B", "a56x", SocProps(manufacturer = "Samsung", model = "s5e8855")))
-        assertEquals(Profiles.A56, older.profile)
+        // Galaxy A56 now offers OxygenOS 16 on One UI 8.5; when a profile only offers Android 17 systems,
+        // "Update One UI first" blocks and the installd gate has nothing to say.
+        val a56Facts = bar("SM-A566B", "a56x", SocProps(manufacturer = "Samsung", model = "s5e8855"))
+        val a56OnStock = on(a56Facts)
+        assertEquals(Profiles.A56, a56OnStock.profile)
+        assertEquals(Level.OK, a56OnStock.level(SwitchGates.ID_ANDROID))
+        assertEquals(SwitchGates.R_IMAGE_NOTHING, a56OnStock.find(SwitchGates.ID_IMAGE)!!.finding.reason)
+        val sdk37Only = Profiles.A56.copy(choices = Profiles.A56.choices.filter { Images.byId(it.imageId)!!.sdk == 37 })
+        val older = SwitchGates.evaluate(GatePhase.SWITCH, GateInput(a56Facts, false, false, table, empty, expectedInstalldA16 = a16, appVersionCode = 4), listOf(sdk37Only))
+        assertEquals(sdk37Only, older.profile)
         val android = older.find(SwitchGates.ID_ANDROID)!!.finding
         assertEquals(Level.BLOCK to SwitchGates.R_ANDROID_OLDER, android.level to android.reason)
         assertTrue(android.detail, android.detail.contains("the systems for the Galaxy A56 are Android 17 (SDK 37)"))
         assertEquals(Level.OK, older.level(SwitchGates.ID_INSTALLD))
-        val plain = Plain.of(android, null, Profiles.A56, PlainFacts(phoneAndroid = "16"))
+        val plain = Plain.of(android, null, sdk37Only, PlainFacts(phoneAndroid = "16"))
         assertEquals("Update One UI first", plain.title)
         assertEquals("The systems for your Galaxy A56 need Android 17. Your phone has Android 16: update One UI, then open OneOS again.", plain.line)
         assertEquals(FixAction.NONE, plain.action)
-        assertEquals("The systems for your Galaxy A56 need Android 17: update One UI, then open OneOS again.", Plain.of(android, null, Profiles.A56).line)
+        assertEquals("The systems for your Galaxy A56 need Android 17: update One UI, then open OneOS again.", Plain.of(android, null, sdk37Only).line)
         // The longest phone name keeps the line within its limit.
         for (p in Profiles.BUILT_IN) {
             val line = Plain.of(android, null, p, PlainFacts(phoneAndroid = "16")).line
@@ -575,10 +582,10 @@ class GatesTest {
             // 0.4.10: the S26 Ultra also takes the Pixel 11 Pro image (SM8850 has SVE); 0.4.11: the IN build first;
             // 0.4.22: the SM8750 phones the Pixel 9 Pro XL image (no SVE needed).
             val usual = listOf(Images.FIND_X9U_IN_1105)
-            // 0.4.27: Infinity-X, on every phone; 0.5.06: LineageOS 24 after it; 0.4.31: HyperOS; then Nothing OS.
-            val last = listOf(Images.NOTHING_METROID, Images.ORIGINOS7, Images.PIXELOS_ONYX, Images.EVOX_GARNET, Images.PIXEL18_PANTHER, Images.ONEUI95) // 0.4.35 the S26 Ultra, 0.4.36 the S25s too; 0.4.73 OriginOS 7; 0.5.22 One UI 9.5; 0.5.61 Pixel 18
+            val middle = listOf(Images.INFINITYX, Images.LINEAGE24, Images.HYPEROS_LHASA, Images.HYPEROS_HONGKONG, Images.OXYGEN16)
+            val last = listOf(Images.NOTHING_METROID, Images.ORIGINOS7, Images.PIXELOS_ONYX, Images.EVOX_GARNET, Images.ANDROID18_GSI, Images.PIXEL18_PANTHER, Images.ONEUI95)
             assertEquals(
-                usual + (if (p == Profiles.S_ULTRA_8850) Images.PIXEL_KODIAK else Images.PIXEL_KOMODO) + Images.INFINITYX + Images.LINEAGE24 + Images.HYPEROS_LHASA + Images.HYPEROS_HONGKONG + last,
+                usual + (if (p == Profiles.S_ULTRA_8850) Images.PIXEL_KODIAK else Images.PIXEL_KOMODO) + middle + last,
                 p.images(),
             )
             for ((image, set) in listOf(Images.FIND_X9U_IN_1105 to PackageSets.X9U_IN_1105_SULTRA)) {

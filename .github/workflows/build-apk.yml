@@ -32,24 +32,34 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Build guest manager
-        env:
-          GH_PACKAGES_USER: ${{ github.actor }}
-          GH_PACKAGES_TOKEN: ${{ secrets.GH_PACKAGES_TOKEN || secrets.GITHUB_TOKEN }}
-        run: |
-          chmod +x scripts/build-guest-manager.sh
-          ./scripts/build-guest-manager.sh --debug
-
-      - name: Build OneOS FullDebug APK
+      - name: Run unit tests
         env:
           GH_PACKAGES_USER: ${{ github.actor }}
           GH_PACKAGES_TOKEN: ${{ secrets.GH_PACKAGES_TOKEN || secrets.GITHUB_TOKEN }}
         run: |
           chmod +x app-android/gradlew
-          ./app-android/gradlew -p app-android :app:assembleFullDebug
+          ./app-android/gradlew -p app-android :core:model:test :core:safety:test :core:root:testDebugUnitTest
 
-      - name: Upload APK artifact
+      - name: Build guest manager
+        env:
+          GH_PACKAGES_USER: ${{ github.actor }}
+          GH_PACKAGES_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          chmod +x scripts/build-guest-manager.sh
+          ./scripts/build-guest-manager.sh --debug
+
+      - name: Build OneOS ProbeDebug and FullDebug APKs
+        env:
+          GH_PACKAGES_USER: ${{ github.actor }}
+          GH_PACKAGES_TOKEN: ${{ secrets.GH_PACKAGES_TOKEN || secrets.GITHUB_TOKEN }}
+        run: |
+          chmod +x app-android/gradlew
+          ./app-android/gradlew -p app-android :app:assembleProbeDebug :app:assembleFullDebug
+
+      - name: Upload APK artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: OneOS-FullDebug-APK
-          path: app-android/app/build/outputs/apk/full/debug/*.apk
+          name: OneOS-Debug-APKs
+          path: |
+            app-android/app/build/outputs/apk/full/debug/*.apk
+            app-android/app/build/outputs/apk/probe/debug/*.apk

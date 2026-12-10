@@ -3,6 +3,7 @@ package com.fahadali.oneos.core.model
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
+import org.junit.Assume.assumeTrue
 import org.junit.Test
 import java.io.File
 
@@ -25,6 +26,7 @@ class InstalldExpectedTest {
     @Test
     fun oneUi95Table() {
         val t95 = File(fixture.parentFile, "host_installd_95.txt")
+        assumeTrue("host_installd_95.txt not present", t95.isFile)
         val lines = InstalldExpected.nonCommentLines(t95.readText())
         assertEquals(InstalldExpected.SHA256_95, Hashes.sha256(lines))
         assertEquals(67, lines.lines().count { it.isNotEmpty() })

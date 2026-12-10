@@ -48,6 +48,12 @@
           "tested": false
         },
         {
+          "image": "oxygenos16-cph2745",
+          "label": "OxygenOS 16, OnePlus CPH2745 build",
+          "set": "oxygen16",
+          "tested": false
+        },
+        {
           "image": "nothingos5-metroid",
           "label": "Nothing OS 5.0, Metroid build",
           "set": "nothing-f8u",
@@ -60,9 +66,27 @@
           "tested": true
         },
         {
+          "image": "pixelos17-onyx",
+          "label": "PixelOS 17, POCO F7 build",
+          "set": "pixelos",
+          "tested": false
+        },
+        {
           "image": "evox17-garnet",
           "label": "Evolution X 17, Redmi Note 13 Pro build",
           "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
+          "tested": false
+        },
+        {
+          "image": "pixel18-panther",
+          "label": "Pixel 18 (Android 18 Developer Preview, Pixel 7 build)",
+          "set": "pixel18",
           "tested": false
         },
         {
@@ -120,6 +144,12 @@
           "tested": false
         },
         {
+          "image": "oxygenos16-cph2745",
+          "label": "OxygenOS 16, OnePlus CPH2745 build",
+          "set": "oxygen16",
+          "tested": false
+        },
+        {
           "image": "nothingos5-metroid",
           "label": "Nothing OS 5.0, Metroid build",
           "set": "nothing-f8u",
@@ -141,6 +171,12 @@
           "image": "evox17-garnet",
           "label": "Evolution X 17, Redmi Note 13 Pro build",
           "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
           "tested": false
         },
         {
@@ -204,6 +240,12 @@
           "tested": false
         },
         {
+          "image": "oxygenos16-cph2745",
+          "label": "OxygenOS 16, OnePlus CPH2745 build",
+          "set": "oxygen16",
+          "tested": false
+        },
+        {
           "image": "nothingos5-metroid",
           "label": "Nothing OS 5.0, Metroid build",
           "set": "nothing-f8u",
@@ -225,6 +267,12 @@
           "image": "evox17-garnet",
           "label": "Evolution X 17, Redmi Note 13 Pro build",
           "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
           "tested": false
         },
         {
@@ -288,6 +336,12 @@
           "tested": true
         },
         {
+          "image": "oxygenos16-cph2745",
+          "label": "OxygenOS 16, OnePlus CPH2745 build",
+          "set": "oxygen16",
+          "tested": false
+        },
+        {
           "image": "nothingos5-metroid",
           "label": "Nothing OS 5.0, Metroid build",
           "set": "nothing-f8u",
@@ -309,6 +363,12 @@
           "image": "evox17-garnet",
           "label": "Evolution X 17, Redmi Note 13 Pro build",
           "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
           "tested": false
         },
         {
@@ -342,6 +402,12 @@
           "tested": false
         },
         {
+          "image": "pixel9proxl-komodo",
+          "label": "Pixel 9 Pro XL, komodo build",
+          "set": "pixel9-sultra",
+          "tested": false
+        },
+        {
           "image": "infinityx41-findx9u",
           "label": "Infinity-X 4.1, Find X9 Ultra build",
           "set": "infinityx",
@@ -366,6 +432,12 @@
           "tested": false
         },
         {
+          "image": "oxygenos16-cph2745",
+          "label": "OxygenOS 16, OnePlus CPH2745 build",
+          "set": "oxygen16",
+          "tested": false
+        },
+        {
           "image": "nothingos5-metroid",
           "label": "Nothing OS 5.0, Metroid build",
           "set": "nothing-f8u",
@@ -378,9 +450,27 @@
           "tested": false
         },
         {
+          "image": "pixelos17-onyx",
+          "label": "PixelOS 17, POCO F7 build",
+          "set": "pixelos",
+          "tested": false
+        },
+        {
           "image": "evox17-garnet",
           "label": "Evolution X 17, Redmi Note 13 Pro build",
           "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
+          "tested": false
+        },
+        {
+          "image": "pixel18-panther",
+          "label": "Pixel 18 (Android 18 Developer Preview, Pixel 7 build)",
+          "set": "pixel18",
           "tested": false
         },
         {
@@ -438,6 +528,12 @@
           "tested": false
         },
         {
+          "image": "oxygenos16-cph2745",
+          "label": "OxygenOS 16, OnePlus CPH2745 build",
+          "set": "oxygen16",
+          "tested": false
+        },
+        {
           "image": "nothingos5-metroid",
           "label": "Nothing OS 5.0, Metroid build",
           "set": "nothing-f8u",
@@ -459,6 +555,12 @@
           "image": "evox17-garnet",
           "label": "Evolution X 17, Redmi Note 13 Pro build",
           "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
           "tested": false
         },
         {
@@ -522,6 +624,12 @@
           "tested": false
         },
         {
+          "image": "oxygenos16-cph2745",
+          "label": "OxygenOS 16, OnePlus CPH2745 build",
+          "set": "oxygen16",
+          "tested": false
+        },
+        {
           "image": "nothingos5-metroid",
           "label": "Nothing OS 5.0, Metroid build",
           "set": "nothing-f8u",
@@ -534,9 +642,27 @@
           "tested": false
         },
         {
+          "image": "pixelos17-onyx",
+          "label": "PixelOS 17, POCO F7 build",
+          "set": "pixelos",
+          "tested": false
+        },
+        {
           "image": "evox17-garnet",
           "label": "Evolution X 17, Redmi Note 13 Pro build",
           "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
+          "tested": false
+        },
+        {
+          "image": "pixel18-panther",
+          "label": "Pixel 18 (Android 18 Developer Preview, Pixel 7 build)",
+          "set": "pixel18",
           "tested": false
         },
         {
@@ -594,6 +720,12 @@
           "tested": false
         },
         {
+          "image": "oxygenos16-cph2745",
+          "label": "OxygenOS 16, OnePlus CPH2745 build",
+          "set": "oxygen16",
+          "tested": false
+        },
+        {
           "image": "nothingos5-metroid",
           "label": "Nothing OS 5.0, Metroid build",
           "set": "nothing-f8u",
@@ -615,6 +747,12 @@
           "image": "evox17-garnet",
           "label": "Evolution X 17, Redmi Note 13 Pro build",
           "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
           "tested": false
         },
         {
@@ -678,6 +816,12 @@
           "tested": false
         },
         {
+          "image": "oxygenos16-cph2745",
+          "label": "OxygenOS 16, OnePlus CPH2745 build",
+          "set": "oxygen16",
+          "tested": false
+        },
+        {
           "image": "nothingos5-metroid",
           "label": "Nothing OS 5.0, Metroid build",
           "set": "nothing-f8u",
@@ -699,6 +843,12 @@
           "image": "evox17-garnet",
           "label": "Evolution X 17, Redmi Note 13 Pro build",
           "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
           "tested": false
         },
         {
@@ -762,6 +912,12 @@
           "tested": false
         },
         {
+          "image": "oxygenos16-cph2745",
+          "label": "OxygenOS 16, OnePlus CPH2745 build",
+          "set": "oxygen16",
+          "tested": false
+        },
+        {
           "image": "nothingos5-metroid",
           "label": "Nothing OS 5.0, Metroid build",
           "set": "nothing-f8u",
@@ -783,6 +939,12 @@
           "image": "evox17-garnet",
           "label": "Evolution X 17, Redmi Note 13 Pro build",
           "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
           "tested": false
         },
         {
@@ -846,6 +1008,12 @@
           "tested": false
         },
         {
+          "image": "oxygenos16-cph2745",
+          "label": "OxygenOS 16, OnePlus CPH2745 build",
+          "set": "oxygen16",
+          "tested": false
+        },
+        {
           "image": "nothingos5-metroid",
           "label": "Nothing OS 5.0, Metroid build",
           "set": "nothing-f8u",
@@ -867,6 +1035,12 @@
           "image": "evox17-garnet",
           "label": "Evolution X 17, Redmi Note 13 Pro build",
           "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
           "tested": false
         },
         {
@@ -960,6 +1134,12 @@
           "tested": false
         },
         {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
+          "tested": false
+        },
+        {
           "image": "pixel18-panther",
           "label": "Pixel 18 (Android 18 Developer Preview, Pixel 7 build)",
           "set": "pixel18",
@@ -1050,6 +1230,12 @@
           "tested": false
         },
         {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
+          "tested": false
+        },
+        {
           "image": "pixel18-panther",
           "label": "Pixel 18 (Android 18 Developer Preview, Pixel 7 build)",
           "set": "pixel18",
@@ -1110,6 +1296,12 @@
           "tested": false
         },
         {
+          "image": "oxygenos16-cph2745",
+          "label": "OxygenOS 16, OnePlus CPH2745 build",
+          "set": "oxygen16",
+          "tested": false
+        },
+        {
           "image": "nothingos5-metroid",
           "label": "Nothing OS 5.0, Metroid build",
           "set": "nothing-f8u",
@@ -1131,6 +1323,12 @@
           "image": "evox17-garnet",
           "label": "Evolution X 17, Redmi Note 13 Pro build",
           "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
           "tested": false
         },
         {
@@ -1194,9 +1392,21 @@
           "tested": false
         },
         {
+          "image": "oxygenos16-cph2745",
+          "label": "OxygenOS 16, OnePlus CPH2745 build",
+          "set": "oxygen16",
+          "tested": false
+        },
+        {
           "image": "nothingos5-metroid",
           "label": "Nothing OS 5.0, Metroid build",
           "set": "nothing-f8u",
+          "tested": false
+        },
+        {
+          "image": "originos7-pd2609ma",
+          "label": "OriginOS 7, vivo PD2609MA build",
+          "set": "originos",
           "tested": false
         },
         {
@@ -1209,6 +1419,12 @@
           "image": "evox17-garnet",
           "label": "Evolution X 17, Redmi Note 13 Pro build",
           "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
           "tested": false
         },
         {
@@ -1272,9 +1488,45 @@
           "tested": false
         },
         {
+          "image": "oxygenos16-cph2745",
+          "label": "OxygenOS 16, OnePlus CPH2745 build",
+          "set": "oxygen16",
+          "tested": false
+        },
+        {
+          "image": "nothingos5-metroid",
+          "label": "Nothing OS 5.0, Metroid build",
+          "set": "nothing-f8u",
+          "tested": false
+        },
+        {
+          "image": "originos7-pd2609ma",
+          "label": "OriginOS 7, vivo PD2609MA build",
+          "set": "originos",
+          "tested": false
+        },
+        {
+          "image": "pixelos17-onyx",
+          "label": "PixelOS 17, POCO F7 build",
+          "set": "pixelos",
+          "tested": false
+        },
+        {
           "image": "evox17-garnet",
           "label": "Evolution X 17, Redmi Note 13 Pro build",
           "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
+          "tested": false
+        },
+        {
+          "image": "pixel18-panther",
+          "label": "Pixel 18 (Android 18 Developer Preview, Pixel 7 build)",
+          "set": "pixel18",
           "tested": false
         },
         {
@@ -1332,9 +1584,21 @@
           "tested": true
         },
         {
+          "image": "oxygenos16-cph2745",
+          "label": "OxygenOS 16, OnePlus CPH2745 build",
+          "set": "oxygen16",
+          "tested": false
+        },
+        {
           "image": "nothingos5-asteroids",
           "label": "Nothing OS 5.0, A series build",
           "set": "nothing-a",
+          "tested": false
+        },
+        {
+          "image": "originos7-pd2609ma",
+          "label": "OriginOS 7, vivo PD2609MA build",
+          "set": "originos",
           "tested": false
         },
         {
@@ -1347,6 +1611,12 @@
           "image": "evox17-garnet",
           "label": "Evolution X 17, Redmi Note 13 Pro build",
           "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
           "tested": false
         },
         {
@@ -1410,9 +1680,21 @@
           "tested": false
         },
         {
+          "image": "oxygenos16-cph2745",
+          "label": "OxygenOS 16, OnePlus CPH2745 build",
+          "set": "oxygen16",
+          "tested": false
+        },
+        {
           "image": "nothingos5-asteroids",
           "label": "Nothing OS 5.0, A series build",
           "set": "nothing-a",
+          "tested": false
+        },
+        {
+          "image": "originos7-pd2609ma",
+          "label": "OriginOS 7, vivo PD2609MA build",
+          "set": "originos",
           "tested": false
         },
         {
@@ -1425,6 +1707,12 @@
           "image": "evox17-garnet",
           "label": "Evolution X 17, Redmi Note 13 Pro build",
           "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
           "tested": false
         },
         {
@@ -1518,6 +1806,18 @@
           "tested": false
         },
         {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
+          "tested": false
+        },
+        {
+          "image": "pixel18-panther",
+          "label": "Pixel 18 (Android 18 Developer Preview, Pixel 7 build)",
+          "set": "pixel18",
+          "tested": false
+        },
+        {
           "image": "oneui95-s948b",
           "label": "One UI 9.5, Galaxy S26 Ultra build",
           "set": "oneui95",
@@ -1542,6 +1842,12 @@
           "tested": false
         },
         {
+          "image": "pixel9proxl-komodo",
+          "label": "Pixel 9 Pro XL, komodo build",
+          "set": "pixel9-sultra",
+          "tested": false
+        },
+        {
           "image": "infinityx41-findx9u",
           "label": "Infinity-X 4.1, Find X9 Ultra build",
           "set": "infinityx",
@@ -1554,15 +1860,57 @@
           "tested": false
         },
         {
+          "image": "hyperos-lhasa",
+          "label": "HyperOS, Xiaomi 18 Fold build",
+          "set": "hyper-f8u",
+          "tested": false
+        },
+        {
+          "image": "hyperos-hongkong",
+          "label": "HyperOS 4 Global",
+          "set": "hyper-hk",
+          "tested": false
+        },
+        {
+          "image": "oxygenos16-cph2745",
+          "label": "OxygenOS 16, OnePlus CPH2745 build",
+          "set": "oxygen16",
+          "tested": false
+        },
+        {
           "image": "nothingos5-metroid",
           "label": "Nothing OS 5.0, Metroid build",
           "set": "nothing-f8u",
           "tested": false
         },
         {
+          "image": "originos7-pd2609ma",
+          "label": "OriginOS 7, vivo PD2609MA build",
+          "set": "originos",
+          "tested": false
+        },
+        {
+          "image": "pixelos17-onyx",
+          "label": "PixelOS 17, POCO F7 build",
+          "set": "pixelos",
+          "tested": false
+        },
+        {
           "image": "evox17-garnet",
           "label": "Evolution X 17, Redmi Note 13 Pro build",
           "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
+          "tested": false
+        },
+        {
+          "image": "pixel18-panther",
+          "label": "Pixel 18 (Android 18 Developer Preview, Pixel 7 build)",
+          "set": "pixel18",
           "tested": false
         },
         {
@@ -1587,6 +1935,12 @@
           "image": "coloros17-findx9u-in-1105",
           "label": "ColorOS 17, Find X9 Ultra IN build (November update)",
           "set": "x9u-in-1105-sultra",
+          "tested": false
+        },
+        {
+          "image": "pixel9proxl-komodo",
+          "label": "Pixel 9 Pro XL, komodo build",
+          "set": "pixel9-sultra",
           "tested": false
         },
         {
@@ -1626,6 +1980,12 @@
           "tested": false
         },
         {
+          "image": "originos7-pd2609ma",
+          "label": "OriginOS 7, vivo PD2609MA build",
+          "set": "originos",
+          "tested": false
+        },
+        {
           "image": "pixelos17-onyx",
           "label": "PixelOS 17, POCO F7 build",
           "set": "pixelos",
@@ -1635,6 +1995,12 @@
           "image": "evox17-garnet",
           "label": "Evolution X 17, Redmi Note 13 Pro build",
           "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
           "tested": false
         },
         {
@@ -1698,15 +2064,45 @@
           "tested": false
         },
         {
+          "image": "oxygenos16-cph2745",
+          "label": "OxygenOS 16, OnePlus CPH2745 build",
+          "set": "oxygen16",
+          "tested": false
+        },
+        {
           "image": "nothingos5-metroid",
           "label": "Nothing OS 5.0, Metroid build",
           "set": "nothing-f8u",
           "tested": false
         },
         {
+          "image": "originos7-pd2609ma",
+          "label": "OriginOS 7, vivo PD2609MA build",
+          "set": "originos",
+          "tested": false
+        },
+        {
+          "image": "pixelos17-onyx",
+          "label": "PixelOS 17, POCO F7 build",
+          "set": "pixelos",
+          "tested": false
+        },
+        {
           "image": "evox17-garnet",
           "label": "Evolution X 17, Redmi Note 13 Pro build",
           "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
+          "tested": false
+        },
+        {
+          "image": "pixel18-panther",
+          "label": "Pixel 18 (Android 18 Developer Preview, Pixel 7 build)",
+          "set": "pixel18",
           "tested": false
         },
         {
@@ -1734,6 +2130,12 @@
           "tested": false
         },
         {
+          "image": "pixel9proxl-komodo",
+          "label": "Pixel 9 Pro XL, komodo build",
+          "set": "pixel9-sultra",
+          "tested": false
+        },
+        {
           "image": "infinityx41-findx9u",
           "label": "Infinity-X 4.1, Find X9 Ultra build",
           "set": "infinityx",
@@ -1758,9 +2160,21 @@
           "tested": false
         },
         {
+          "image": "oxygenos16-cph2745",
+          "label": "OxygenOS 16, OnePlus CPH2745 build",
+          "set": "oxygen16",
+          "tested": false
+        },
+        {
           "image": "nothingos5-asteroids",
           "label": "Nothing OS 5.0, A series build",
           "set": "nothing-a",
+          "tested": false
+        },
+        {
+          "image": "originos7-pd2609ma",
+          "label": "OriginOS 7, vivo PD2609MA build",
+          "set": "originos",
           "tested": false
         },
         {
@@ -1812,6 +2226,12 @@
           "tested": false
         },
         {
+          "image": "pixel9proxl-komodo",
+          "label": "Pixel 9 Pro XL, komodo build",
+          "set": "pixel9-sultra",
+          "tested": false
+        },
+        {
           "image": "infinityx41-findx9u",
           "label": "Infinity-X 4.1, Find X9 Ultra build",
           "set": "infinityx",
@@ -1836,6 +2256,12 @@
           "tested": false
         },
         {
+          "image": "oxygenos16-cph2745",
+          "label": "OxygenOS 16, OnePlus CPH2745 build",
+          "set": "oxygen16",
+          "tested": false
+        },
+        {
           "image": "nothingos5-metroid",
           "label": "Nothing OS 5.0, Metroid build",
           "set": "nothing-f8u",
@@ -1848,9 +2274,27 @@
           "tested": false
         },
         {
+          "image": "pixelos17-onyx",
+          "label": "PixelOS 17, POCO F7 build",
+          "set": "pixelos",
+          "tested": false
+        },
+        {
           "image": "evox17-garnet",
           "label": "Evolution X 17, Redmi Note 13 Pro build",
           "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
+          "tested": false
+        },
+        {
+          "image": "pixel18-panther",
+          "label": "Pixel 18 (Android 18 Developer Preview, Pixel 7 build)",
+          "set": "pixel18",
           "tested": false
         },
         {
@@ -1872,10 +2316,88 @@
       "disabledReason": null,
       "systems": [
         {
+          "image": "coloros17-findn6",
+          "label": "ColorOS 17, Find N6 global build",
+          "set": "n6-f8u",
+          "tested": false
+        },
+        {
+          "image": "pixel9proxl-komodo",
+          "label": "Pixel 9 Pro XL, komodo build",
+          "set": "pixel9-sultra",
+          "tested": false
+        },
+        {
+          "image": "infinityx41-findx9u",
+          "label": "Infinity-X 4.1, Find X9 Ultra build",
+          "set": "infinityx",
+          "tested": false
+        },
+        {
+          "image": "lineage24-infiniti",
+          "label": "LineageOS 24, OnePlus 15 build",
+          "set": "lineage",
+          "tested": false
+        },
+        {
+          "image": "hyperos-lhasa",
+          "label": "HyperOS, Xiaomi 18 Fold build",
+          "set": "hyper-f8u",
+          "tested": false
+        },
+        {
+          "image": "hyperos-hongkong",
+          "label": "HyperOS 4 Global",
+          "set": "hyper-hk",
+          "tested": false
+        },
+        {
           "image": "oxygenos16-cph2745",
           "label": "OxygenOS 16, OnePlus CPH2745 build",
           "set": "oxygen16",
           "tested": true
+        },
+        {
+          "image": "nothingos5-metroid",
+          "label": "Nothing OS 5.0, Metroid build",
+          "set": "nothing-f8u",
+          "tested": false
+        },
+        {
+          "image": "originos7-pd2609ma",
+          "label": "OriginOS 7, vivo PD2609MA build",
+          "set": "originos",
+          "tested": false
+        },
+        {
+          "image": "pixelos17-onyx",
+          "label": "PixelOS 17, POCO F7 build",
+          "set": "pixelos",
+          "tested": false
+        },
+        {
+          "image": "evox17-garnet",
+          "label": "Evolution X 17, Redmi Note 13 Pro build",
+          "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
+          "tested": false
+        },
+        {
+          "image": "pixel18-panther",
+          "label": "Pixel 18 (Android 18 Developer Preview, Pixel 7 build)",
+          "set": "pixel18",
+          "tested": false
+        },
+        {
+          "image": "oneui95-s948b",
+          "label": "One UI 9.5, Galaxy S26 Ultra build",
+          "set": "oneui95",
+          "tested": false
         }
       ]
     },
@@ -1956,6 +2478,12 @@
           "tested": false
         },
         {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
+          "tested": false
+        },
+        {
           "image": "pixel18-panther",
           "label": "Pixel 18 (Android 18 Developer Preview, Pixel 7 build)",
           "set": "pixel18",
@@ -2004,9 +2532,57 @@
           "tested": false
         },
         {
+          "image": "hyperos-lhasa",
+          "label": "HyperOS, Xiaomi 18 Fold build",
+          "set": "hyper-f8u",
+          "tested": false
+        },
+        {
+          "image": "hyperos-hongkong",
+          "label": "HyperOS 4 Global",
+          "set": "hyper-hk",
+          "tested": false
+        },
+        {
+          "image": "oxygenos16-cph2745",
+          "label": "OxygenOS 16, OnePlus CPH2745 build",
+          "set": "oxygen16",
+          "tested": false
+        },
+        {
+          "image": "nothingos5-metroid",
+          "label": "Nothing OS 5.0, Metroid build",
+          "set": "nothing-f8u",
+          "tested": false
+        },
+        {
+          "image": "originos7-pd2609ma",
+          "label": "OriginOS 7, vivo PD2609MA build",
+          "set": "originos",
+          "tested": false
+        },
+        {
+          "image": "pixelos17-onyx",
+          "label": "PixelOS 17, POCO F7 build",
+          "set": "pixelos",
+          "tested": false
+        },
+        {
           "image": "evox17-garnet",
           "label": "Evolution X 17, Redmi Note 13 Pro build",
           "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
+          "tested": false
+        },
+        {
+          "image": "pixel18-panther",
+          "label": "Pixel 18 (Android 18 Developer Preview, Pixel 7 build)",
+          "set": "pixel18",
           "tested": false
         },
         {
@@ -2064,6 +2640,12 @@
           "tested": false
         },
         {
+          "image": "oxygenos16-cph2745",
+          "label": "OxygenOS 16, OnePlus CPH2745 build",
+          "set": "oxygen16",
+          "tested": false
+        },
+        {
           "image": "nothingos5-metroid",
           "label": "Nothing OS 5.0, Metroid build",
           "set": "nothing-f8u",
@@ -2085,6 +2667,12 @@
           "image": "evox17-garnet",
           "label": "Evolution X 17, Redmi Note 13 Pro build",
           "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
           "tested": false
         },
         {
@@ -2148,6 +2736,12 @@
           "tested": false
         },
         {
+          "image": "oxygenos16-cph2745",
+          "label": "OxygenOS 16, OnePlus CPH2745 build",
+          "set": "oxygen16",
+          "tested": false
+        },
+        {
           "image": "nothingos5-metroid",
           "label": "Nothing OS 5.0, Metroid build",
           "set": "nothing-f8u",
@@ -2169,6 +2763,12 @@
           "image": "evox17-garnet",
           "label": "Evolution X 17, Redmi Note 13 Pro build",
           "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
           "tested": false
         },
         {
@@ -2232,6 +2832,24 @@
           "tested": true
         },
         {
+          "image": "oxygenos16-cph2745",
+          "label": "OxygenOS 16, OnePlus CPH2745 build",
+          "set": "oxygen16",
+          "tested": false
+        },
+        {
+          "image": "nothingos5-metroid",
+          "label": "Nothing OS 5.0, Metroid build",
+          "set": "nothing-f8u",
+          "tested": false
+        },
+        {
+          "image": "originos7-pd2609ma",
+          "label": "OriginOS 7, vivo PD2609MA build",
+          "set": "originos",
+          "tested": false
+        },
+        {
           "image": "pixelos17-onyx",
           "label": "PixelOS 17, POCO F7 build",
           "set": "pixelos",
@@ -2241,6 +2859,12 @@
           "image": "evox17-garnet",
           "label": "Evolution X 17, Redmi Note 13 Pro build",
           "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
           "tested": false
         },
         {
@@ -2274,6 +2898,12 @@
           "tested": false
         },
         {
+          "image": "pixel9proxl-komodo",
+          "label": "Pixel 9 Pro XL, komodo build",
+          "set": "pixel9-sultra",
+          "tested": false
+        },
+        {
           "image": "infinityx41-findx9u",
           "label": "Infinity-X 4.1, Find X9 Ultra build",
           "set": "infinityx",
@@ -2310,6 +2940,12 @@
           "tested": false
         },
         {
+          "image": "originos7-pd2609ma",
+          "label": "OriginOS 7, vivo PD2609MA build",
+          "set": "originos",
+          "tested": false
+        },
+        {
           "image": "pixelos17-onyx",
           "label": "PixelOS 17, POCO F7 build",
           "set": "pixelos",
@@ -2319,6 +2955,12 @@
           "image": "evox17-garnet",
           "label": "Evolution X 17, Redmi Note 13 Pro build",
           "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
           "tested": false
         },
         {
@@ -2352,6 +2994,12 @@
           "tested": false
         },
         {
+          "image": "pixel9proxl-komodo",
+          "label": "Pixel 9 Pro XL, komodo build",
+          "set": "pixel9-sultra",
+          "tested": false
+        },
+        {
           "image": "infinityx41-findx9u",
           "label": "Infinity-X 4.1, Find X9 Ultra build",
           "set": "infinityx",
@@ -2388,6 +3036,12 @@
           "tested": false
         },
         {
+          "image": "originos7-pd2609ma",
+          "label": "OriginOS 7, vivo PD2609MA build",
+          "set": "originos",
+          "tested": false
+        },
+        {
           "image": "pixelos17-onyx",
           "label": "PixelOS 17, POCO F7 build",
           "set": "pixelos",
@@ -2397,6 +3051,12 @@
           "image": "evox17-garnet",
           "label": "Evolution X 17, Redmi Note 13 Pro build",
           "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
           "tested": false
         },
         {
@@ -2430,6 +3090,12 @@
           "tested": false
         },
         {
+          "image": "pixel9proxl-komodo",
+          "label": "Pixel 9 Pro XL, komodo build",
+          "set": "pixel9-sultra",
+          "tested": false
+        },
+        {
           "image": "infinityx41-findx9u",
           "label": "Infinity-X 4.1, Find X9 Ultra build",
           "set": "infinityx",
@@ -2466,6 +3132,12 @@
           "tested": false
         },
         {
+          "image": "originos7-pd2609ma",
+          "label": "OriginOS 7, vivo PD2609MA build",
+          "set": "originos",
+          "tested": false
+        },
+        {
           "image": "pixelos17-onyx",
           "label": "PixelOS 17, POCO F7 build",
           "set": "pixelos",
@@ -2475,6 +3147,12 @@
           "image": "evox17-garnet",
           "label": "Evolution X 17, Redmi Note 13 Pro build",
           "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
           "tested": false
         },
         {
@@ -2538,9 +3216,21 @@
           "tested": false
         },
         {
+          "image": "oxygenos16-cph2745",
+          "label": "OxygenOS 16, OnePlus CPH2745 build",
+          "set": "oxygen16",
+          "tested": false
+        },
+        {
           "image": "nothingos5-metroid",
           "label": "Nothing OS 5.0, Metroid build",
           "set": "nothing-f8u",
+          "tested": false
+        },
+        {
+          "image": "originos7-pd2609ma",
+          "label": "OriginOS 7, vivo PD2609MA build",
+          "set": "originos",
           "tested": false
         },
         {
@@ -2553,6 +3243,12 @@
           "image": "evox17-garnet",
           "label": "Evolution X 17, Redmi Note 13 Pro build",
           "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
           "tested": false
         },
         {
@@ -2586,6 +3282,12 @@
           "tested": false
         },
         {
+          "image": "pixel9proxl-komodo",
+          "label": "Pixel 9 Pro XL, komodo build",
+          "set": "pixel9-sultra",
+          "tested": false
+        },
+        {
           "image": "infinityx41-findx9u",
           "label": "Infinity-X 4.1, Find X9 Ultra build",
           "set": "infinityx",
@@ -2622,6 +3324,12 @@
           "tested": false
         },
         {
+          "image": "originos7-pd2609ma",
+          "label": "OriginOS 7, vivo PD2609MA build",
+          "set": "originos",
+          "tested": false
+        },
+        {
           "image": "pixelos17-onyx",
           "label": "PixelOS 17, POCO F7 build",
           "set": "pixelos",
@@ -2631,6 +3339,12 @@
           "image": "evox17-garnet",
           "label": "Evolution X 17, Redmi Note 13 Pro build",
           "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
           "tested": false
         },
         {
@@ -2664,6 +3378,12 @@
           "tested": false
         },
         {
+          "image": "pixel9proxl-komodo",
+          "label": "Pixel 9 Pro XL, komodo build",
+          "set": "pixel9-sultra",
+          "tested": false
+        },
+        {
           "image": "infinityx41-findx9u",
           "label": "Infinity-X 4.1, Find X9 Ultra build",
           "set": "infinityx",
@@ -2700,6 +3420,12 @@
           "tested": false
         },
         {
+          "image": "originos7-pd2609ma",
+          "label": "OriginOS 7, vivo PD2609MA build",
+          "set": "originos",
+          "tested": false
+        },
+        {
           "image": "pixelos17-onyx",
           "label": "PixelOS 17, POCO F7 build",
           "set": "pixelos",
@@ -2709,6 +3435,12 @@
           "image": "evox17-garnet",
           "label": "Evolution X 17, Redmi Note 13 Pro build",
           "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
           "tested": false
         },
         {
@@ -2742,6 +3474,12 @@
           "tested": false
         },
         {
+          "image": "pixel9proxl-komodo",
+          "label": "Pixel 9 Pro XL, komodo build",
+          "set": "pixel9-sultra",
+          "tested": false
+        },
+        {
           "image": "infinityx41-findx9u",
           "label": "Infinity-X 4.1, Find X9 Ultra build",
           "set": "infinityx",
@@ -2778,6 +3516,12 @@
           "tested": false
         },
         {
+          "image": "originos7-pd2609ma",
+          "label": "OriginOS 7, vivo PD2609MA build",
+          "set": "originos",
+          "tested": false
+        },
+        {
           "image": "pixelos17-onyx",
           "label": "PixelOS 17, POCO F7 build",
           "set": "pixelos",
@@ -2787,6 +3531,12 @@
           "image": "evox17-garnet",
           "label": "Evolution X 17, Redmi Note 13 Pro build",
           "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
           "tested": false
         },
         {
@@ -2820,6 +3570,12 @@
           "tested": false
         },
         {
+          "image": "pixel9proxl-komodo",
+          "label": "Pixel 9 Pro XL, komodo build",
+          "set": "pixel9-sultra",
+          "tested": false
+        },
+        {
           "image": "infinityx41-findx9u",
           "label": "Infinity-X 4.1, Find X9 Ultra build",
           "set": "infinityx",
@@ -2856,6 +3612,12 @@
           "tested": false
         },
         {
+          "image": "originos7-pd2609ma",
+          "label": "OriginOS 7, vivo PD2609MA build",
+          "set": "originos",
+          "tested": false
+        },
+        {
           "image": "pixelos17-onyx",
           "label": "PixelOS 17, POCO F7 build",
           "set": "pixelos",
@@ -2865,6 +3627,12 @@
           "image": "evox17-garnet",
           "label": "Evolution X 17, Redmi Note 13 Pro build",
           "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
           "tested": false
         },
         {
@@ -2898,6 +3666,12 @@
           "tested": false
         },
         {
+          "image": "pixel9proxl-komodo",
+          "label": "Pixel 9 Pro XL, komodo build",
+          "set": "pixel9-sultra",
+          "tested": false
+        },
+        {
           "image": "infinityx41-findx9u",
           "label": "Infinity-X 4.1, Find X9 Ultra build",
           "set": "infinityx",
@@ -2922,9 +3696,21 @@
           "tested": false
         },
         {
+          "image": "oxygenos16-cph2745",
+          "label": "OxygenOS 16, OnePlus CPH2745 build",
+          "set": "oxygen16",
+          "tested": false
+        },
+        {
           "image": "nothingos5-asteroids",
           "label": "Nothing OS 5.0, A series build",
           "set": "nothing-a",
+          "tested": false
+        },
+        {
+          "image": "originos7-pd2609ma",
+          "label": "OriginOS 7, vivo PD2609MA build",
+          "set": "originos",
           "tested": false
         },
         {
@@ -2976,6 +3762,12 @@
           "tested": false
         },
         {
+          "image": "pixel9proxl-komodo",
+          "label": "Pixel 9 Pro XL, komodo build",
+          "set": "pixel9-sultra",
+          "tested": false
+        },
+        {
           "image": "infinityx41-findx9u",
           "label": "Infinity-X 4.1, Find X9 Ultra build",
           "set": "infinityx",
@@ -3012,6 +3804,12 @@
           "tested": false
         },
         {
+          "image": "originos7-pd2609ma",
+          "label": "OriginOS 7, vivo PD2609MA build",
+          "set": "originos",
+          "tested": false
+        },
+        {
           "image": "pixelos17-onyx",
           "label": "PixelOS 17, POCO F7 build",
           "set": "pixelos",
@@ -3021,6 +3819,12 @@
           "image": "evox17-garnet",
           "label": "Evolution X 17, Redmi Note 13 Pro build",
           "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
           "tested": false
         },
         {
@@ -3084,9 +3888,45 @@
           "tested": false
         },
         {
+          "image": "oxygenos16-cph2745",
+          "label": "OxygenOS 16, OnePlus CPH2745 build",
+          "set": "oxygen16",
+          "tested": false
+        },
+        {
+          "image": "nothingos5-metroid",
+          "label": "Nothing OS 5.0, Metroid build",
+          "set": "nothing-f8u",
+          "tested": false
+        },
+        {
+          "image": "originos7-pd2609ma",
+          "label": "OriginOS 7, vivo PD2609MA build",
+          "set": "originos",
+          "tested": false
+        },
+        {
+          "image": "pixelos17-onyx",
+          "label": "PixelOS 17, POCO F7 build",
+          "set": "pixelos",
+          "tested": false
+        },
+        {
           "image": "evox17-garnet",
           "label": "Evolution X 17, Redmi Note 13 Pro build",
           "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
+          "tested": false
+        },
+        {
+          "image": "pixel18-panther",
+          "label": "Pixel 18 (Android 18 Developer Preview, Pixel 7 build)",
+          "set": "pixel18",
           "tested": false
         },
         {
@@ -3108,9 +3948,87 @@
       "disabledReason": null,
       "systems": [
         {
+          "image": "coloros17-findx9u-in-1105",
+          "label": "ColorOS 17, Find X9 Ultra IN build (November update)",
+          "set": "x9u-in-1105-sultra",
+          "tested": false
+        },
+        {
+          "image": "pixel9proxl-komodo",
+          "label": "Pixel 9 Pro XL, komodo build",
+          "set": "pixel9-sultra",
+          "tested": false
+        },
+        {
+          "image": "infinityx41-findx9u",
+          "label": "Infinity-X 4.1, Find X9 Ultra build",
+          "set": "infinityx",
+          "tested": false
+        },
+        {
+          "image": "lineage24-infiniti",
+          "label": "LineageOS 24, OnePlus 15 build",
+          "set": "lineage",
+          "tested": false
+        },
+        {
+          "image": "hyperos-lhasa",
+          "label": "HyperOS, Xiaomi 18 Fold build",
+          "set": "hyper-f8u",
+          "tested": false
+        },
+        {
+          "image": "hyperos-hongkong",
+          "label": "HyperOS 4 Global",
+          "set": "hyper-hk",
+          "tested": false
+        },
+        {
           "image": "oxygenos16-cph2745",
           "label": "OxygenOS 16, OnePlus CPH2745 build",
           "set": "oxygen16",
+          "tested": false
+        },
+        {
+          "image": "nothingos5-asteroids",
+          "label": "Nothing OS 5.0, A series build",
+          "set": "nothing-a",
+          "tested": false
+        },
+        {
+          "image": "originos7-pd2609ma",
+          "label": "OriginOS 7, vivo PD2609MA build",
+          "set": "originos",
+          "tested": false
+        },
+        {
+          "image": "pixelos17-onyx",
+          "label": "PixelOS 17, POCO F7 build",
+          "set": "pixelos",
+          "tested": false
+        },
+        {
+          "image": "evox17-garnet",
+          "label": "Evolution X 17, Redmi Note 13 Pro build",
+          "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
+          "tested": false
+        },
+        {
+          "image": "pixel18-panther",
+          "label": "Pixel 18 (Android 18 Developer Preview, Pixel 7 build)",
+          "set": "pixel18",
+          "tested": false
+        },
+        {
+          "image": "oneui95-s948b",
+          "label": "One UI 9.5, Galaxy S26 Ultra build",
+          "set": "oneui95",
           "tested": false
         }
       ]
@@ -3126,9 +4044,87 @@
       "disabledReason": null,
       "systems": [
         {
+          "image": "coloros17-findx9u-in-1105",
+          "label": "ColorOS 17, Find X9 Ultra IN build (November update)",
+          "set": "x9u-in-1105-sultra",
+          "tested": false
+        },
+        {
+          "image": "pixel9proxl-komodo",
+          "label": "Pixel 9 Pro XL, komodo build",
+          "set": "pixel9-sultra",
+          "tested": false
+        },
+        {
+          "image": "infinityx41-findx9u",
+          "label": "Infinity-X 4.1, Find X9 Ultra build",
+          "set": "infinityx",
+          "tested": false
+        },
+        {
+          "image": "lineage24-infiniti",
+          "label": "LineageOS 24, OnePlus 15 build",
+          "set": "lineage",
+          "tested": false
+        },
+        {
+          "image": "hyperos-lhasa",
+          "label": "HyperOS, Xiaomi 18 Fold build",
+          "set": "hyper-f8u",
+          "tested": false
+        },
+        {
+          "image": "hyperos-hongkong",
+          "label": "HyperOS 4 Global",
+          "set": "hyper-hk",
+          "tested": false
+        },
+        {
           "image": "oxygenos16-cph2745",
           "label": "OxygenOS 16, OnePlus CPH2745 build",
           "set": "oxygen16",
+          "tested": false
+        },
+        {
+          "image": "nothingos5-asteroids",
+          "label": "Nothing OS 5.0, A series build",
+          "set": "nothing-a",
+          "tested": false
+        },
+        {
+          "image": "originos7-pd2609ma",
+          "label": "OriginOS 7, vivo PD2609MA build",
+          "set": "originos",
+          "tested": false
+        },
+        {
+          "image": "pixelos17-onyx",
+          "label": "PixelOS 17, POCO F7 build",
+          "set": "pixelos",
+          "tested": false
+        },
+        {
+          "image": "evox17-garnet",
+          "label": "Evolution X 17, Redmi Note 13 Pro build",
+          "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
+          "tested": false
+        },
+        {
+          "image": "pixel18-panther",
+          "label": "Pixel 18 (Android 18 Developer Preview, Pixel 7 build)",
+          "set": "pixel18",
+          "tested": false
+        },
+        {
+          "image": "oneui95-s948b",
+          "label": "One UI 9.5, Galaxy S26 Ultra build",
+          "set": "oneui95",
           "tested": false
         }
       ]
@@ -3147,6 +4143,12 @@
           "image": "coloros17-findx9u-in-1105",
           "label": "ColorOS 17, Find X9 Ultra IN build (November update)",
           "set": "x9u-in-1105-sultra",
+          "tested": false
+        },
+        {
+          "image": "pixel9proxl-komodo",
+          "label": "Pixel 9 Pro XL, komodo build",
+          "set": "pixel9-sultra",
           "tested": false
         },
         {
@@ -3186,6 +4188,12 @@
           "tested": false
         },
         {
+          "image": "originos7-pd2609ma",
+          "label": "OriginOS 7, vivo PD2609MA build",
+          "set": "originos",
+          "tested": false
+        },
+        {
           "image": "pixelos17-onyx",
           "label": "PixelOS 17, POCO F7 build",
           "set": "pixelos",
@@ -3195,6 +4203,12 @@
           "image": "evox17-garnet",
           "label": "Evolution X 17, Redmi Note 13 Pro build",
           "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
           "tested": false
         },
         {
@@ -3222,9 +4236,87 @@
       "disabledReason": null,
       "systems": [
         {
+          "image": "coloros17-findx9u-in-1105",
+          "label": "ColorOS 17, Find X9 Ultra IN build (November update)",
+          "set": "x9u-in-1105-sultra",
+          "tested": false
+        },
+        {
+          "image": "pixel9proxl-komodo",
+          "label": "Pixel 9 Pro XL, komodo build",
+          "set": "pixel9-sultra",
+          "tested": false
+        },
+        {
+          "image": "infinityx41-findx9u",
+          "label": "Infinity-X 4.1, Find X9 Ultra build",
+          "set": "infinityx",
+          "tested": false
+        },
+        {
+          "image": "lineage24-infiniti",
+          "label": "LineageOS 24, OnePlus 15 build",
+          "set": "lineage",
+          "tested": false
+        },
+        {
+          "image": "hyperos-lhasa",
+          "label": "HyperOS, Xiaomi 18 Fold build",
+          "set": "hyper-f8u",
+          "tested": false
+        },
+        {
+          "image": "hyperos-hongkong",
+          "label": "HyperOS 4 Global",
+          "set": "hyper-hk",
+          "tested": false
+        },
+        {
           "image": "oxygenos16-cph2745",
           "label": "OxygenOS 16, OnePlus CPH2745 build",
           "set": "oxygen16",
+          "tested": false
+        },
+        {
+          "image": "nothingos5-asteroids",
+          "label": "Nothing OS 5.0, A series build",
+          "set": "nothing-a",
+          "tested": false
+        },
+        {
+          "image": "originos7-pd2609ma",
+          "label": "OriginOS 7, vivo PD2609MA build",
+          "set": "originos",
+          "tested": false
+        },
+        {
+          "image": "pixelos17-onyx",
+          "label": "PixelOS 17, POCO F7 build",
+          "set": "pixelos",
+          "tested": false
+        },
+        {
+          "image": "evox17-garnet",
+          "label": "Evolution X 17, Redmi Note 13 Pro build",
+          "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
+          "tested": false
+        },
+        {
+          "image": "pixel18-panther",
+          "label": "Pixel 18 (Android 18 Developer Preview, Pixel 7 build)",
+          "set": "pixel18",
+          "tested": false
+        },
+        {
+          "image": "oneui95-s948b",
+          "label": "One UI 9.5, Galaxy S26 Ultra build",
+          "set": "oneui95",
           "tested": false
         }
       ]
@@ -3240,9 +4332,87 @@
       "disabledReason": null,
       "systems": [
         {
+          "image": "coloros17-findx9u-in-1105",
+          "label": "ColorOS 17, Find X9 Ultra IN build (November update)",
+          "set": "x9u-in-1105-sultra",
+          "tested": false
+        },
+        {
+          "image": "pixel9proxl-komodo",
+          "label": "Pixel 9 Pro XL, komodo build",
+          "set": "pixel9-sultra",
+          "tested": false
+        },
+        {
+          "image": "infinityx41-findx9u",
+          "label": "Infinity-X 4.1, Find X9 Ultra build",
+          "set": "infinityx",
+          "tested": false
+        },
+        {
+          "image": "lineage24-infiniti",
+          "label": "LineageOS 24, OnePlus 15 build",
+          "set": "lineage",
+          "tested": false
+        },
+        {
+          "image": "hyperos-lhasa",
+          "label": "HyperOS, Xiaomi 18 Fold build",
+          "set": "hyper-f8u",
+          "tested": false
+        },
+        {
+          "image": "hyperos-hongkong",
+          "label": "HyperOS 4 Global",
+          "set": "hyper-hk",
+          "tested": false
+        },
+        {
           "image": "oxygenos16-cph2745",
           "label": "OxygenOS 16, OnePlus CPH2745 build",
           "set": "oxygen16",
+          "tested": false
+        },
+        {
+          "image": "nothingos5-asteroids",
+          "label": "Nothing OS 5.0, A series build",
+          "set": "nothing-a",
+          "tested": false
+        },
+        {
+          "image": "originos7-pd2609ma",
+          "label": "OriginOS 7, vivo PD2609MA build",
+          "set": "originos",
+          "tested": false
+        },
+        {
+          "image": "pixelos17-onyx",
+          "label": "PixelOS 17, POCO F7 build",
+          "set": "pixelos",
+          "tested": false
+        },
+        {
+          "image": "evox17-garnet",
+          "label": "Evolution X 17, Redmi Note 13 Pro build",
+          "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
+          "tested": false
+        },
+        {
+          "image": "pixel18-panther",
+          "label": "Pixel 18 (Android 18 Developer Preview, Pixel 7 build)",
+          "set": "pixel18",
+          "tested": false
+        },
+        {
+          "image": "oneui95-s948b",
+          "label": "One UI 9.5, Galaxy S26 Ultra build",
+          "set": "oneui95",
           "tested": false
         }
       ]
@@ -3258,9 +4428,87 @@
       "disabledReason": null,
       "systems": [
         {
+          "image": "coloros17-findx9u-in-1105",
+          "label": "ColorOS 17, Find X9 Ultra IN build (November update)",
+          "set": "x9u-in-1105-sultra",
+          "tested": false
+        },
+        {
+          "image": "pixel9proxl-komodo",
+          "label": "Pixel 9 Pro XL, komodo build",
+          "set": "pixel9-sultra",
+          "tested": false
+        },
+        {
+          "image": "infinityx41-findx9u",
+          "label": "Infinity-X 4.1, Find X9 Ultra build",
+          "set": "infinityx",
+          "tested": false
+        },
+        {
+          "image": "lineage24-infiniti",
+          "label": "LineageOS 24, OnePlus 15 build",
+          "set": "lineage",
+          "tested": false
+        },
+        {
+          "image": "hyperos-lhasa",
+          "label": "HyperOS, Xiaomi 18 Fold build",
+          "set": "hyper-f8u",
+          "tested": false
+        },
+        {
+          "image": "hyperos-hongkong",
+          "label": "HyperOS 4 Global",
+          "set": "hyper-hk",
+          "tested": false
+        },
+        {
           "image": "oxygenos16-cph2745",
           "label": "OxygenOS 16, OnePlus CPH2745 build",
           "set": "oxygen16",
+          "tested": false
+        },
+        {
+          "image": "nothingos5-asteroids",
+          "label": "Nothing OS 5.0, A series build",
+          "set": "nothing-a",
+          "tested": false
+        },
+        {
+          "image": "originos7-pd2609ma",
+          "label": "OriginOS 7, vivo PD2609MA build",
+          "set": "originos",
+          "tested": false
+        },
+        {
+          "image": "pixelos17-onyx",
+          "label": "PixelOS 17, POCO F7 build",
+          "set": "pixelos",
+          "tested": false
+        },
+        {
+          "image": "evox17-garnet",
+          "label": "Evolution X 17, Redmi Note 13 Pro build",
+          "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
+          "tested": false
+        },
+        {
+          "image": "pixel18-panther",
+          "label": "Pixel 18 (Android 18 Developer Preview, Pixel 7 build)",
+          "set": "pixel18",
+          "tested": false
+        },
+        {
+          "image": "oneui95-s948b",
+          "label": "One UI 9.5, Galaxy S26 Ultra build",
+          "set": "oneui95",
           "tested": false
         }
       ]
@@ -3279,6 +4527,12 @@
           "image": "coloros17-findx9u-in-1105",
           "label": "ColorOS 17, Find X9 Ultra IN build (November update)",
           "set": "x9u-in-1105-sultra",
+          "tested": false
+        },
+        {
+          "image": "pixel9proxl-komodo",
+          "label": "Pixel 9 Pro XL, komodo build",
+          "set": "pixel9-sultra",
           "tested": false
         },
         {
@@ -3318,6 +4572,12 @@
           "tested": false
         },
         {
+          "image": "originos7-pd2609ma",
+          "label": "OriginOS 7, vivo PD2609MA build",
+          "set": "originos",
+          "tested": false
+        },
+        {
           "image": "pixelos17-onyx",
           "label": "PixelOS 17, POCO F7 build",
           "set": "pixelos",
@@ -3327,6 +4587,12 @@
           "image": "evox17-garnet",
           "label": "Evolution X 17, Redmi Note 13 Pro build",
           "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
           "tested": false
         },
         {
@@ -3354,135 +4620,15 @@
       "disabledReason": null,
       "systems": [
         {
-          "image": "oxygenos16-cph2745",
-          "label": "OxygenOS 16, OnePlus CPH2745 build",
-          "set": "oxygen16",
-          "tested": false
-        }
-      ]
-    },
-    {
-      "id": "e55",
-      "label": "Galaxy F55/E55",
-      "model": "SM-E556",
-      "codename": "m55xq",
-      "chip": "SM7450",
-      "form": "bar",
-      "enabled": true,
-      "disabledReason": null,
-      "systems": [
-        {
-          "image": "oxygenos16-cph2745",
-          "label": "OxygenOS 16, OnePlus CPH2745 build",
-          "set": "oxygen16",
-          "tested": false
-        }
-      ]
-    },
-    {
-      "id": "s-fe-9925",
-      "label": "Galaxy S23 FE",
-      "model": "SM-S711",
-      "codename": "r11s",
-      "chip": "s5e9925",
-      "form": "bar",
-      "enabled": true,
-      "disabledReason": null,
-      "systems": [
-        {
-          "image": "oxygenos16-cph2745",
-          "label": "OxygenOS 16, OnePlus CPH2745 build",
-          "set": "oxygen16",
-          "tested": false
-        }
-      ]
-    },
-    {
-      "id": "s-fe-8450",
-      "label": "Galaxy S23 FE (Snapdragon)",
-      "model": "SM-S711",
-      "codename": "r11q",
-      "chip": "SM8450",
-      "form": "bar",
-      "enabled": true,
-      "disabledReason": null,
-      "systems": [
-        {
-          "image": "oxygenos16-cph2745",
-          "label": "OxygenOS 16, OnePlus CPH2745 build",
-          "set": "oxygen16",
-          "tested": false
-        }
-      ]
-    },
-    {
-      "id": "s-plus-9925",
-      "label": "Galaxy S22+",
-      "model": "SM-S906",
-      "codename": "g0s",
-      "chip": "s5e9925",
-      "form": "bar",
-      "enabled": true,
-      "disabledReason": null,
-      "systems": [
-        {
-          "image": "oxygenos16-cph2745",
-          "label": "OxygenOS 16, OnePlus CPH2745 build",
-          "set": "oxygen16",
-          "tested": false
-        }
-      ]
-    },
-    {
-      "id": "s-ultra-9925",
-      "label": "Galaxy S22 Ultra",
-      "model": "SM-S908",
-      "codename": "b0s",
-      "chip": "s5e9925",
-      "form": "bar",
-      "enabled": true,
-      "disabledReason": null,
-      "systems": [
-        {
-          "image": "oxygenos16-cph2745",
-          "label": "OxygenOS 16, OnePlus CPH2745 build",
-          "set": "oxygen16",
-          "tested": false
-        }
-      ]
-    },
-    {
-      "id": "s-ultra-8450",
-      "label": "Galaxy S22 Ultra (Snapdragon)",
-      "model": "SM-S908",
-      "codename": "b0q",
-      "chip": "SM8450",
-      "form": "bar",
-      "enabled": true,
-      "disabledReason": null,
-      "systems": [
-        {
-          "image": "oxygenos16-cph2745",
-          "label": "OxygenOS 16, OnePlus CPH2745 build",
-          "set": "oxygen16",
-          "tested": false
-        }
-      ]
-    },
-    {
-      "id": "a55",
-      "label": "Galaxy A55 5G",
-      "model": "SM-A556",
-      "codename": "a55x",
-      "chip": "s5e8845",
-      "form": "bar",
-      "enabled": true,
-      "disabledReason": null,
-      "systems": [
-        {
           "image": "coloros17-findx9u-in-1105",
           "label": "ColorOS 17, Find X9 Ultra IN build (November update)",
           "set": "x9u-in-1105-sultra",
+          "tested": false
+        },
+        {
+          "image": "pixel9proxl-komodo",
+          "label": "Pixel 9 Pro XL, komodo build",
+          "set": "pixel9-sultra",
           "tested": false
         },
         {
@@ -3522,6 +4668,12 @@
           "tested": false
         },
         {
+          "image": "originos7-pd2609ma",
+          "label": "OriginOS 7, vivo PD2609MA build",
+          "set": "originos",
+          "tested": false
+        },
+        {
           "image": "pixelos17-onyx",
           "label": "PixelOS 17, POCO F7 build",
           "set": "pixelos",
@@ -3531,6 +4683,684 @@
           "image": "evox17-garnet",
           "label": "Evolution X 17, Redmi Note 13 Pro build",
           "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
+          "tested": false
+        },
+        {
+          "image": "pixel18-panther",
+          "label": "Pixel 18 (Android 18 Developer Preview, Pixel 7 build)",
+          "set": "pixel18",
+          "tested": false
+        },
+        {
+          "image": "oneui95-s948b",
+          "label": "One UI 9.5, Galaxy S26 Ultra build",
+          "set": "oneui95",
+          "tested": false
+        }
+      ]
+    },
+    {
+      "id": "e55",
+      "label": "Galaxy F55/E55",
+      "model": "SM-E556",
+      "codename": "m55xq",
+      "chip": "SM7450",
+      "form": "bar",
+      "enabled": true,
+      "disabledReason": null,
+      "systems": [
+        {
+          "image": "coloros17-findx9u-in-1105",
+          "label": "ColorOS 17, Find X9 Ultra IN build (November update)",
+          "set": "x9u-in-1105-sultra",
+          "tested": false
+        },
+        {
+          "image": "pixel9proxl-komodo",
+          "label": "Pixel 9 Pro XL, komodo build",
+          "set": "pixel9-sultra",
+          "tested": false
+        },
+        {
+          "image": "infinityx41-findx9u",
+          "label": "Infinity-X 4.1, Find X9 Ultra build",
+          "set": "infinityx",
+          "tested": false
+        },
+        {
+          "image": "lineage24-infiniti",
+          "label": "LineageOS 24, OnePlus 15 build",
+          "set": "lineage",
+          "tested": false
+        },
+        {
+          "image": "hyperos-lhasa",
+          "label": "HyperOS, Xiaomi 18 Fold build",
+          "set": "hyper-f8u",
+          "tested": false
+        },
+        {
+          "image": "hyperos-hongkong",
+          "label": "HyperOS 4 Global",
+          "set": "hyper-hk",
+          "tested": false
+        },
+        {
+          "image": "oxygenos16-cph2745",
+          "label": "OxygenOS 16, OnePlus CPH2745 build",
+          "set": "oxygen16",
+          "tested": false
+        },
+        {
+          "image": "nothingos5-asteroids",
+          "label": "Nothing OS 5.0, A series build",
+          "set": "nothing-a",
+          "tested": false
+        },
+        {
+          "image": "originos7-pd2609ma",
+          "label": "OriginOS 7, vivo PD2609MA build",
+          "set": "originos",
+          "tested": false
+        },
+        {
+          "image": "pixelos17-onyx",
+          "label": "PixelOS 17, POCO F7 build",
+          "set": "pixelos",
+          "tested": false
+        },
+        {
+          "image": "evox17-garnet",
+          "label": "Evolution X 17, Redmi Note 13 Pro build",
+          "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
+          "tested": false
+        },
+        {
+          "image": "pixel18-panther",
+          "label": "Pixel 18 (Android 18 Developer Preview, Pixel 7 build)",
+          "set": "pixel18",
+          "tested": false
+        },
+        {
+          "image": "oneui95-s948b",
+          "label": "One UI 9.5, Galaxy S26 Ultra build",
+          "set": "oneui95",
+          "tested": false
+        }
+      ]
+    },
+    {
+      "id": "s-fe-9925",
+      "label": "Galaxy S23 FE",
+      "model": "SM-S711",
+      "codename": "r11s",
+      "chip": "s5e9925",
+      "form": "bar",
+      "enabled": true,
+      "disabledReason": null,
+      "systems": [
+        {
+          "image": "coloros17-findx9u-in-1105",
+          "label": "ColorOS 17, Find X9 Ultra IN build (November update)",
+          "set": "x9u-in-1105-sultra",
+          "tested": false
+        },
+        {
+          "image": "pixel9proxl-komodo",
+          "label": "Pixel 9 Pro XL, komodo build",
+          "set": "pixel9-sultra",
+          "tested": false
+        },
+        {
+          "image": "infinityx41-findx9u",
+          "label": "Infinity-X 4.1, Find X9 Ultra build",
+          "set": "infinityx",
+          "tested": false
+        },
+        {
+          "image": "lineage24-infiniti",
+          "label": "LineageOS 24, OnePlus 15 build",
+          "set": "lineage",
+          "tested": false
+        },
+        {
+          "image": "hyperos-lhasa",
+          "label": "HyperOS, Xiaomi 18 Fold build",
+          "set": "hyper-f8u",
+          "tested": false
+        },
+        {
+          "image": "hyperos-hongkong",
+          "label": "HyperOS 4 Global",
+          "set": "hyper-hk",
+          "tested": false
+        },
+        {
+          "image": "oxygenos16-cph2745",
+          "label": "OxygenOS 16, OnePlus CPH2745 build",
+          "set": "oxygen16",
+          "tested": false
+        },
+        {
+          "image": "nothingos5-metroid",
+          "label": "Nothing OS 5.0, Metroid build",
+          "set": "nothing-f8u",
+          "tested": false
+        },
+        {
+          "image": "originos7-pd2609ma",
+          "label": "OriginOS 7, vivo PD2609MA build",
+          "set": "originos",
+          "tested": false
+        },
+        {
+          "image": "pixelos17-onyx",
+          "label": "PixelOS 17, POCO F7 build",
+          "set": "pixelos",
+          "tested": false
+        },
+        {
+          "image": "evox17-garnet",
+          "label": "Evolution X 17, Redmi Note 13 Pro build",
+          "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
+          "tested": false
+        },
+        {
+          "image": "pixel18-panther",
+          "label": "Pixel 18 (Android 18 Developer Preview, Pixel 7 build)",
+          "set": "pixel18",
+          "tested": false
+        },
+        {
+          "image": "oneui95-s948b",
+          "label": "One UI 9.5, Galaxy S26 Ultra build",
+          "set": "oneui95",
+          "tested": false
+        }
+      ]
+    },
+    {
+      "id": "s-fe-8450",
+      "label": "Galaxy S23 FE (Snapdragon)",
+      "model": "SM-S711",
+      "codename": "r11q",
+      "chip": "SM8450",
+      "form": "bar",
+      "enabled": true,
+      "disabledReason": null,
+      "systems": [
+        {
+          "image": "coloros17-findx9u-in-1105",
+          "label": "ColorOS 17, Find X9 Ultra IN build (November update)",
+          "set": "x9u-in-1105-sultra",
+          "tested": false
+        },
+        {
+          "image": "pixel9proxl-komodo",
+          "label": "Pixel 9 Pro XL, komodo build",
+          "set": "pixel9-sultra",
+          "tested": false
+        },
+        {
+          "image": "infinityx41-findx9u",
+          "label": "Infinity-X 4.1, Find X9 Ultra build",
+          "set": "infinityx",
+          "tested": false
+        },
+        {
+          "image": "lineage24-infiniti",
+          "label": "LineageOS 24, OnePlus 15 build",
+          "set": "lineage",
+          "tested": false
+        },
+        {
+          "image": "hyperos-lhasa",
+          "label": "HyperOS, Xiaomi 18 Fold build",
+          "set": "hyper-f8u",
+          "tested": false
+        },
+        {
+          "image": "hyperos-hongkong",
+          "label": "HyperOS 4 Global",
+          "set": "hyper-hk",
+          "tested": false
+        },
+        {
+          "image": "oxygenos16-cph2745",
+          "label": "OxygenOS 16, OnePlus CPH2745 build",
+          "set": "oxygen16",
+          "tested": false
+        },
+        {
+          "image": "nothingos5-metroid",
+          "label": "Nothing OS 5.0, Metroid build",
+          "set": "nothing-f8u",
+          "tested": false
+        },
+        {
+          "image": "originos7-pd2609ma",
+          "label": "OriginOS 7, vivo PD2609MA build",
+          "set": "originos",
+          "tested": false
+        },
+        {
+          "image": "pixelos17-onyx",
+          "label": "PixelOS 17, POCO F7 build",
+          "set": "pixelos",
+          "tested": false
+        },
+        {
+          "image": "evox17-garnet",
+          "label": "Evolution X 17, Redmi Note 13 Pro build",
+          "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
+          "tested": false
+        },
+        {
+          "image": "pixel18-panther",
+          "label": "Pixel 18 (Android 18 Developer Preview, Pixel 7 build)",
+          "set": "pixel18",
+          "tested": false
+        },
+        {
+          "image": "oneui95-s948b",
+          "label": "One UI 9.5, Galaxy S26 Ultra build",
+          "set": "oneui95",
+          "tested": false
+        }
+      ]
+    },
+    {
+      "id": "s-plus-9925",
+      "label": "Galaxy S22+",
+      "model": "SM-S906",
+      "codename": "g0s",
+      "chip": "s5e9925",
+      "form": "bar",
+      "enabled": true,
+      "disabledReason": null,
+      "systems": [
+        {
+          "image": "coloros17-findx9u-in-1105",
+          "label": "ColorOS 17, Find X9 Ultra IN build (November update)",
+          "set": "x9u-in-1105-sultra",
+          "tested": false
+        },
+        {
+          "image": "pixel9proxl-komodo",
+          "label": "Pixel 9 Pro XL, komodo build",
+          "set": "pixel9-sultra",
+          "tested": false
+        },
+        {
+          "image": "infinityx41-findx9u",
+          "label": "Infinity-X 4.1, Find X9 Ultra build",
+          "set": "infinityx",
+          "tested": false
+        },
+        {
+          "image": "lineage24-infiniti",
+          "label": "LineageOS 24, OnePlus 15 build",
+          "set": "lineage",
+          "tested": false
+        },
+        {
+          "image": "hyperos-lhasa",
+          "label": "HyperOS, Xiaomi 18 Fold build",
+          "set": "hyper-f8u",
+          "tested": false
+        },
+        {
+          "image": "hyperos-hongkong",
+          "label": "HyperOS 4 Global",
+          "set": "hyper-hk",
+          "tested": false
+        },
+        {
+          "image": "oxygenos16-cph2745",
+          "label": "OxygenOS 16, OnePlus CPH2745 build",
+          "set": "oxygen16",
+          "tested": false
+        },
+        {
+          "image": "nothingos5-asteroids",
+          "label": "Nothing OS 5.0, A series build",
+          "set": "nothing-a",
+          "tested": false
+        },
+        {
+          "image": "originos7-pd2609ma",
+          "label": "OriginOS 7, vivo PD2609MA build",
+          "set": "originos",
+          "tested": false
+        },
+        {
+          "image": "pixelos17-onyx",
+          "label": "PixelOS 17, POCO F7 build",
+          "set": "pixelos",
+          "tested": false
+        },
+        {
+          "image": "evox17-garnet",
+          "label": "Evolution X 17, Redmi Note 13 Pro build",
+          "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
+          "tested": false
+        },
+        {
+          "image": "pixel18-panther",
+          "label": "Pixel 18 (Android 18 Developer Preview, Pixel 7 build)",
+          "set": "pixel18",
+          "tested": false
+        },
+        {
+          "image": "oneui95-s948b",
+          "label": "One UI 9.5, Galaxy S26 Ultra build",
+          "set": "oneui95",
+          "tested": false
+        }
+      ]
+    },
+    {
+      "id": "s-ultra-9925",
+      "label": "Galaxy S22 Ultra",
+      "model": "SM-S908",
+      "codename": "b0s",
+      "chip": "s5e9925",
+      "form": "bar",
+      "enabled": true,
+      "disabledReason": null,
+      "systems": [
+        {
+          "image": "coloros17-findx9u-in-1105",
+          "label": "ColorOS 17, Find X9 Ultra IN build (November update)",
+          "set": "x9u-in-1105-sultra",
+          "tested": false
+        },
+        {
+          "image": "pixel9proxl-komodo",
+          "label": "Pixel 9 Pro XL, komodo build",
+          "set": "pixel9-sultra",
+          "tested": false
+        },
+        {
+          "image": "infinityx41-findx9u",
+          "label": "Infinity-X 4.1, Find X9 Ultra build",
+          "set": "infinityx",
+          "tested": false
+        },
+        {
+          "image": "lineage24-infiniti",
+          "label": "LineageOS 24, OnePlus 15 build",
+          "set": "lineage",
+          "tested": false
+        },
+        {
+          "image": "hyperos-lhasa",
+          "label": "HyperOS, Xiaomi 18 Fold build",
+          "set": "hyper-f8u",
+          "tested": false
+        },
+        {
+          "image": "hyperos-hongkong",
+          "label": "HyperOS 4 Global",
+          "set": "hyper-hk",
+          "tested": false
+        },
+        {
+          "image": "oxygenos16-cph2745",
+          "label": "OxygenOS 16, OnePlus CPH2745 build",
+          "set": "oxygen16",
+          "tested": false
+        },
+        {
+          "image": "nothingos5-asteroids",
+          "label": "Nothing OS 5.0, A series build",
+          "set": "nothing-a",
+          "tested": false
+        },
+        {
+          "image": "originos7-pd2609ma",
+          "label": "OriginOS 7, vivo PD2609MA build",
+          "set": "originos",
+          "tested": false
+        },
+        {
+          "image": "pixelos17-onyx",
+          "label": "PixelOS 17, POCO F7 build",
+          "set": "pixelos",
+          "tested": false
+        },
+        {
+          "image": "evox17-garnet",
+          "label": "Evolution X 17, Redmi Note 13 Pro build",
+          "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
+          "tested": false
+        },
+        {
+          "image": "pixel18-panther",
+          "label": "Pixel 18 (Android 18 Developer Preview, Pixel 7 build)",
+          "set": "pixel18",
+          "tested": false
+        },
+        {
+          "image": "oneui95-s948b",
+          "label": "One UI 9.5, Galaxy S26 Ultra build",
+          "set": "oneui95",
+          "tested": false
+        }
+      ]
+    },
+    {
+      "id": "s-ultra-8450",
+      "label": "Galaxy S22 Ultra (Snapdragon)",
+      "model": "SM-S908",
+      "codename": "b0q",
+      "chip": "SM8450",
+      "form": "bar",
+      "enabled": true,
+      "disabledReason": null,
+      "systems": [
+        {
+          "image": "coloros17-findx9u-in-1105",
+          "label": "ColorOS 17, Find X9 Ultra IN build (November update)",
+          "set": "x9u-in-1105-sultra",
+          "tested": false
+        },
+        {
+          "image": "pixel9proxl-komodo",
+          "label": "Pixel 9 Pro XL, komodo build",
+          "set": "pixel9-sultra",
+          "tested": false
+        },
+        {
+          "image": "infinityx41-findx9u",
+          "label": "Infinity-X 4.1, Find X9 Ultra build",
+          "set": "infinityx",
+          "tested": false
+        },
+        {
+          "image": "lineage24-infiniti",
+          "label": "LineageOS 24, OnePlus 15 build",
+          "set": "lineage",
+          "tested": false
+        },
+        {
+          "image": "hyperos-lhasa",
+          "label": "HyperOS, Xiaomi 18 Fold build",
+          "set": "hyper-f8u",
+          "tested": false
+        },
+        {
+          "image": "hyperos-hongkong",
+          "label": "HyperOS 4 Global",
+          "set": "hyper-hk",
+          "tested": false
+        },
+        {
+          "image": "oxygenos16-cph2745",
+          "label": "OxygenOS 16, OnePlus CPH2745 build",
+          "set": "oxygen16",
+          "tested": false
+        },
+        {
+          "image": "nothingos5-asteroids",
+          "label": "Nothing OS 5.0, A series build",
+          "set": "nothing-a",
+          "tested": false
+        },
+        {
+          "image": "originos7-pd2609ma",
+          "label": "OriginOS 7, vivo PD2609MA build",
+          "set": "originos",
+          "tested": false
+        },
+        {
+          "image": "pixelos17-onyx",
+          "label": "PixelOS 17, POCO F7 build",
+          "set": "pixelos",
+          "tested": false
+        },
+        {
+          "image": "evox17-garnet",
+          "label": "Evolution X 17, Redmi Note 13 Pro build",
+          "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
+          "tested": false
+        },
+        {
+          "image": "pixel18-panther",
+          "label": "Pixel 18 (Android 18 Developer Preview, Pixel 7 build)",
+          "set": "pixel18",
+          "tested": false
+        },
+        {
+          "image": "oneui95-s948b",
+          "label": "One UI 9.5, Galaxy S26 Ultra build",
+          "set": "oneui95",
+          "tested": false
+        }
+      ]
+    },
+    {
+      "id": "a55",
+      "label": "Galaxy A55 5G",
+      "model": "SM-A556",
+      "codename": "a55x",
+      "chip": "s5e8845",
+      "form": "bar",
+      "enabled": true,
+      "disabledReason": null,
+      "systems": [
+        {
+          "image": "coloros17-findx9u-in-1105",
+          "label": "ColorOS 17, Find X9 Ultra IN build (November update)",
+          "set": "x9u-in-1105-sultra",
+          "tested": false
+        },
+        {
+          "image": "pixel9proxl-komodo",
+          "label": "Pixel 9 Pro XL, komodo build",
+          "set": "pixel9-sultra",
+          "tested": false
+        },
+        {
+          "image": "infinityx41-findx9u",
+          "label": "Infinity-X 4.1, Find X9 Ultra build",
+          "set": "infinityx",
+          "tested": false
+        },
+        {
+          "image": "lineage24-infiniti",
+          "label": "LineageOS 24, OnePlus 15 build",
+          "set": "lineage",
+          "tested": false
+        },
+        {
+          "image": "hyperos-lhasa",
+          "label": "HyperOS, Xiaomi 18 Fold build",
+          "set": "hyper-f8u",
+          "tested": false
+        },
+        {
+          "image": "hyperos-hongkong",
+          "label": "HyperOS 4 Global",
+          "set": "hyper-hk",
+          "tested": false
+        },
+        {
+          "image": "oxygenos16-cph2745",
+          "label": "OxygenOS 16, OnePlus CPH2745 build",
+          "set": "oxygen16",
+          "tested": false
+        },
+        {
+          "image": "nothingos5-asteroids",
+          "label": "Nothing OS 5.0, A series build",
+          "set": "nothing-a",
+          "tested": false
+        },
+        {
+          "image": "originos7-pd2609ma",
+          "label": "OriginOS 7, vivo PD2609MA build",
+          "set": "originos",
+          "tested": false
+        },
+        {
+          "image": "pixelos17-onyx",
+          "label": "PixelOS 17, POCO F7 build",
+          "set": "pixelos",
+          "tested": false
+        },
+        {
+          "image": "evox17-garnet",
+          "label": "Evolution X 17, Redmi Note 13 Pro build",
+          "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
           "tested": false
         },
         {
@@ -3594,6 +5424,24 @@
           "tested": true
         },
         {
+          "image": "oxygenos16-cph2745",
+          "label": "OxygenOS 16, OnePlus CPH2745 build",
+          "set": "oxygen16",
+          "tested": false
+        },
+        {
+          "image": "nothingos5-metroid",
+          "label": "Nothing OS 5.0, Metroid build",
+          "set": "nothing-f8u",
+          "tested": false
+        },
+        {
+          "image": "originos7-pd2609ma",
+          "label": "OriginOS 7, vivo PD2609MA build",
+          "set": "originos",
+          "tested": false
+        },
+        {
           "image": "pixelos17-onyx",
           "label": "PixelOS 17, POCO F7 build",
           "set": "pixelos",
@@ -3603,6 +5451,12 @@
           "image": "evox17-garnet",
           "label": "Evolution X 17, Redmi Note 13 Pro build",
           "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
           "tested": false
         },
         {
@@ -3630,9 +5484,87 @@
       "disabledReason": null,
       "systems": [
         {
+          "image": "coloros17-findx9u-in-1105",
+          "label": "ColorOS 17, Find X9 Ultra IN build (November update)",
+          "set": "x9u-in-1105-sultra",
+          "tested": false
+        },
+        {
+          "image": "pixel9proxl-komodo",
+          "label": "Pixel 9 Pro XL, komodo build",
+          "set": "pixel9-sultra",
+          "tested": false
+        },
+        {
+          "image": "infinityx41-findx9u",
+          "label": "Infinity-X 4.1, Find X9 Ultra build",
+          "set": "infinityx",
+          "tested": false
+        },
+        {
+          "image": "lineage24-infiniti",
+          "label": "LineageOS 24, OnePlus 15 build",
+          "set": "lineage",
+          "tested": false
+        },
+        {
+          "image": "hyperos-lhasa",
+          "label": "HyperOS, Xiaomi 18 Fold build",
+          "set": "hyper-f8u",
+          "tested": false
+        },
+        {
+          "image": "hyperos-hongkong",
+          "label": "HyperOS 4 Global",
+          "set": "hyper-hk",
+          "tested": false
+        },
+        {
           "image": "oxygenos16-cph2745",
           "label": "OxygenOS 16, OnePlus CPH2745 build",
           "set": "oxygen16",
+          "tested": false
+        },
+        {
+          "image": "nothingos5-asteroids",
+          "label": "Nothing OS 5.0, A series build",
+          "set": "nothing-a",
+          "tested": false
+        },
+        {
+          "image": "originos7-pd2609ma",
+          "label": "OriginOS 7, vivo PD2609MA build",
+          "set": "originos",
+          "tested": false
+        },
+        {
+          "image": "pixelos17-onyx",
+          "label": "PixelOS 17, POCO F7 build",
+          "set": "pixelos",
+          "tested": false
+        },
+        {
+          "image": "evox17-garnet",
+          "label": "Evolution X 17, Redmi Note 13 Pro build",
+          "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
+          "tested": false
+        },
+        {
+          "image": "pixel18-panther",
+          "label": "Pixel 18 (Android 18 Developer Preview, Pixel 7 build)",
+          "set": "pixel18",
+          "tested": false
+        },
+        {
+          "image": "oneui95-s948b",
+          "label": "One UI 9.5, Galaxy S26 Ultra build",
+          "set": "oneui95",
           "tested": false
         }
       ]
@@ -3648,9 +5580,87 @@
       "disabledReason": null,
       "systems": [
         {
+          "image": "coloros17-findx9u-in-1105",
+          "label": "ColorOS 17, Find X9 Ultra IN build (November update)",
+          "set": "x9u-in-1105-sultra",
+          "tested": false
+        },
+        {
+          "image": "pixel9proxl-komodo",
+          "label": "Pixel 9 Pro XL, komodo build",
+          "set": "pixel9-sultra",
+          "tested": false
+        },
+        {
+          "image": "infinityx41-findx9u",
+          "label": "Infinity-X 4.1, Find X9 Ultra build",
+          "set": "infinityx",
+          "tested": false
+        },
+        {
+          "image": "lineage24-infiniti",
+          "label": "LineageOS 24, OnePlus 15 build",
+          "set": "lineage",
+          "tested": false
+        },
+        {
+          "image": "hyperos-lhasa",
+          "label": "HyperOS, Xiaomi 18 Fold build",
+          "set": "hyper-f8u",
+          "tested": false
+        },
+        {
+          "image": "hyperos-hongkong",
+          "label": "HyperOS 4 Global",
+          "set": "hyper-hk",
+          "tested": false
+        },
+        {
           "image": "oxygenos16-cph2745",
           "label": "OxygenOS 16, OnePlus CPH2745 build",
           "set": "oxygen16",
+          "tested": false
+        },
+        {
+          "image": "nothingos5-asteroids",
+          "label": "Nothing OS 5.0, A series build",
+          "set": "nothing-a",
+          "tested": false
+        },
+        {
+          "image": "originos7-pd2609ma",
+          "label": "OriginOS 7, vivo PD2609MA build",
+          "set": "originos",
+          "tested": false
+        },
+        {
+          "image": "pixelos17-onyx",
+          "label": "PixelOS 17, POCO F7 build",
+          "set": "pixelos",
+          "tested": false
+        },
+        {
+          "image": "evox17-garnet",
+          "label": "Evolution X 17, Redmi Note 13 Pro build",
+          "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
+          "tested": false
+        },
+        {
+          "image": "pixel18-panther",
+          "label": "Pixel 18 (Android 18 Developer Preview, Pixel 7 build)",
+          "set": "pixel18",
+          "tested": false
+        },
+        {
+          "image": "oneui95-s948b",
+          "label": "One UI 9.5, Galaxy S26 Ultra build",
+          "set": "oneui95",
           "tested": false
         }
       ]
@@ -3666,9 +5676,87 @@
       "disabledReason": null,
       "systems": [
         {
+          "image": "coloros17-findx9u-in-1105",
+          "label": "ColorOS 17, Find X9 Ultra IN build (November update)",
+          "set": "x9u-in-1105-sultra",
+          "tested": false
+        },
+        {
+          "image": "pixel9proxl-komodo",
+          "label": "Pixel 9 Pro XL, komodo build",
+          "set": "pixel9-sultra",
+          "tested": false
+        },
+        {
+          "image": "infinityx41-findx9u",
+          "label": "Infinity-X 4.1, Find X9 Ultra build",
+          "set": "infinityx",
+          "tested": false
+        },
+        {
+          "image": "lineage24-infiniti",
+          "label": "LineageOS 24, OnePlus 15 build",
+          "set": "lineage",
+          "tested": false
+        },
+        {
+          "image": "hyperos-lhasa",
+          "label": "HyperOS, Xiaomi 18 Fold build",
+          "set": "hyper-f8u",
+          "tested": false
+        },
+        {
+          "image": "hyperos-hongkong",
+          "label": "HyperOS 4 Global",
+          "set": "hyper-hk",
+          "tested": false
+        },
+        {
           "image": "oxygenos16-cph2745",
           "label": "OxygenOS 16, OnePlus CPH2745 build",
           "set": "oxygen16",
+          "tested": false
+        },
+        {
+          "image": "nothingos5-asteroids",
+          "label": "Nothing OS 5.0, A series build",
+          "set": "nothing-a",
+          "tested": false
+        },
+        {
+          "image": "originos7-pd2609ma",
+          "label": "OriginOS 7, vivo PD2609MA build",
+          "set": "originos",
+          "tested": false
+        },
+        {
+          "image": "pixelos17-onyx",
+          "label": "PixelOS 17, POCO F7 build",
+          "set": "pixelos",
+          "tested": false
+        },
+        {
+          "image": "evox17-garnet",
+          "label": "Evolution X 17, Redmi Note 13 Pro build",
+          "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
+          "tested": false
+        },
+        {
+          "image": "pixel18-panther",
+          "label": "Pixel 18 (Android 18 Developer Preview, Pixel 7 build)",
+          "set": "pixel18",
+          "tested": false
+        },
+        {
+          "image": "oneui95-s948b",
+          "label": "One UI 9.5, Galaxy S26 Ultra build",
+          "set": "oneui95",
           "tested": false
         }
       ]
@@ -3720,6 +5808,12 @@
           "tested": false
         },
         {
+          "image": "oxygenos16-cph2745",
+          "label": "OxygenOS 16, OnePlus CPH2745 build",
+          "set": "oxygen16",
+          "tested": false
+        },
+        {
           "image": "nothingos5-metroid",
           "label": "Nothing OS 5.0, Metroid build",
           "set": "nothing-f8u",
@@ -3741,6 +5835,12 @@
           "image": "evox17-garnet",
           "label": "Evolution X 17, Redmi Note 13 Pro build",
           "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
           "tested": false
         },
         {
@@ -3834,6 +5934,12 @@
           "tested": false
         },
         {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
+          "tested": false
+        },
+        {
           "image": "pixel18-panther",
           "label": "Pixel 18 (Android 18 Developer Preview, Pixel 7 build)",
           "set": "pixel18",
@@ -3858,9 +5964,87 @@
       "disabledReason": null,
       "systems": [
         {
+          "image": "coloros17-findx9u-in-1105",
+          "label": "ColorOS 17, Find X9 Ultra IN build (November update)",
+          "set": "x9u-in-1105-sultra",
+          "tested": false
+        },
+        {
+          "image": "pixel9proxl-komodo",
+          "label": "Pixel 9 Pro XL, komodo build",
+          "set": "pixel9-sultra",
+          "tested": false
+        },
+        {
+          "image": "infinityx41-findx9u",
+          "label": "Infinity-X 4.1, Find X9 Ultra build",
+          "set": "infinityx",
+          "tested": false
+        },
+        {
+          "image": "lineage24-infiniti",
+          "label": "LineageOS 24, OnePlus 15 build",
+          "set": "lineage",
+          "tested": false
+        },
+        {
+          "image": "hyperos-lhasa",
+          "label": "HyperOS, Xiaomi 18 Fold build",
+          "set": "hyper-f8u",
+          "tested": false
+        },
+        {
+          "image": "hyperos-hongkong",
+          "label": "HyperOS 4 Global",
+          "set": "hyper-hk",
+          "tested": false
+        },
+        {
           "image": "oxygenos16-cph2745",
           "label": "OxygenOS 16, OnePlus CPH2745 build",
           "set": "oxygen16",
+          "tested": false
+        },
+        {
+          "image": "nothingos5-asteroids",
+          "label": "Nothing OS 5.0, A series build",
+          "set": "nothing-a",
+          "tested": false
+        },
+        {
+          "image": "originos7-pd2609ma",
+          "label": "OriginOS 7, vivo PD2609MA build",
+          "set": "originos",
+          "tested": false
+        },
+        {
+          "image": "pixelos17-onyx",
+          "label": "PixelOS 17, POCO F7 build",
+          "set": "pixelos",
+          "tested": false
+        },
+        {
+          "image": "evox17-garnet",
+          "label": "Evolution X 17, Redmi Note 13 Pro build",
+          "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
+          "tested": false
+        },
+        {
+          "image": "pixel18-panther",
+          "label": "Pixel 18 (Android 18 Developer Preview, Pixel 7 build)",
+          "set": "pixel18",
+          "tested": false
+        },
+        {
+          "image": "oneui95-s948b",
+          "label": "One UI 9.5, Galaxy S26 Ultra build",
+          "set": "oneui95",
           "tested": false
         }
       ]
@@ -3876,9 +6060,87 @@
       "disabledReason": null,
       "systems": [
         {
+          "image": "coloros17-findx9u-in-1105",
+          "label": "ColorOS 17, Find X9 Ultra IN build (November update)",
+          "set": "x9u-in-1105-sultra",
+          "tested": false
+        },
+        {
+          "image": "pixel9proxl-komodo",
+          "label": "Pixel 9 Pro XL, komodo build",
+          "set": "pixel9-sultra",
+          "tested": false
+        },
+        {
+          "image": "infinityx41-findx9u",
+          "label": "Infinity-X 4.1, Find X9 Ultra build",
+          "set": "infinityx",
+          "tested": false
+        },
+        {
+          "image": "lineage24-infiniti",
+          "label": "LineageOS 24, OnePlus 15 build",
+          "set": "lineage",
+          "tested": false
+        },
+        {
+          "image": "hyperos-lhasa",
+          "label": "HyperOS, Xiaomi 18 Fold build",
+          "set": "hyper-f8u",
+          "tested": false
+        },
+        {
+          "image": "hyperos-hongkong",
+          "label": "HyperOS 4 Global",
+          "set": "hyper-hk",
+          "tested": false
+        },
+        {
           "image": "oxygenos16-cph2745",
           "label": "OxygenOS 16, OnePlus CPH2745 build",
           "set": "oxygen16",
+          "tested": false
+        },
+        {
+          "image": "nothingos5-asteroids",
+          "label": "Nothing OS 5.0, A series build",
+          "set": "nothing-a",
+          "tested": false
+        },
+        {
+          "image": "originos7-pd2609ma",
+          "label": "OriginOS 7, vivo PD2609MA build",
+          "set": "originos",
+          "tested": false
+        },
+        {
+          "image": "pixelos17-onyx",
+          "label": "PixelOS 17, POCO F7 build",
+          "set": "pixelos",
+          "tested": false
+        },
+        {
+          "image": "evox17-garnet",
+          "label": "Evolution X 17, Redmi Note 13 Pro build",
+          "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
+          "tested": false
+        },
+        {
+          "image": "pixel18-panther",
+          "label": "Pixel 18 (Android 18 Developer Preview, Pixel 7 build)",
+          "set": "pixel18",
+          "tested": false
+        },
+        {
+          "image": "oneui95-s948b",
+          "label": "One UI 9.5, Galaxy S26 Ultra build",
+          "set": "oneui95",
           "tested": false
         }
       ]
@@ -3960,6 +6222,12 @@
           "tested": false
         },
         {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
+          "tested": false
+        },
+        {
           "image": "pixel18-panther",
           "label": "Pixel 18 (Android 18 Developer Preview, Pixel 7 build)",
           "set": "pixel18",
@@ -3987,6 +6255,12 @@
           "image": "coloros17-findx9u-in-1105",
           "label": "ColorOS 17, Find X9 Ultra IN build (November update)",
           "set": "x9u-in-1105-sultra",
+          "tested": false
+        },
+        {
+          "image": "pixel9proxl-komodo",
+          "label": "Pixel 9 Pro XL, komodo build",
+          "set": "pixel9-sultra",
           "tested": false
         },
         {
@@ -4026,6 +6300,12 @@
           "tested": false
         },
         {
+          "image": "originos7-pd2609ma",
+          "label": "OriginOS 7, vivo PD2609MA build",
+          "set": "originos",
+          "tested": false
+        },
+        {
           "image": "pixelos17-onyx",
           "label": "PixelOS 17, POCO F7 build",
           "set": "pixelos",
@@ -4035,6 +6315,12 @@
           "image": "evox17-garnet",
           "label": "Evolution X 17, Redmi Note 13 Pro build",
           "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
           "tested": false
         },
         {
@@ -4068,6 +6354,12 @@
           "tested": false
         },
         {
+          "image": "pixel9proxl-komodo",
+          "label": "Pixel 9 Pro XL, komodo build",
+          "set": "pixel9-sultra",
+          "tested": false
+        },
+        {
           "image": "infinityx41-findx9u",
           "label": "Infinity-X 4.1, Find X9 Ultra build",
           "set": "infinityx",
@@ -4104,6 +6396,12 @@
           "tested": false
         },
         {
+          "image": "originos7-pd2609ma",
+          "label": "OriginOS 7, vivo PD2609MA build",
+          "set": "originos",
+          "tested": false
+        },
+        {
           "image": "pixelos17-onyx",
           "label": "PixelOS 17, POCO F7 build",
           "set": "pixelos",
@@ -4113,6 +6411,12 @@
           "image": "evox17-garnet",
           "label": "Evolution X 17, Redmi Note 13 Pro build",
           "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
           "tested": false
         },
         {
@@ -4140,9 +6444,87 @@
       "disabledReason": null,
       "systems": [
         {
+          "image": "coloros17-findx9u-in-1105",
+          "label": "ColorOS 17, Find X9 Ultra IN build (November update)",
+          "set": "x9u-in-1105-sultra",
+          "tested": false
+        },
+        {
+          "image": "pixel9proxl-komodo",
+          "label": "Pixel 9 Pro XL, komodo build",
+          "set": "pixel9-sultra",
+          "tested": false
+        },
+        {
+          "image": "infinityx41-findx9u",
+          "label": "Infinity-X 4.1, Find X9 Ultra build",
+          "set": "infinityx",
+          "tested": false
+        },
+        {
+          "image": "lineage24-infiniti",
+          "label": "LineageOS 24, OnePlus 15 build",
+          "set": "lineage",
+          "tested": false
+        },
+        {
+          "image": "hyperos-lhasa",
+          "label": "HyperOS, Xiaomi 18 Fold build",
+          "set": "hyper-f8u",
+          "tested": false
+        },
+        {
+          "image": "hyperos-hongkong",
+          "label": "HyperOS 4 Global",
+          "set": "hyper-hk",
+          "tested": false
+        },
+        {
           "image": "oxygenos16-cph2745",
           "label": "OxygenOS 16, OnePlus CPH2745 build",
           "set": "oxygen16",
+          "tested": false
+        },
+        {
+          "image": "nothingos5-asteroids",
+          "label": "Nothing OS 5.0, A series build",
+          "set": "nothing-a",
+          "tested": false
+        },
+        {
+          "image": "originos7-pd2609ma",
+          "label": "OriginOS 7, vivo PD2609MA build",
+          "set": "originos",
+          "tested": false
+        },
+        {
+          "image": "pixelos17-onyx",
+          "label": "PixelOS 17, POCO F7 build",
+          "set": "pixelos",
+          "tested": false
+        },
+        {
+          "image": "evox17-garnet",
+          "label": "Evolution X 17, Redmi Note 13 Pro build",
+          "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
+          "tested": false
+        },
+        {
+          "image": "pixel18-panther",
+          "label": "Pixel 18 (Android 18 Developer Preview, Pixel 7 build)",
+          "set": "pixel18",
+          "tested": false
+        },
+        {
+          "image": "oneui95-s948b",
+          "label": "One UI 9.5, Galaxy S26 Ultra build",
+          "set": "oneui95",
           "tested": false
         }
       ]
@@ -4194,6 +6576,12 @@
           "tested": false
         },
         {
+          "image": "oxygenos16-cph2745",
+          "label": "OxygenOS 16, OnePlus CPH2745 build",
+          "set": "oxygen16",
+          "tested": false
+        },
+        {
           "image": "nothingos5-metroid",
           "label": "Nothing OS 5.0, Metroid build",
           "set": "nothing-f8u",
@@ -4215,6 +6603,12 @@
           "image": "evox17-garnet",
           "label": "Evolution X 17, Redmi Note 13 Pro build",
           "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
           "tested": false
         },
         {
@@ -4278,21 +6672,45 @@
           "tested": false
         },
         {
-          "image": "evox17-garnet",
-          "label": "Evolution X 17, Redmi Note 13 Pro build",
-          "set": "evox",
+          "image": "oxygenos16-cph2745",
+          "label": "OxygenOS 16, OnePlus CPH2745 build",
+          "set": "oxygen16",
           "tested": false
         },
         {
-          "image": "pixel18-panther",
-          "label": "Pixel 18 (Android 18 Developer Preview, Pixel 7 build)",
-          "set": "pixel18",
+          "image": "nothingos5-metroid",
+          "label": "Nothing OS 5.0, Metroid build",
+          "set": "nothing-f8u",
+          "tested": false
+        },
+        {
+          "image": "originos7-pd2609ma",
+          "label": "OriginOS 7, vivo PD2609MA build",
+          "set": "originos",
           "tested": false
         },
         {
           "image": "pixelos17-onyx",
           "label": "PixelOS 17, POCO F7 build",
           "set": "pixelos",
+          "tested": false
+        },
+        {
+          "image": "evox17-garnet",
+          "label": "Evolution X 17, Redmi Note 13 Pro build",
+          "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
+          "tested": false
+        },
+        {
+          "image": "pixel18-panther",
+          "label": "Pixel 18 (Android 18 Developer Preview, Pixel 7 build)",
+          "set": "pixel18",
           "tested": false
         },
         {
@@ -4314,9 +6732,87 @@
       "disabledReason": null,
       "systems": [
         {
+          "image": "coloros17-findx9u-in-1105",
+          "label": "ColorOS 17, Find X9 Ultra IN build (November update)",
+          "set": "x9u-in-1105-sultra",
+          "tested": false
+        },
+        {
+          "image": "pixel9proxl-komodo",
+          "label": "Pixel 9 Pro XL, komodo build",
+          "set": "pixel9-sultra",
+          "tested": false
+        },
+        {
+          "image": "infinityx41-findx9u",
+          "label": "Infinity-X 4.1, Find X9 Ultra build",
+          "set": "infinityx",
+          "tested": false
+        },
+        {
+          "image": "lineage24-infiniti",
+          "label": "LineageOS 24, OnePlus 15 build",
+          "set": "lineage",
+          "tested": false
+        },
+        {
+          "image": "hyperos-lhasa",
+          "label": "HyperOS, Xiaomi 18 Fold build",
+          "set": "hyper-f8u",
+          "tested": false
+        },
+        {
+          "image": "hyperos-hongkong",
+          "label": "HyperOS 4 Global",
+          "set": "hyper-hk",
+          "tested": false
+        },
+        {
           "image": "oxygenos16-cph2745",
           "label": "OxygenOS 16, OnePlus CPH2745 build",
           "set": "oxygen16",
+          "tested": false
+        },
+        {
+          "image": "nothingos5-asteroids",
+          "label": "Nothing OS 5.0, A series build",
+          "set": "nothing-a",
+          "tested": false
+        },
+        {
+          "image": "originos7-pd2609ma",
+          "label": "OriginOS 7, vivo PD2609MA build",
+          "set": "originos",
+          "tested": false
+        },
+        {
+          "image": "pixelos17-onyx",
+          "label": "PixelOS 17, POCO F7 build",
+          "set": "pixelos",
+          "tested": false
+        },
+        {
+          "image": "evox17-garnet",
+          "label": "Evolution X 17, Redmi Note 13 Pro build",
+          "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
+          "tested": false
+        },
+        {
+          "image": "pixel18-panther",
+          "label": "Pixel 18 (Android 18 Developer Preview, Pixel 7 build)",
+          "set": "pixel18",
+          "tested": false
+        },
+        {
+          "image": "oneui95-s948b",
+          "label": "One UI 9.5, Galaxy S26 Ultra build",
+          "set": "oneui95",
           "tested": false
         }
       ]
@@ -4332,9 +6828,81 @@
       "disabledReason": null,
       "systems": [
         {
+          "image": "coloros17-findx9u-in-1105",
+          "label": "ColorOS 17, Find X9 Ultra IN build (November update)",
+          "set": "x9u-in-1105-sultra",
+          "tested": false
+        },
+        {
+          "image": "pixel9proxl-komodo",
+          "label": "Pixel 9 Pro XL, komodo build",
+          "set": "pixel9-sultra",
+          "tested": false
+        },
+        {
+          "image": "infinityx41-findx9u",
+          "label": "Infinity-X 4.1, Find X9 Ultra build",
+          "set": "infinityx",
+          "tested": false
+        },
+        {
+          "image": "lineage24-infiniti",
+          "label": "LineageOS 24, OnePlus 15 build",
+          "set": "lineage",
+          "tested": false
+        },
+        {
+          "image": "hyperos-lhasa",
+          "label": "HyperOS, Xiaomi 18 Fold build",
+          "set": "hyper-f8u",
+          "tested": false
+        },
+        {
+          "image": "hyperos-hongkong",
+          "label": "HyperOS 4 Global",
+          "set": "hyper-hk",
+          "tested": false
+        },
+        {
           "image": "oxygenos17-opd2514",
           "label": "ColorOS 17, OnePlus Pad 4 build",
           "set": "oxygen17pad",
+          "tested": false
+        },
+        {
+          "image": "nothingos5-metroid",
+          "label": "Nothing OS 5.0, Metroid build",
+          "set": "nothing-f8u",
+          "tested": false
+        },
+        {
+          "image": "originos7-pd2609ma",
+          "label": "OriginOS 7, vivo PD2609MA build",
+          "set": "originos",
+          "tested": false
+        },
+        {
+          "image": "pixelos17-onyx",
+          "label": "PixelOS 17, POCO F7 build",
+          "set": "pixelos",
+          "tested": false
+        },
+        {
+          "image": "evox17-garnet",
+          "label": "Evolution X 17, Redmi Note 13 Pro build",
+          "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
+          "tested": false
+        },
+        {
+          "image": "pixel18-panther",
+          "label": "Pixel 18 (Android 18 Developer Preview, Pixel 7 build)",
+          "set": "pixel18",
           "tested": false
         },
         {
@@ -4356,9 +6924,81 @@
       "disabledReason": null,
       "systems": [
         {
+          "image": "coloros17-findx9u-in-1105",
+          "label": "ColorOS 17, Find X9 Ultra IN build (November update)",
+          "set": "x9u-in-1105-sultra",
+          "tested": false
+        },
+        {
+          "image": "pixel9proxl-komodo",
+          "label": "Pixel 9 Pro XL, komodo build",
+          "set": "pixel9-sultra",
+          "tested": false
+        },
+        {
+          "image": "infinityx41-findx9u",
+          "label": "Infinity-X 4.1, Find X9 Ultra build",
+          "set": "infinityx",
+          "tested": false
+        },
+        {
+          "image": "lineage24-infiniti",
+          "label": "LineageOS 24, OnePlus 15 build",
+          "set": "lineage",
+          "tested": false
+        },
+        {
+          "image": "hyperos-lhasa",
+          "label": "HyperOS, Xiaomi 18 Fold build",
+          "set": "hyper-f8u",
+          "tested": false
+        },
+        {
+          "image": "hyperos-hongkong",
+          "label": "HyperOS 4 Global",
+          "set": "hyper-hk",
+          "tested": false
+        },
+        {
           "image": "oxygenos17-opd2514",
           "label": "ColorOS 17, OnePlus Pad 4 build",
           "set": "oxygen17pad",
+          "tested": false
+        },
+        {
+          "image": "nothingos5-metroid",
+          "label": "Nothing OS 5.0, Metroid build",
+          "set": "nothing-f8u",
+          "tested": false
+        },
+        {
+          "image": "originos7-pd2609ma",
+          "label": "OriginOS 7, vivo PD2609MA build",
+          "set": "originos",
+          "tested": false
+        },
+        {
+          "image": "pixelos17-onyx",
+          "label": "PixelOS 17, POCO F7 build",
+          "set": "pixelos",
+          "tested": false
+        },
+        {
+          "image": "evox17-garnet",
+          "label": "Evolution X 17, Redmi Note 13 Pro build",
+          "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
+          "tested": false
+        },
+        {
+          "image": "pixel18-panther",
+          "label": "Pixel 18 (Android 18 Developer Preview, Pixel 7 build)",
+          "set": "pixel18",
           "tested": false
         },
         {
@@ -4380,9 +7020,81 @@
       "disabledReason": null,
       "systems": [
         {
+          "image": "coloros17-findx9u-in-1105",
+          "label": "ColorOS 17, Find X9 Ultra IN build (November update)",
+          "set": "x9u-in-1105-sultra",
+          "tested": false
+        },
+        {
+          "image": "pixel9proxl-komodo",
+          "label": "Pixel 9 Pro XL, komodo build",
+          "set": "pixel9-sultra",
+          "tested": false
+        },
+        {
+          "image": "infinityx41-findx9u",
+          "label": "Infinity-X 4.1, Find X9 Ultra build",
+          "set": "infinityx",
+          "tested": false
+        },
+        {
+          "image": "lineage24-infiniti",
+          "label": "LineageOS 24, OnePlus 15 build",
+          "set": "lineage",
+          "tested": false
+        },
+        {
+          "image": "hyperos-lhasa",
+          "label": "HyperOS, Xiaomi 18 Fold build",
+          "set": "hyper-f8u",
+          "tested": false
+        },
+        {
+          "image": "hyperos-hongkong",
+          "label": "HyperOS 4 Global",
+          "set": "hyper-hk",
+          "tested": false
+        },
+        {
           "image": "oxygenos17-opd2514",
           "label": "ColorOS 17, OnePlus Pad 4 build",
           "set": "oxygen17pad",
+          "tested": false
+        },
+        {
+          "image": "nothingos5-metroid",
+          "label": "Nothing OS 5.0, Metroid build",
+          "set": "nothing-f8u",
+          "tested": false
+        },
+        {
+          "image": "originos7-pd2609ma",
+          "label": "OriginOS 7, vivo PD2609MA build",
+          "set": "originos",
+          "tested": false
+        },
+        {
+          "image": "pixelos17-onyx",
+          "label": "PixelOS 17, POCO F7 build",
+          "set": "pixelos",
+          "tested": false
+        },
+        {
+          "image": "evox17-garnet",
+          "label": "Evolution X 17, Redmi Note 13 Pro build",
+          "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
+          "tested": false
+        },
+        {
+          "image": "pixel18-panther",
+          "label": "Pixel 18 (Android 18 Developer Preview, Pixel 7 build)",
+          "set": "pixel18",
           "tested": false
         },
         {
@@ -4404,9 +7116,81 @@
       "disabledReason": null,
       "systems": [
         {
+          "image": "coloros17-findx9u-in-1105",
+          "label": "ColorOS 17, Find X9 Ultra IN build (November update)",
+          "set": "x9u-in-1105-sultra",
+          "tested": false
+        },
+        {
+          "image": "pixel9proxl-komodo",
+          "label": "Pixel 9 Pro XL, komodo build",
+          "set": "pixel9-sultra",
+          "tested": false
+        },
+        {
+          "image": "infinityx41-findx9u",
+          "label": "Infinity-X 4.1, Find X9 Ultra build",
+          "set": "infinityx",
+          "tested": false
+        },
+        {
+          "image": "lineage24-infiniti",
+          "label": "LineageOS 24, OnePlus 15 build",
+          "set": "lineage",
+          "tested": false
+        },
+        {
+          "image": "hyperos-lhasa",
+          "label": "HyperOS, Xiaomi 18 Fold build",
+          "set": "hyper-f8u",
+          "tested": false
+        },
+        {
+          "image": "hyperos-hongkong",
+          "label": "HyperOS 4 Global",
+          "set": "hyper-hk",
+          "tested": false
+        },
+        {
           "image": "oxygenos17-opd2514",
           "label": "ColorOS 17, OnePlus Pad 4 build",
           "set": "oxygen17pad",
+          "tested": false
+        },
+        {
+          "image": "nothingos5-metroid",
+          "label": "Nothing OS 5.0, Metroid build",
+          "set": "nothing-f8u",
+          "tested": false
+        },
+        {
+          "image": "originos7-pd2609ma",
+          "label": "OriginOS 7, vivo PD2609MA build",
+          "set": "originos",
+          "tested": false
+        },
+        {
+          "image": "pixelos17-onyx",
+          "label": "PixelOS 17, POCO F7 build",
+          "set": "pixelos",
+          "tested": false
+        },
+        {
+          "image": "evox17-garnet",
+          "label": "Evolution X 17, Redmi Note 13 Pro build",
+          "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
+          "tested": false
+        },
+        {
+          "image": "pixel18-panther",
+          "label": "Pixel 18 (Android 18 Developer Preview, Pixel 7 build)",
+          "set": "pixel18",
           "tested": false
         },
         {
@@ -4428,9 +7212,81 @@
       "disabledReason": null,
       "systems": [
         {
+          "image": "coloros17-findx9u-in-1105",
+          "label": "ColorOS 17, Find X9 Ultra IN build (November update)",
+          "set": "x9u-in-1105-sultra",
+          "tested": false
+        },
+        {
+          "image": "pixel9proxl-komodo",
+          "label": "Pixel 9 Pro XL, komodo build",
+          "set": "pixel9-sultra",
+          "tested": false
+        },
+        {
+          "image": "infinityx41-findx9u",
+          "label": "Infinity-X 4.1, Find X9 Ultra build",
+          "set": "infinityx",
+          "tested": false
+        },
+        {
+          "image": "lineage24-infiniti",
+          "label": "LineageOS 24, OnePlus 15 build",
+          "set": "lineage",
+          "tested": false
+        },
+        {
+          "image": "hyperos-lhasa",
+          "label": "HyperOS, Xiaomi 18 Fold build",
+          "set": "hyper-f8u",
+          "tested": false
+        },
+        {
+          "image": "hyperos-hongkong",
+          "label": "HyperOS 4 Global",
+          "set": "hyper-hk",
+          "tested": false
+        },
+        {
           "image": "oxygenos17-opd2514",
           "label": "ColorOS 17, OnePlus Pad 4 build",
           "set": "oxygen17pad",
+          "tested": false
+        },
+        {
+          "image": "nothingos5-metroid",
+          "label": "Nothing OS 5.0, Metroid build",
+          "set": "nothing-f8u",
+          "tested": false
+        },
+        {
+          "image": "originos7-pd2609ma",
+          "label": "OriginOS 7, vivo PD2609MA build",
+          "set": "originos",
+          "tested": false
+        },
+        {
+          "image": "pixelos17-onyx",
+          "label": "PixelOS 17, POCO F7 build",
+          "set": "pixelos",
+          "tested": false
+        },
+        {
+          "image": "evox17-garnet",
+          "label": "Evolution X 17, Redmi Note 13 Pro build",
+          "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
+          "tested": false
+        },
+        {
+          "image": "pixel18-panther",
+          "label": "Pixel 18 (Android 18 Developer Preview, Pixel 7 build)",
+          "set": "pixel18",
           "tested": false
         },
         {
@@ -4452,9 +7308,81 @@
       "disabledReason": null,
       "systems": [
         {
+          "image": "coloros17-findx9u-in-1105",
+          "label": "ColorOS 17, Find X9 Ultra IN build (November update)",
+          "set": "x9u-in-1105-sultra",
+          "tested": false
+        },
+        {
+          "image": "pixel9proxl-komodo",
+          "label": "Pixel 9 Pro XL, komodo build",
+          "set": "pixel9-sultra",
+          "tested": false
+        },
+        {
+          "image": "infinityx41-findx9u",
+          "label": "Infinity-X 4.1, Find X9 Ultra build",
+          "set": "infinityx",
+          "tested": false
+        },
+        {
+          "image": "lineage24-infiniti",
+          "label": "LineageOS 24, OnePlus 15 build",
+          "set": "lineage",
+          "tested": false
+        },
+        {
+          "image": "hyperos-lhasa",
+          "label": "HyperOS, Xiaomi 18 Fold build",
+          "set": "hyper-f8u",
+          "tested": false
+        },
+        {
+          "image": "hyperos-hongkong",
+          "label": "HyperOS 4 Global",
+          "set": "hyper-hk",
+          "tested": false
+        },
+        {
           "image": "oxygenos17-opd2514",
           "label": "ColorOS 17, OnePlus Pad 4 build",
           "set": "oxygen17pad",
+          "tested": false
+        },
+        {
+          "image": "nothingos5-metroid",
+          "label": "Nothing OS 5.0, Metroid build",
+          "set": "nothing-f8u",
+          "tested": false
+        },
+        {
+          "image": "originos7-pd2609ma",
+          "label": "OriginOS 7, vivo PD2609MA build",
+          "set": "originos",
+          "tested": false
+        },
+        {
+          "image": "pixelos17-onyx",
+          "label": "PixelOS 17, POCO F7 build",
+          "set": "pixelos",
+          "tested": false
+        },
+        {
+          "image": "evox17-garnet",
+          "label": "Evolution X 17, Redmi Note 13 Pro build",
+          "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
+          "tested": false
+        },
+        {
+          "image": "pixel18-panther",
+          "label": "Pixel 18 (Android 18 Developer Preview, Pixel 7 build)",
+          "set": "pixel18",
           "tested": false
         },
         {
@@ -4476,9 +7404,81 @@
       "disabledReason": null,
       "systems": [
         {
+          "image": "coloros17-findx9u-in-1105",
+          "label": "ColorOS 17, Find X9 Ultra IN build (November update)",
+          "set": "x9u-in-1105-sultra",
+          "tested": false
+        },
+        {
+          "image": "pixel9proxl-komodo",
+          "label": "Pixel 9 Pro XL, komodo build",
+          "set": "pixel9-sultra",
+          "tested": false
+        },
+        {
+          "image": "infinityx41-findx9u",
+          "label": "Infinity-X 4.1, Find X9 Ultra build",
+          "set": "infinityx",
+          "tested": false
+        },
+        {
+          "image": "lineage24-infiniti",
+          "label": "LineageOS 24, OnePlus 15 build",
+          "set": "lineage",
+          "tested": false
+        },
+        {
+          "image": "hyperos-lhasa",
+          "label": "HyperOS, Xiaomi 18 Fold build",
+          "set": "hyper-f8u",
+          "tested": false
+        },
+        {
+          "image": "hyperos-hongkong",
+          "label": "HyperOS 4 Global",
+          "set": "hyper-hk",
+          "tested": false
+        },
+        {
           "image": "oxygenos17-opd2514",
           "label": "ColorOS 17, OnePlus Pad 4 build",
           "set": "oxygen17pad",
+          "tested": false
+        },
+        {
+          "image": "nothingos5-metroid",
+          "label": "Nothing OS 5.0, Metroid build",
+          "set": "nothing-f8u",
+          "tested": false
+        },
+        {
+          "image": "originos7-pd2609ma",
+          "label": "OriginOS 7, vivo PD2609MA build",
+          "set": "originos",
+          "tested": false
+        },
+        {
+          "image": "pixelos17-onyx",
+          "label": "PixelOS 17, POCO F7 build",
+          "set": "pixelos",
+          "tested": false
+        },
+        {
+          "image": "evox17-garnet",
+          "label": "Evolution X 17, Redmi Note 13 Pro build",
+          "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
+          "tested": false
+        },
+        {
+          "image": "pixel18-panther",
+          "label": "Pixel 18 (Android 18 Developer Preview, Pixel 7 build)",
+          "set": "pixel18",
           "tested": false
         },
         {
@@ -4500,9 +7500,81 @@
       "disabledReason": null,
       "systems": [
         {
+          "image": "coloros17-findx9u-in-1105",
+          "label": "ColorOS 17, Find X9 Ultra IN build (November update)",
+          "set": "x9u-in-1105-sultra",
+          "tested": false
+        },
+        {
+          "image": "pixel9proxl-komodo",
+          "label": "Pixel 9 Pro XL, komodo build",
+          "set": "pixel9-sultra",
+          "tested": false
+        },
+        {
+          "image": "infinityx41-findx9u",
+          "label": "Infinity-X 4.1, Find X9 Ultra build",
+          "set": "infinityx",
+          "tested": false
+        },
+        {
+          "image": "lineage24-infiniti",
+          "label": "LineageOS 24, OnePlus 15 build",
+          "set": "lineage",
+          "tested": false
+        },
+        {
+          "image": "hyperos-lhasa",
+          "label": "HyperOS, Xiaomi 18 Fold build",
+          "set": "hyper-f8u",
+          "tested": false
+        },
+        {
+          "image": "hyperos-hongkong",
+          "label": "HyperOS 4 Global",
+          "set": "hyper-hk",
+          "tested": false
+        },
+        {
           "image": "oxygenos17-opd2514",
           "label": "ColorOS 17, OnePlus Pad 4 build",
           "set": "oxygen17pad",
+          "tested": false
+        },
+        {
+          "image": "nothingos5-metroid",
+          "label": "Nothing OS 5.0, Metroid build",
+          "set": "nothing-f8u",
+          "tested": false
+        },
+        {
+          "image": "originos7-pd2609ma",
+          "label": "OriginOS 7, vivo PD2609MA build",
+          "set": "originos",
+          "tested": false
+        },
+        {
+          "image": "pixelos17-onyx",
+          "label": "PixelOS 17, POCO F7 build",
+          "set": "pixelos",
+          "tested": false
+        },
+        {
+          "image": "evox17-garnet",
+          "label": "Evolution X 17, Redmi Note 13 Pro build",
+          "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
+          "tested": false
+        },
+        {
+          "image": "pixel18-panther",
+          "label": "Pixel 18 (Android 18 Developer Preview, Pixel 7 build)",
+          "set": "pixel18",
           "tested": false
         },
         {
@@ -4524,9 +7596,81 @@
       "disabledReason": null,
       "systems": [
         {
+          "image": "coloros17-findx9u-in-1105",
+          "label": "ColorOS 17, Find X9 Ultra IN build (November update)",
+          "set": "x9u-in-1105-sultra",
+          "tested": false
+        },
+        {
+          "image": "pixel9proxl-komodo",
+          "label": "Pixel 9 Pro XL, komodo build",
+          "set": "pixel9-sultra",
+          "tested": false
+        },
+        {
+          "image": "infinityx41-findx9u",
+          "label": "Infinity-X 4.1, Find X9 Ultra build",
+          "set": "infinityx",
+          "tested": false
+        },
+        {
+          "image": "lineage24-infiniti",
+          "label": "LineageOS 24, OnePlus 15 build",
+          "set": "lineage",
+          "tested": false
+        },
+        {
+          "image": "hyperos-lhasa",
+          "label": "HyperOS, Xiaomi 18 Fold build",
+          "set": "hyper-f8u",
+          "tested": false
+        },
+        {
+          "image": "hyperos-hongkong",
+          "label": "HyperOS 4 Global",
+          "set": "hyper-hk",
+          "tested": false
+        },
+        {
           "image": "oxygenos17-opd2514",
           "label": "ColorOS 17, OnePlus Pad 4 build",
           "set": "oxygen17pad",
+          "tested": false
+        },
+        {
+          "image": "nothingos5-metroid",
+          "label": "Nothing OS 5.0, Metroid build",
+          "set": "nothing-f8u",
+          "tested": false
+        },
+        {
+          "image": "originos7-pd2609ma",
+          "label": "OriginOS 7, vivo PD2609MA build",
+          "set": "originos",
+          "tested": false
+        },
+        {
+          "image": "pixelos17-onyx",
+          "label": "PixelOS 17, POCO F7 build",
+          "set": "pixelos",
+          "tested": false
+        },
+        {
+          "image": "evox17-garnet",
+          "label": "Evolution X 17, Redmi Note 13 Pro build",
+          "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
+          "tested": false
+        },
+        {
+          "image": "pixel18-panther",
+          "label": "Pixel 18 (Android 18 Developer Preview, Pixel 7 build)",
+          "set": "pixel18",
           "tested": false
         },
         {
@@ -4548,9 +7692,81 @@
       "disabledReason": null,
       "systems": [
         {
+          "image": "coloros17-findx9u-in-1105",
+          "label": "ColorOS 17, Find X9 Ultra IN build (November update)",
+          "set": "x9u-in-1105-sultra",
+          "tested": false
+        },
+        {
+          "image": "pixel9proxl-komodo",
+          "label": "Pixel 9 Pro XL, komodo build",
+          "set": "pixel9-sultra",
+          "tested": false
+        },
+        {
+          "image": "infinityx41-findx9u",
+          "label": "Infinity-X 4.1, Find X9 Ultra build",
+          "set": "infinityx",
+          "tested": false
+        },
+        {
+          "image": "lineage24-infiniti",
+          "label": "LineageOS 24, OnePlus 15 build",
+          "set": "lineage",
+          "tested": false
+        },
+        {
+          "image": "hyperos-lhasa",
+          "label": "HyperOS, Xiaomi 18 Fold build",
+          "set": "hyper-f8u",
+          "tested": false
+        },
+        {
+          "image": "hyperos-hongkong",
+          "label": "HyperOS 4 Global",
+          "set": "hyper-hk",
+          "tested": false
+        },
+        {
           "image": "oxygenos17-opd2514",
           "label": "ColorOS 17, OnePlus Pad 4 build",
           "set": "oxygen17pad",
+          "tested": false
+        },
+        {
+          "image": "nothingos5-metroid",
+          "label": "Nothing OS 5.0, Metroid build",
+          "set": "nothing-f8u",
+          "tested": false
+        },
+        {
+          "image": "originos7-pd2609ma",
+          "label": "OriginOS 7, vivo PD2609MA build",
+          "set": "originos",
+          "tested": false
+        },
+        {
+          "image": "pixelos17-onyx",
+          "label": "PixelOS 17, POCO F7 build",
+          "set": "pixelos",
+          "tested": false
+        },
+        {
+          "image": "evox17-garnet",
+          "label": "Evolution X 17, Redmi Note 13 Pro build",
+          "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
+          "tested": false
+        },
+        {
+          "image": "pixel18-panther",
+          "label": "Pixel 18 (Android 18 Developer Preview, Pixel 7 build)",
+          "set": "pixel18",
           "tested": false
         },
         {
@@ -4572,9 +7788,81 @@
       "disabledReason": null,
       "systems": [
         {
+          "image": "coloros17-findx9u-in-1105",
+          "label": "ColorOS 17, Find X9 Ultra IN build (November update)",
+          "set": "x9u-in-1105-sultra",
+          "tested": false
+        },
+        {
+          "image": "pixel9proxl-komodo",
+          "label": "Pixel 9 Pro XL, komodo build",
+          "set": "pixel9-sultra",
+          "tested": false
+        },
+        {
+          "image": "infinityx41-findx9u",
+          "label": "Infinity-X 4.1, Find X9 Ultra build",
+          "set": "infinityx",
+          "tested": false
+        },
+        {
+          "image": "lineage24-infiniti",
+          "label": "LineageOS 24, OnePlus 15 build",
+          "set": "lineage",
+          "tested": false
+        },
+        {
+          "image": "hyperos-lhasa",
+          "label": "HyperOS, Xiaomi 18 Fold build",
+          "set": "hyper-f8u",
+          "tested": false
+        },
+        {
+          "image": "hyperos-hongkong",
+          "label": "HyperOS 4 Global",
+          "set": "hyper-hk",
+          "tested": false
+        },
+        {
           "image": "oxygenos17-opd2514",
           "label": "ColorOS 17, OnePlus Pad 4 build",
           "set": "oxygen17pad",
+          "tested": false
+        },
+        {
+          "image": "nothingos5-metroid",
+          "label": "Nothing OS 5.0, Metroid build",
+          "set": "nothing-f8u",
+          "tested": false
+        },
+        {
+          "image": "originos7-pd2609ma",
+          "label": "OriginOS 7, vivo PD2609MA build",
+          "set": "originos",
+          "tested": false
+        },
+        {
+          "image": "pixelos17-onyx",
+          "label": "PixelOS 17, POCO F7 build",
+          "set": "pixelos",
+          "tested": false
+        },
+        {
+          "image": "evox17-garnet",
+          "label": "Evolution X 17, Redmi Note 13 Pro build",
+          "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
+          "tested": false
+        },
+        {
+          "image": "pixel18-panther",
+          "label": "Pixel 18 (Android 18 Developer Preview, Pixel 7 build)",
+          "set": "pixel18",
           "tested": false
         },
         {
@@ -4596,9 +7884,177 @@
       "disabledReason": null,
       "systems": [
         {
+          "image": "coloros17-findx9u-in-1105",
+          "label": "ColorOS 17, Find X9 Ultra IN build (November update)",
+          "set": "x9u-in-1105-sultra",
+          "tested": false
+        },
+        {
+          "image": "pixel9proxl-komodo",
+          "label": "Pixel 9 Pro XL, komodo build",
+          "set": "pixel9-sultra",
+          "tested": false
+        },
+        {
+          "image": "infinityx41-findx9u",
+          "label": "Infinity-X 4.1, Find X9 Ultra build",
+          "set": "infinityx",
+          "tested": false
+        },
+        {
+          "image": "lineage24-infiniti",
+          "label": "LineageOS 24, OnePlus 15 build",
+          "set": "lineage",
+          "tested": false
+        },
+        {
+          "image": "hyperos-lhasa",
+          "label": "HyperOS, Xiaomi 18 Fold build",
+          "set": "hyper-f8u",
+          "tested": false
+        },
+        {
+          "image": "hyperos-hongkong",
+          "label": "HyperOS 4 Global",
+          "set": "hyper-hk",
+          "tested": false
+        },
+        {
           "image": "oxygenos17-opd2514",
           "label": "ColorOS 17, OnePlus Pad 4 build",
           "set": "oxygen17pad",
+          "tested": false
+        },
+        {
+          "image": "nothingos5-metroid",
+          "label": "Nothing OS 5.0, Metroid build",
+          "set": "nothing-f8u",
+          "tested": false
+        },
+        {
+          "image": "originos7-pd2609ma",
+          "label": "OriginOS 7, vivo PD2609MA build",
+          "set": "originos",
+          "tested": false
+        },
+        {
+          "image": "pixelos17-onyx",
+          "label": "PixelOS 17, POCO F7 build",
+          "set": "pixelos",
+          "tested": false
+        },
+        {
+          "image": "evox17-garnet",
+          "label": "Evolution X 17, Redmi Note 13 Pro build",
+          "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
+          "tested": false
+        },
+        {
+          "image": "pixel18-panther",
+          "label": "Pixel 18 (Android 18 Developer Preview, Pixel 7 build)",
+          "set": "pixel18",
+          "tested": false
+        },
+        {
+          "image": "oneui95-s948b",
+          "label": "One UI 9.5, Galaxy S26 Ultra build",
+          "set": "oneui95",
+          "tested": false
+        }
+      ]
+    },
+    {
+      "id": "tab-a9",
+      "label": "Galaxy Tab A9",
+      "model": "SM-X115",
+      "codename": "gta9",
+      "chip": "MT8781V/CA",
+      "form": "bar",
+      "enabled": true,
+      "disabledReason": null,
+      "systems": [
+        {
+          "image": "coloros17-findx9u-in-1105",
+          "label": "ColorOS 17, Find X9 Ultra IN build (November update)",
+          "set": "x9u-in-1105-sultra",
+          "tested": false
+        },
+        {
+          "image": "pixel9proxl-komodo",
+          "label": "Pixel 9 Pro XL, komodo build",
+          "set": "pixel9-sultra",
+          "tested": false
+        },
+        {
+          "image": "infinityx41-findx9u",
+          "label": "Infinity-X 4.1, Find X9 Ultra build",
+          "set": "infinityx",
+          "tested": false
+        },
+        {
+          "image": "lineage24-infiniti",
+          "label": "LineageOS 24, OnePlus 15 build",
+          "set": "lineage",
+          "tested": false
+        },
+        {
+          "image": "hyperos-lhasa",
+          "label": "HyperOS, Xiaomi 18 Fold build",
+          "set": "hyper-f8u",
+          "tested": false
+        },
+        {
+          "image": "hyperos-hongkong",
+          "label": "HyperOS 4 Global",
+          "set": "hyper-hk",
+          "tested": false
+        },
+        {
+          "image": "oxygenos16-cph2745",
+          "label": "OxygenOS 16, OnePlus CPH2745 build",
+          "set": "oxygen16",
+          "tested": false
+        },
+        {
+          "image": "nothingos5-asteroids",
+          "label": "Nothing OS 5.0, A series build",
+          "set": "nothing-a",
+          "tested": false
+        },
+        {
+          "image": "originos7-pd2609ma",
+          "label": "OriginOS 7, vivo PD2609MA build",
+          "set": "originos",
+          "tested": false
+        },
+        {
+          "image": "pixelos17-onyx",
+          "label": "PixelOS 17, POCO F7 build",
+          "set": "pixelos",
+          "tested": false
+        },
+        {
+          "image": "evox17-garnet",
+          "label": "Evolution X 17, Redmi Note 13 Pro build",
+          "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
+          "tested": false
+        },
+        {
+          "image": "pixel18-panther",
+          "label": "Pixel 18 (Android 18 Developer Preview, Pixel 7 build)",
+          "set": "pixel18",
           "tested": false
         },
         {
@@ -4656,6 +8112,12 @@
           "tested": true
         },
         {
+          "image": "oxygenos16-cph2745",
+          "label": "OxygenOS 16, OnePlus CPH2745 build",
+          "set": "oxygen16",
+          "tested": false
+        },
+        {
           "image": "nothingos5-metroid",
           "label": "Nothing OS 5.0, Metroid build",
           "set": "nothing-f8u",
@@ -4677,6 +8139,12 @@
           "image": "evox17-garnet",
           "label": "Evolution X 17, Redmi Note 13 Pro build",
           "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
           "tested": false
         },
         {
@@ -4704,9 +8172,87 @@
       "disabledReason": null,
       "systems": [
         {
+          "image": "coloros17-findx9u-in-1105",
+          "label": "ColorOS 17, Find X9 Ultra IN build (November update)",
+          "set": "x9u-in-1105-sultra",
+          "tested": false
+        },
+        {
+          "image": "pixel9proxl-komodo",
+          "label": "Pixel 9 Pro XL, komodo build",
+          "set": "pixel9-sultra",
+          "tested": false
+        },
+        {
+          "image": "infinityx41-findx9u",
+          "label": "Infinity-X 4.1, Find X9 Ultra build",
+          "set": "infinityx",
+          "tested": false
+        },
+        {
+          "image": "lineage24-infiniti",
+          "label": "LineageOS 24, OnePlus 15 build",
+          "set": "lineage",
+          "tested": false
+        },
+        {
+          "image": "hyperos-lhasa",
+          "label": "HyperOS, Xiaomi 18 Fold build",
+          "set": "hyper-f8u",
+          "tested": false
+        },
+        {
+          "image": "hyperos-hongkong",
+          "label": "HyperOS 4 Global",
+          "set": "hyper-hk",
+          "tested": false
+        },
+        {
           "image": "oxygenos16-cph2745",
           "label": "OxygenOS 16, OnePlus CPH2745 build",
           "set": "oxygen16",
+          "tested": false
+        },
+        {
+          "image": "nothingos5-asteroids",
+          "label": "Nothing OS 5.0, A series build",
+          "set": "nothing-a",
+          "tested": false
+        },
+        {
+          "image": "originos7-pd2609ma",
+          "label": "OriginOS 7, vivo PD2609MA build",
+          "set": "originos",
+          "tested": false
+        },
+        {
+          "image": "pixelos17-onyx",
+          "label": "PixelOS 17, POCO F7 build",
+          "set": "pixelos",
+          "tested": false
+        },
+        {
+          "image": "evox17-garnet",
+          "label": "Evolution X 17, Redmi Note 13 Pro build",
+          "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
+          "tested": false
+        },
+        {
+          "image": "pixel18-panther",
+          "label": "Pixel 18 (Android 18 Developer Preview, Pixel 7 build)",
+          "set": "pixel18",
+          "tested": false
+        },
+        {
+          "image": "oneui95-s948b",
+          "label": "One UI 9.5, Galaxy S26 Ultra build",
+          "set": "oneui95",
           "tested": false
         }
       ]
@@ -4722,9 +8268,87 @@
       "disabledReason": null,
       "systems": [
         {
+          "image": "coloros17-findx9u-in-1105",
+          "label": "ColorOS 17, Find X9 Ultra IN build (November update)",
+          "set": "x9u-in-1105-sultra",
+          "tested": false
+        },
+        {
+          "image": "pixel9proxl-komodo",
+          "label": "Pixel 9 Pro XL, komodo build",
+          "set": "pixel9-sultra",
+          "tested": false
+        },
+        {
+          "image": "infinityx41-findx9u",
+          "label": "Infinity-X 4.1, Find X9 Ultra build",
+          "set": "infinityx",
+          "tested": false
+        },
+        {
+          "image": "lineage24-infiniti",
+          "label": "LineageOS 24, OnePlus 15 build",
+          "set": "lineage",
+          "tested": false
+        },
+        {
+          "image": "hyperos-lhasa",
+          "label": "HyperOS, Xiaomi 18 Fold build",
+          "set": "hyper-f8u",
+          "tested": false
+        },
+        {
+          "image": "hyperos-hongkong",
+          "label": "HyperOS 4 Global",
+          "set": "hyper-hk",
+          "tested": false
+        },
+        {
           "image": "oxygenos16-cph2745",
           "label": "OxygenOS 16, OnePlus CPH2745 build",
           "set": "oxygen16",
+          "tested": false
+        },
+        {
+          "image": "nothingos5-asteroids",
+          "label": "Nothing OS 5.0, A series build",
+          "set": "nothing-a",
+          "tested": false
+        },
+        {
+          "image": "originos7-pd2609ma",
+          "label": "OriginOS 7, vivo PD2609MA build",
+          "set": "originos",
+          "tested": false
+        },
+        {
+          "image": "pixelos17-onyx",
+          "label": "PixelOS 17, POCO F7 build",
+          "set": "pixelos",
+          "tested": false
+        },
+        {
+          "image": "evox17-garnet",
+          "label": "Evolution X 17, Redmi Note 13 Pro build",
+          "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
+          "tested": false
+        },
+        {
+          "image": "pixel18-panther",
+          "label": "Pixel 18 (Android 18 Developer Preview, Pixel 7 build)",
+          "set": "pixel18",
+          "tested": false
+        },
+        {
+          "image": "oneui95-s948b",
+          "label": "One UI 9.5, Galaxy S26 Ultra build",
+          "set": "oneui95",
           "tested": false
         }
       ]
@@ -4740,9 +8364,87 @@
       "disabledReason": null,
       "systems": [
         {
+          "image": "coloros17-findx9u-in-1105",
+          "label": "ColorOS 17, Find X9 Ultra IN build (November update)",
+          "set": "x9u-in-1105-sultra",
+          "tested": false
+        },
+        {
+          "image": "pixel9proxl-komodo",
+          "label": "Pixel 9 Pro XL, komodo build",
+          "set": "pixel9-sultra",
+          "tested": false
+        },
+        {
+          "image": "infinityx41-findx9u",
+          "label": "Infinity-X 4.1, Find X9 Ultra build",
+          "set": "infinityx",
+          "tested": false
+        },
+        {
+          "image": "lineage24-infiniti",
+          "label": "LineageOS 24, OnePlus 15 build",
+          "set": "lineage",
+          "tested": false
+        },
+        {
+          "image": "hyperos-lhasa",
+          "label": "HyperOS, Xiaomi 18 Fold build",
+          "set": "hyper-f8u",
+          "tested": false
+        },
+        {
+          "image": "hyperos-hongkong",
+          "label": "HyperOS 4 Global",
+          "set": "hyper-hk",
+          "tested": false
+        },
+        {
           "image": "oxygenos16-cph2745",
           "label": "OxygenOS 16, OnePlus CPH2745 build",
           "set": "oxygen16",
+          "tested": false
+        },
+        {
+          "image": "nothingos5-asteroids",
+          "label": "Nothing OS 5.0, A series build",
+          "set": "nothing-a",
+          "tested": false
+        },
+        {
+          "image": "originos7-pd2609ma",
+          "label": "OriginOS 7, vivo PD2609MA build",
+          "set": "originos",
+          "tested": false
+        },
+        {
+          "image": "pixelos17-onyx",
+          "label": "PixelOS 17, POCO F7 build",
+          "set": "pixelos",
+          "tested": false
+        },
+        {
+          "image": "evox17-garnet",
+          "label": "Evolution X 17, Redmi Note 13 Pro build",
+          "set": "evox",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
+          "tested": false
+        },
+        {
+          "image": "pixel18-panther",
+          "label": "Pixel 18 (Android 18 Developer Preview, Pixel 7 build)",
+          "set": "pixel18",
+          "tested": false
+        },
+        {
+          "image": "oneui95-s948b",
+          "label": "One UI 9.5, Galaxy S26 Ultra build",
+          "set": "oneui95",
           "tested": false
         }
       ]

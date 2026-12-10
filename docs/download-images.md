@@ -15,6 +15,7 @@ Downloads: each system's own link below (the SourceForge mirror, resumable); all
   - Galaxy Z Fold8 (SM-F971, SM8850), not tested yet
   - Galaxy Z Fold6 (SM-F956, SM8650), not tested yet
   - Galaxy Z Fold5 (SM-F946, SM8550), not tested yet
+  - Galaxy Z Fold4 (SM-F936, SM8475), not tested yet
 
 ## ColorOS 17, Find X9 Ultra IN build (November update)
 
@@ -57,18 +58,53 @@ Downloads: each system's own link below (the SourceForge mirror, resumable); all
   - Galaxy A27 (SM-A276, SM6475), not tested yet
   - Galaxy A17 5G (SM-A176, s5e8535), not tested yet
   - Galaxy Z Flip7 FE (SM-F761, s5e9945), not tested yet
+  - Galaxy A06 (SM-A066, MT6835), not tested yet
+  - Galaxy A07 5G (SM-A076, MT6835), not tested yet
   - Galaxy A15 (SM-A155, MT6789), not tested yet
+  - Galaxy A24 (SM-A245, MT6789), not tested yet
+  - Galaxy A25 (SM-A256, s5e8825), not tested yet
+  - Galaxy A33 5G (SM-A336, s5e8825), not tested yet
   - Galaxy A34 5G (SM-A346, MT6877), not tested yet
+  - Galaxy A53 5G (SM-A536, s5e8825), not tested yet
+  - Galaxy F55/E55 (SM-E556, SM7450), not tested yet
+  - Galaxy S23 FE (SM-S711, s5e9925), not tested yet
+  - Galaxy S23 FE (Snapdragon) (SM-S711, SM8450), not tested yet
+  - Galaxy S22+ (SM-S906, s5e9925), not tested yet
+  - Galaxy S22 Ultra (SM-S908, s5e9925), not tested yet
+  - Galaxy S22 Ultra (Snapdragon) (SM-S908, SM8450), not tested yet
   - Galaxy A55 5G (SM-A556, s5e8845), not tested yet
   - Galaxy S25 FE (SM-S731, s5e9945)
+  - Galaxy S22 (Snapdragon) (SM-S901, SM8450), not tested yet
+  - Galaxy M55s (SM-M558, SM7450), not tested yet
+  - Galaxy S22 Ultra (au) (SCG14, SM8450), not tested yet
   - Galaxy S24+ (Exynos) (SM-S926, s5e9945), not tested yet
   - Galaxy S23 Ultra (au) (SCG20, SM8550), not tested yet
+  - Galaxy S22 (Exynos) (SM-S901, s5e9925), not tested yet
+  - Galaxy A16 5G (MediaTek) (SM-A166, MT6835), not tested yet
   - Galaxy S23 (au) (SCG19, SM8550)
   - Galaxy M35 5G (SM-M356, s5e8835), not tested yet
   - Galaxy M36 5G (SM-M366, s5e8835), not tested yet
+  - Galaxy A15 5G (SM-A156, MT6835), not tested yet
   - Galaxy S24+ (SM-S926, SM8650), not tested yet
   - Galaxy S26 FE (SM-S741, s5e9955), not tested yet
+  - Galaxy S22+ (Snapdragon) (SM-S906, SM8450), not tested yet
+  - Galaxy Tab S9 (SM-X710, SM8550), not tested yet
+  - Galaxy Tab S10 FE 5G (SM-X526, s5e8855), not tested yet
+  - Galaxy Tab S10 FE (SM-X520, s5e8855), not tested yet
+  - Galaxy Tab S10 FE+ (SM-X620, s5e8855), not tested yet
+  - Galaxy Tab S12 Ultra (SM-X940, MT6993), not tested yet
+  - Galaxy Tab S9 FE+ (SM-X610, s5e8835), not tested yet
+  - Galaxy Tab S9 FE (SM-X510, s5e8835), not tested yet
+  - Galaxy Tab S9 FE 5G (SM-X516, s5e8835), not tested yet
+  - Galaxy Tab S9 Ultra (SM-X910, SM8550), not tested yet
+  - Galaxy Tab S11 (SM-X730, MT6991), not tested yet
+  - Galaxy Tab S11 Ultra (SM-X930, MT6991), not tested yet
+  - Galaxy Tab S11 Ultra 5G (SM-X936, MT6991), not tested yet
+  - Galaxy Tab A9 (SM-X115, MT8781V/CA), not tested yet
   - Galaxy S25 (au) (SCG31, SM8750)
+  - Galaxy S22 (au) (SCG13, SM8450), not tested yet
+  - Galaxy S22 (docomo) (SC-51C, SM8450), not tested yet
+  - Galaxy S22 Ultra (docomo) (SC-52C, SM8450), not tested yet
 
 ## Pixel 11 Fold, yogi build
 
@@ -101,6 +137,7 @@ Downloads: each system's own link below (the SourceForge mirror, resumable); all
 - Phones:
   - Galaxy S25 Ultra (SM-S938, SM8750), not tested yet
   - Galaxy S25 (SM-S931, SM8750), not tested yet
+  - Galaxy Z Fold7 (SM-F966, SM8750), not tested yet
   - Galaxy S25+ (SM-S936, SM8750), not tested yet
   - Galaxy S24 Ultra (SM-S928, SM8650), not tested yet
   - Galaxy S24 (SM-S921, SM8650), not tested yet
@@ -110,19 +147,73 @@ Downloads: each system's own link below (the SourceForge mirror, resumable); all
   - Galaxy A56 (SM-A566, s5e8855), not tested yet
   - Galaxy A57 (SM-A576, s5e8865), not tested yet
   - Galaxy Z Flip5 (SM-F731, SM8550), not tested yet
+  - Galaxy Z Fold6 (SM-F956, SM8650), not tested yet
+  - Galaxy A07 (SM-A075, MT6789), not tested yet
+  - Galaxy A36 (SM-A366, SM6475), not tested yet
+  - Galaxy Z Fold5 (SM-F946, SM8550), not tested yet
+  - Galaxy Z Fold4 (SM-F936, SM8475), not tested yet
   - Galaxy S23 Ultra (SM-S918, SM8550), not tested yet
   - Galaxy Z Flip6 (SM-F741, SM8650), not tested yet
   - Galaxy S24 (Exynos) (SM-S921, s5e9945), not tested yet
   - Galaxy S25 Edge (SM-S937, SM8750), not tested yet
   - Galaxy S24 FE (SM-S721, s5e9945), not tested yet
+  - Galaxy A26 (SM-A266, s5e8835), not tested yet
+  - Galaxy A17 (SM-A175, MT6789), not tested yet
+  - Galaxy A16 5G (SM-A166, s5e8535), not tested yet
+  - Galaxy A16 4G (SM-A165, MT6789), not tested yet
+  - Galaxy A16 5G (SM-S166V) (SM-S166, s5e8535), not tested yet
+  - Galaxy A35 5G (SM-A356, s5e8835), not tested yet
+  - Galaxy A54 5G (SM-A546, s5e8835), not tested yet
+  - Galaxy A27 (SM-A276, SM6475), not tested yet
+  - Galaxy A17 5G (SM-A176, s5e8535), not tested yet
   - Galaxy Z Flip7 FE (SM-F761, s5e9945), not tested yet
+  - Galaxy A06 (SM-A066, MT6835), not tested yet
+  - Galaxy A07 5G (SM-A076, MT6835), not tested yet
+  - Galaxy A15 (SM-A155, MT6789), not tested yet
+  - Galaxy A24 (SM-A245, MT6789), not tested yet
+  - Galaxy A25 (SM-A256, s5e8825), not tested yet
+  - Galaxy A33 5G (SM-A336, s5e8825), not tested yet
+  - Galaxy A34 5G (SM-A346, MT6877), not tested yet
+  - Galaxy A53 5G (SM-A536, s5e8825), not tested yet
+  - Galaxy F55/E55 (SM-E556, SM7450), not tested yet
+  - Galaxy S23 FE (SM-S711, s5e9925), not tested yet
+  - Galaxy S23 FE (Snapdragon) (SM-S711, SM8450), not tested yet
+  - Galaxy S22+ (SM-S906, s5e9925), not tested yet
+  - Galaxy S22 Ultra (SM-S908, s5e9925), not tested yet
+  - Galaxy S22 Ultra (Snapdragon) (SM-S908, SM8450), not tested yet
+  - Galaxy A55 5G (SM-A556, s5e8845), not tested yet
   - Galaxy S25 FE (SM-S731, s5e9945), not tested yet
+  - Galaxy S22 (Snapdragon) (SM-S901, SM8450), not tested yet
+  - Galaxy M55s (SM-M558, SM7450), not tested yet
+  - Galaxy S22 Ultra (au) (SCG14, SM8450), not tested yet
   - Galaxy S24+ (Exynos) (SM-S926, s5e9945), not tested yet
   - Galaxy S23 Ultra (au) (SCG20, SM8550), not tested yet
+  - Galaxy S22 (Exynos) (SM-S901, s5e9925), not tested yet
+  - Galaxy A16 5G (MediaTek) (SM-A166, MT6835), not tested yet
   - Galaxy S23 (au) (SCG19, SM8550), not tested yet
+  - Galaxy M35 5G (SM-M356, s5e8835), not tested yet
+  - Galaxy M36 5G (SM-M366, s5e8835), not tested yet
+  - Galaxy A15 5G (SM-A156, MT6835), not tested yet
   - Galaxy S24+ (SM-S926, SM8650), not tested yet
   - Galaxy S26 FE (SM-S741, s5e9955), not tested yet
+  - Galaxy S22+ (Snapdragon) (SM-S906, SM8450), not tested yet
+  - Galaxy Tab S9 (SM-X710, SM8550), not tested yet
+  - Galaxy Tab S10 FE 5G (SM-X526, s5e8855), not tested yet
+  - Galaxy Tab S10 FE (SM-X520, s5e8855), not tested yet
+  - Galaxy Tab S10 FE+ (SM-X620, s5e8855), not tested yet
+  - Galaxy Tab S12 Ultra (SM-X940, MT6993), not tested yet
+  - Galaxy Tab S9 FE+ (SM-X610, s5e8835), not tested yet
+  - Galaxy Tab S9 FE (SM-X510, s5e8835), not tested yet
+  - Galaxy Tab S9 FE 5G (SM-X516, s5e8835), not tested yet
+  - Galaxy Tab S9 Ultra (SM-X910, SM8550), not tested yet
+  - Galaxy Tab S11 (SM-X730, MT6991), not tested yet
+  - Galaxy Tab S11 Ultra (SM-X930, MT6991), not tested yet
+  - Galaxy Tab S11 Ultra 5G (SM-X936, MT6991), not tested yet
+  - Galaxy Tab A9 (SM-X115, MT8781V/CA), not tested yet
   - Galaxy S25 (au) (SCG31, SM8750), not tested yet
+  - Galaxy S22 (au) (SCG13, SM8450), not tested yet
+  - Galaxy S22 (docomo) (SC-51C, SM8450), not tested yet
+  - Galaxy S22 Ultra (docomo) (SC-52C, SM8450), not tested yet
 
 ## Infinity-X 4.1, Find X9 Ultra build
 
@@ -154,6 +245,7 @@ Downloads: each system's own link below (the SourceForge mirror, resumable); all
   - Galaxy Z Flip8 (SM-F776, s5e9965), not tested yet
   - Galaxy A36 (SM-A366, SM6475), not tested yet
   - Galaxy Z Fold5 (SM-F946, SM8550), not tested yet
+  - Galaxy Z Fold4 (SM-F936, SM8475), not tested yet
   - Galaxy S23 Ultra (SM-S918, SM8550), not tested yet
   - Galaxy Z Flip6 (SM-F741, SM8650), not tested yet
   - Galaxy S24 (Exynos) (SM-S921, s5e9945), not tested yet
@@ -170,18 +262,53 @@ Downloads: each system's own link below (the SourceForge mirror, resumable); all
   - Galaxy A27 (SM-A276, SM6475), not tested yet
   - Galaxy A17 5G (SM-A176, s5e8535), not tested yet
   - Galaxy Z Flip7 FE (SM-F761, s5e9945), not tested yet
+  - Galaxy A06 (SM-A066, MT6835), not tested yet
+  - Galaxy A07 5G (SM-A076, MT6835), not tested yet
   - Galaxy A15 (SM-A155, MT6789), not tested yet
+  - Galaxy A24 (SM-A245, MT6789), not tested yet
+  - Galaxy A25 (SM-A256, s5e8825), not tested yet
+  - Galaxy A33 5G (SM-A336, s5e8825), not tested yet
   - Galaxy A34 5G (SM-A346, MT6877), not tested yet
+  - Galaxy A53 5G (SM-A536, s5e8825), not tested yet
+  - Galaxy F55/E55 (SM-E556, SM7450), not tested yet
+  - Galaxy S23 FE (SM-S711, s5e9925), not tested yet
+  - Galaxy S23 FE (Snapdragon) (SM-S711, SM8450), not tested yet
+  - Galaxy S22+ (SM-S906, s5e9925), not tested yet
+  - Galaxy S22 Ultra (SM-S908, s5e9925), not tested yet
+  - Galaxy S22 Ultra (Snapdragon) (SM-S908, SM8450), not tested yet
   - Galaxy A55 5G (SM-A556, s5e8845), not tested yet
   - Galaxy S25 FE (SM-S731, s5e9945), not tested yet
+  - Galaxy S22 (Snapdragon) (SM-S901, SM8450), not tested yet
+  - Galaxy M55s (SM-M558, SM7450), not tested yet
+  - Galaxy S22 Ultra (au) (SCG14, SM8450), not tested yet
   - Galaxy S24+ (Exynos) (SM-S926, s5e9945), not tested yet
   - Galaxy S23 Ultra (au) (SCG20, SM8550), not tested yet
+  - Galaxy S22 (Exynos) (SM-S901, s5e9925), not tested yet
+  - Galaxy A16 5G (MediaTek) (SM-A166, MT6835), not tested yet
   - Galaxy S23 (au) (SCG19, SM8550), not tested yet
   - Galaxy M35 5G (SM-M356, s5e8835), not tested yet
   - Galaxy M36 5G (SM-M366, s5e8835), not tested yet
+  - Galaxy A15 5G (SM-A156, MT6835), not tested yet
   - Galaxy S24+ (SM-S926, SM8650), not tested yet
   - Galaxy S26 FE (SM-S741, s5e9955), not tested yet
+  - Galaxy S22+ (Snapdragon) (SM-S906, SM8450), not tested yet
+  - Galaxy Tab S9 (SM-X710, SM8550), not tested yet
+  - Galaxy Tab S10 FE 5G (SM-X526, s5e8855), not tested yet
+  - Galaxy Tab S10 FE (SM-X520, s5e8855), not tested yet
+  - Galaxy Tab S10 FE+ (SM-X620, s5e8855), not tested yet
+  - Galaxy Tab S12 Ultra (SM-X940, MT6993), not tested yet
+  - Galaxy Tab S9 FE+ (SM-X610, s5e8835), not tested yet
+  - Galaxy Tab S9 FE (SM-X510, s5e8835), not tested yet
+  - Galaxy Tab S9 FE 5G (SM-X516, s5e8835), not tested yet
+  - Galaxy Tab S9 Ultra (SM-X910, SM8550), not tested yet
+  - Galaxy Tab S11 (SM-X730, MT6991), not tested yet
+  - Galaxy Tab S11 Ultra (SM-X930, MT6991), not tested yet
+  - Galaxy Tab S11 Ultra 5G (SM-X936, MT6991), not tested yet
+  - Galaxy Tab A9 (SM-X115, MT8781V/CA), not tested yet
   - Galaxy S25 (au) (SCG31, SM8750)
+  - Galaxy S22 (au) (SCG13, SM8450), not tested yet
+  - Galaxy S22 (docomo) (SC-51C, SM8450), not tested yet
+  - Galaxy S22 Ultra (docomo) (SC-52C, SM8450), not tested yet
 
 ## HyperOS, Xiaomi 18 Fold build
 
@@ -208,11 +335,14 @@ Downloads: each system's own link below (the SourceForge mirror, resumable); all
   - Galaxy A56 (SM-A566, s5e8855), not tested yet
   - Galaxy A57 (SM-A576, s5e8865), not tested yet
   - Galaxy Z Flip5 (SM-F731, SM8550), not tested yet
+  - Galaxy Z Fold6 (SM-F956, SM8650), not tested yet
   - Galaxy A07 (SM-A075, MT6789), not tested yet
   - Galaxy Z Flip8 (SM-F776, s5e9965), not tested yet
   - Galaxy A36 (SM-A366, SM6475), not tested yet
   - Galaxy Z Fold5 (SM-F946, SM8550), not tested yet
+  - Galaxy Z Fold4 (SM-F936, SM8475), not tested yet
   - Galaxy S23 Ultra (SM-S918, SM8550), not tested yet
+  - Galaxy Z Flip6 (SM-F741, SM8650), not tested yet
   - Galaxy S24 (Exynos) (SM-S921, s5e9945), not tested yet
   - Galaxy S25 Edge (SM-S937, SM8750), not tested yet
   - Galaxy S24 FE (SM-S721, s5e9945), not tested yet
@@ -227,18 +357,53 @@ Downloads: each system's own link below (the SourceForge mirror, resumable); all
   - Galaxy A27 (SM-A276, SM6475), not tested yet
   - Galaxy A17 5G (SM-A176, s5e8535), not tested yet
   - Galaxy Z Flip7 FE (SM-F761, s5e9945), not tested yet
+  - Galaxy A06 (SM-A066, MT6835), not tested yet
+  - Galaxy A07 5G (SM-A076, MT6835), not tested yet
   - Galaxy A15 (SM-A155, MT6789), not tested yet
+  - Galaxy A24 (SM-A245, MT6789), not tested yet
+  - Galaxy A25 (SM-A256, s5e8825), not tested yet
+  - Galaxy A33 5G (SM-A336, s5e8825), not tested yet
   - Galaxy A34 5G (SM-A346, MT6877), not tested yet
+  - Galaxy A53 5G (SM-A536, s5e8825), not tested yet
+  - Galaxy F55/E55 (SM-E556, SM7450), not tested yet
+  - Galaxy S23 FE (SM-S711, s5e9925), not tested yet
+  - Galaxy S23 FE (Snapdragon) (SM-S711, SM8450), not tested yet
+  - Galaxy S22+ (SM-S906, s5e9925), not tested yet
+  - Galaxy S22 Ultra (SM-S908, s5e9925), not tested yet
+  - Galaxy S22 Ultra (Snapdragon) (SM-S908, SM8450), not tested yet
   - Galaxy A55 5G (SM-A556, s5e8845), not tested yet
   - Galaxy S25 FE (SM-S731, s5e9945), not tested yet
+  - Galaxy S22 (Snapdragon) (SM-S901, SM8450), not tested yet
+  - Galaxy M55s (SM-M558, SM7450), not tested yet
+  - Galaxy S22 Ultra (au) (SCG14, SM8450), not tested yet
   - Galaxy S24+ (Exynos) (SM-S926, s5e9945), not tested yet
   - Galaxy S23 Ultra (au) (SCG20, SM8550), not tested yet
+  - Galaxy S22 (Exynos) (SM-S901, s5e9925), not tested yet
+  - Galaxy A16 5G (MediaTek) (SM-A166, MT6835), not tested yet
   - Galaxy S23 (au) (SCG19, SM8550), not tested yet
   - Galaxy M35 5G (SM-M356, s5e8835), not tested yet
   - Galaxy M36 5G (SM-M366, s5e8835), not tested yet
+  - Galaxy A15 5G (SM-A156, MT6835), not tested yet
   - Galaxy S24+ (SM-S926, SM8650), not tested yet
   - Galaxy S26 FE (SM-S741, s5e9955), not tested yet
+  - Galaxy S22+ (Snapdragon) (SM-S906, SM8450), not tested yet
+  - Galaxy Tab S9 (SM-X710, SM8550), not tested yet
+  - Galaxy Tab S10 FE 5G (SM-X526, s5e8855), not tested yet
+  - Galaxy Tab S10 FE (SM-X520, s5e8855), not tested yet
+  - Galaxy Tab S10 FE+ (SM-X620, s5e8855), not tested yet
+  - Galaxy Tab S12 Ultra (SM-X940, MT6993), not tested yet
+  - Galaxy Tab S9 FE+ (SM-X610, s5e8835), not tested yet
+  - Galaxy Tab S9 FE (SM-X510, s5e8835), not tested yet
+  - Galaxy Tab S9 FE 5G (SM-X516, s5e8835), not tested yet
+  - Galaxy Tab S9 Ultra (SM-X910, SM8550), not tested yet
+  - Galaxy Tab S11 (SM-X730, MT6991), not tested yet
+  - Galaxy Tab S11 Ultra (SM-X930, MT6991), not tested yet
+  - Galaxy Tab S11 Ultra 5G (SM-X936, MT6991), not tested yet
+  - Galaxy Tab A9 (SM-X115, MT8781V/CA), not tested yet
   - Galaxy S25 (au) (SCG31, SM8750), not tested yet
+  - Galaxy S22 (au) (SCG13, SM8450), not tested yet
+  - Galaxy S22 (docomo) (SC-51C, SM8450), not tested yet
+  - Galaxy S22 Ultra (docomo) (SC-52C, SM8450), not tested yet
 
 ## HyperOS 4 Global
 
@@ -265,11 +430,14 @@ Downloads: each system's own link below (the SourceForge mirror, resumable); all
   - Galaxy A56 (SM-A566, s5e8855)
   - Galaxy A57 (SM-A576, s5e8865), not tested yet
   - Galaxy Z Flip5 (SM-F731, SM8550), not tested yet
+  - Galaxy Z Fold6 (SM-F956, SM8650), not tested yet
   - Galaxy A07 (SM-A075, MT6789), not tested yet
   - Galaxy Z Flip8 (SM-F776, s5e9965), not tested yet
   - Galaxy A36 (SM-A366, SM6475), not tested yet
   - Galaxy Z Fold5 (SM-F946, SM8550), not tested yet
+  - Galaxy Z Fold4 (SM-F936, SM8475), not tested yet
   - Galaxy S23 Ultra (SM-S918, SM8550)
+  - Galaxy Z Flip6 (SM-F741, SM8650), not tested yet
   - Galaxy S24 (Exynos) (SM-S921, s5e9945), not tested yet
   - Galaxy S25 Edge (SM-S937, SM8750), not tested yet
   - Galaxy S24 FE (SM-S721, s5e9945)
@@ -284,18 +452,53 @@ Downloads: each system's own link below (the SourceForge mirror, resumable); all
   - Galaxy A27 (SM-A276, SM6475), not tested yet
   - Galaxy A17 5G (SM-A176, s5e8535), not tested yet
   - Galaxy Z Flip7 FE (SM-F761, s5e9945), not tested yet
+  - Galaxy A06 (SM-A066, MT6835), not tested yet
+  - Galaxy A07 5G (SM-A076, MT6835), not tested yet
   - Galaxy A15 (SM-A155, MT6789)
+  - Galaxy A24 (SM-A245, MT6789), not tested yet
+  - Galaxy A25 (SM-A256, s5e8825), not tested yet
+  - Galaxy A33 5G (SM-A336, s5e8825), not tested yet
   - Galaxy A34 5G (SM-A346, MT6877)
+  - Galaxy A53 5G (SM-A536, s5e8825), not tested yet
+  - Galaxy F55/E55 (SM-E556, SM7450), not tested yet
+  - Galaxy S23 FE (SM-S711, s5e9925), not tested yet
+  - Galaxy S23 FE (Snapdragon) (SM-S711, SM8450), not tested yet
+  - Galaxy S22+ (SM-S906, s5e9925), not tested yet
+  - Galaxy S22 Ultra (SM-S908, s5e9925), not tested yet
+  - Galaxy S22 Ultra (Snapdragon) (SM-S908, SM8450), not tested yet
   - Galaxy A55 5G (SM-A556, s5e8845), not tested yet
   - Galaxy S25 FE (SM-S731, s5e9945)
+  - Galaxy S22 (Snapdragon) (SM-S901, SM8450), not tested yet
+  - Galaxy M55s (SM-M558, SM7450), not tested yet
+  - Galaxy S22 Ultra (au) (SCG14, SM8450), not tested yet
   - Galaxy S24+ (Exynos) (SM-S926, s5e9945), not tested yet
   - Galaxy S23 Ultra (au) (SCG20, SM8550)
+  - Galaxy S22 (Exynos) (SM-S901, s5e9925), not tested yet
+  - Galaxy A16 5G (MediaTek) (SM-A166, MT6835), not tested yet
   - Galaxy S23 (au) (SCG19, SM8550)
   - Galaxy M35 5G (SM-M356, s5e8835), not tested yet
   - Galaxy M36 5G (SM-M366, s5e8835), not tested yet
+  - Galaxy A15 5G (SM-A156, MT6835), not tested yet
   - Galaxy S24+ (SM-S926, SM8650), not tested yet
   - Galaxy S26 FE (SM-S741, s5e9955), not tested yet
+  - Galaxy S22+ (Snapdragon) (SM-S906, SM8450), not tested yet
+  - Galaxy Tab S9 (SM-X710, SM8550), not tested yet
+  - Galaxy Tab S10 FE 5G (SM-X526, s5e8855), not tested yet
+  - Galaxy Tab S10 FE (SM-X520, s5e8855), not tested yet
+  - Galaxy Tab S10 FE+ (SM-X620, s5e8855), not tested yet
+  - Galaxy Tab S12 Ultra (SM-X940, MT6993), not tested yet
+  - Galaxy Tab S9 FE+ (SM-X610, s5e8835), not tested yet
+  - Galaxy Tab S9 FE (SM-X510, s5e8835), not tested yet
+  - Galaxy Tab S9 FE 5G (SM-X516, s5e8835), not tested yet
+  - Galaxy Tab S9 Ultra (SM-X910, SM8550), not tested yet
+  - Galaxy Tab S11 (SM-X730, MT6991), not tested yet
+  - Galaxy Tab S11 Ultra (SM-X930, MT6991), not tested yet
+  - Galaxy Tab S11 Ultra 5G (SM-X936, MT6991), not tested yet
+  - Galaxy Tab A9 (SM-X115, MT8781V/CA), not tested yet
   - Galaxy S25 (au) (SCG31, SM8750)
+  - Galaxy S22 (au) (SCG13, SM8450), not tested yet
+  - Galaxy S22 (docomo) (SC-51C, SM8450), not tested yet
+  - Galaxy S22 Ultra (docomo) (SC-52C, SM8450), not tested yet
 
 ## Nothing OS 5.0, Metroid build
 
@@ -318,18 +521,39 @@ Downloads: each system's own link below (the SourceForge mirror, resumable); all
   - Galaxy S23+ (SM-S916, SM8550), not tested yet
   - Galaxy S26+ (SM-S947, SM8850), not tested yet
   - Galaxy S26+ (Exynos) (SM-S947, s5e9965), not tested yet
+  - Galaxy Z Flip7 (SM-F766, s5e9955), not tested yet
   - Galaxy Z Flip5 (SM-F731, SM8550), not tested yet
   - Galaxy Z Fold6 (SM-F956, SM8650), not tested yet
   - Galaxy Z Flip8 (SM-F776, s5e9965), not tested yet
   - Galaxy Z Fold5 (SM-F946, SM8550), not tested yet
+  - Galaxy Z Fold4 (SM-F936, SM8475), not tested yet
   - Galaxy S23 Ultra (SM-S918, SM8550)
+  - Galaxy Z Flip6 (SM-F741, SM8650), not tested yet
   - Galaxy S24 (Exynos) (SM-S921, s5e9945), not tested yet
   - Galaxy S25 Edge (SM-S937, SM8750), not tested yet
+  - Galaxy S24 FE (SM-S721, s5e9945), not tested yet
   - Galaxy S26 (Exynos) (SM-S942, s5e9965), not tested yet
+  - Galaxy Z Flip7 FE (SM-F761, s5e9945), not tested yet
+  - Galaxy S23 FE (SM-S711, s5e9925), not tested yet
+  - Galaxy S23 FE (Snapdragon) (SM-S711, SM8450), not tested yet
+  - Galaxy S25 FE (SM-S731, s5e9945), not tested yet
   - Galaxy S24+ (Exynos) (SM-S926, s5e9945), not tested yet
   - Galaxy S23 Ultra (au) (SCG20, SM8550)
   - Galaxy S23 (au) (SCG19, SM8550), not tested yet
   - Galaxy S24+ (SM-S926, SM8650), not tested yet
+  - Galaxy S26 FE (SM-S741, s5e9955), not tested yet
+  - Galaxy Tab S9 (SM-X710, SM8550), not tested yet
+  - Galaxy Tab S10 FE 5G (SM-X526, s5e8855), not tested yet
+  - Galaxy Tab S10 FE (SM-X520, s5e8855), not tested yet
+  - Galaxy Tab S10 FE+ (SM-X620, s5e8855), not tested yet
+  - Galaxy Tab S12 Ultra (SM-X940, MT6993), not tested yet
+  - Galaxy Tab S9 FE+ (SM-X610, s5e8835), not tested yet
+  - Galaxy Tab S9 FE (SM-X510, s5e8835), not tested yet
+  - Galaxy Tab S9 FE 5G (SM-X516, s5e8835), not tested yet
+  - Galaxy Tab S9 Ultra (SM-X910, SM8550), not tested yet
+  - Galaxy Tab S11 (SM-X730, MT6991), not tested yet
+  - Galaxy Tab S11 Ultra (SM-X930, MT6991), not tested yet
+  - Galaxy Tab S11 Ultra 5G (SM-X936, MT6991), not tested yet
   - Galaxy S25 (au) (SCG31, SM8750), not tested yet
 
 ## Nothing OS 5.0, A series build
@@ -351,11 +575,32 @@ Downloads: each system's own link below (the SourceForge mirror, resumable); all
   - Galaxy A54 5G (SM-A546, s5e8835), not tested yet
   - Galaxy A27 (SM-A276, SM6475), not tested yet
   - Galaxy A17 5G (SM-A176, s5e8535), not tested yet
+  - Galaxy A06 (SM-A066, MT6835), not tested yet
+  - Galaxy A07 5G (SM-A076, MT6835), not tested yet
   - Galaxy A15 (SM-A155, MT6789), not tested yet
+  - Galaxy A24 (SM-A245, MT6789), not tested yet
+  - Galaxy A25 (SM-A256, s5e8825), not tested yet
+  - Galaxy A33 5G (SM-A336, s5e8825), not tested yet
   - Galaxy A34 5G (SM-A346, MT6877), not tested yet
+  - Galaxy A53 5G (SM-A536, s5e8825), not tested yet
+  - Galaxy F55/E55 (SM-E556, SM7450), not tested yet
+  - Galaxy S22+ (SM-S906, s5e9925), not tested yet
+  - Galaxy S22 Ultra (SM-S908, s5e9925), not tested yet
+  - Galaxy S22 Ultra (Snapdragon) (SM-S908, SM8450), not tested yet
   - Galaxy A55 5G (SM-A556, s5e8845), not tested yet
+  - Galaxy S22 (Snapdragon) (SM-S901, SM8450), not tested yet
+  - Galaxy M55s (SM-M558, SM7450), not tested yet
+  - Galaxy S22 Ultra (au) (SCG14, SM8450), not tested yet
+  - Galaxy S22 (Exynos) (SM-S901, s5e9925), not tested yet
+  - Galaxy A16 5G (MediaTek) (SM-A166, MT6835), not tested yet
   - Galaxy M35 5G (SM-M356, s5e8835), not tested yet
   - Galaxy M36 5G (SM-M366, s5e8835), not tested yet
+  - Galaxy A15 5G (SM-A156, MT6835), not tested yet
+  - Galaxy S22+ (Snapdragon) (SM-S906, SM8450), not tested yet
+  - Galaxy Tab A9 (SM-X115, MT8781V/CA), not tested yet
+  - Galaxy S22 (au) (SCG13, SM8450), not tested yet
+  - Galaxy S22 (docomo) (SC-51C, SM8450), not tested yet
+  - Galaxy S22 Ultra (docomo) (SC-52C, SM8450), not tested yet
 
 ## OxygenOS 16, OnePlus CPH2745 build
 
@@ -363,20 +608,47 @@ Downloads: each system's own link below (the SourceForge mirror, resumable); all
 - SHA-256: `21e9b1fe37adb0ce4820610f017cdcce6373457c435aa242262b2e4ed214c5f0`
 - Download: https://sourceforge.net/projects/oneos-mirror/files/images/OneOS_OxygenOS16_CPH2745.img.gz/download
 - Phones:
+  - Z Fold (F8U) (SM-F976, SM8850), not tested yet
+  - Galaxy S26 Ultra (SM-S948, SM8850), not tested yet
+  - Galaxy S25 Ultra (SM-S938, SM8750), not tested yet
+  - Galaxy S25 (SM-S931, SM8750), not tested yet
+  - Galaxy Z Fold7 (SM-F966, SM8750), not tested yet
+  - Galaxy S25+ (SM-S936, SM8750), not tested yet
+  - Galaxy Z Fold8 (SM-F971, SM8850), not tested yet
+  - Galaxy S26 (SM-S942, SM8850), not tested yet
+  - Galaxy S26 (docomo) (SC-51G, SM8850), not tested yet
+  - Galaxy S24 Ultra (SM-S928, SM8650), not tested yet
+  - Galaxy S24 (SM-S921, SM8650), not tested yet
   - Galaxy S23 (SM-S911, SM8550), not tested yet
   - Galaxy S23+ (SM-S916, SM8550), not tested yet
+  - Galaxy S26+ (SM-S947, SM8850), not tested yet
+  - Galaxy S26+ (Exynos) (SM-S947, s5e9965), not tested yet
+  - Galaxy Z Flip7 (SM-F766, s5e9955), not tested yet
+  - Galaxy A56 (SM-A566, s5e8855), not tested yet
+  - Galaxy A57 (SM-A576, s5e8865), not tested yet
   - Galaxy Z Flip5 (SM-F731, SM8550), not tested yet
+  - Galaxy Z Fold6 (SM-F956, SM8650), not tested yet
   - Galaxy A07 (SM-A075, MT6789), not tested yet
+  - Galaxy Z Flip8 (SM-F776, s5e9965), not tested yet
+  - Galaxy A36 (SM-A366, SM6475), not tested yet
+  - Galaxy Z Fold5 (SM-F946, SM8550), not tested yet
   - Galaxy Z Fold4 (SM-F936, SM8475)
   - Galaxy S23 Ultra (SM-S918, SM8550), not tested yet
+  - Galaxy Z Flip6 (SM-F741, SM8650), not tested yet
+  - Galaxy S24 (Exynos) (SM-S921, s5e9945), not tested yet
+  - Galaxy S25 Edge (SM-S937, SM8750), not tested yet
+  - Galaxy S24 FE (SM-S721, s5e9945), not tested yet
   - Galaxy A26 (SM-A266, s5e8835), not tested yet
   - Galaxy A17 (SM-A175, MT6789), not tested yet
   - Galaxy A16 5G (SM-A166, s5e8535), not tested yet
+  - Galaxy S26 (Exynos) (SM-S942, s5e9965), not tested yet
   - Galaxy A16 4G (SM-A165, MT6789), not tested yet
   - Galaxy A16 5G (SM-S166V) (SM-S166, s5e8535), not tested yet
   - Galaxy A35 5G (SM-A356, s5e8835), not tested yet
   - Galaxy A54 5G (SM-A546, s5e8835), not tested yet
+  - Galaxy A27 (SM-A276, SM6475), not tested yet
   - Galaxy A17 5G (SM-A176, s5e8535), not tested yet
+  - Galaxy Z Flip7 FE (SM-F761, s5e9945), not tested yet
   - Galaxy A06 (SM-A066, MT6835), not tested yet
   - Galaxy A07 5G (SM-A076, MT6835), not tested yet
   - Galaxy A15 (SM-A155, MT6789), not tested yet
@@ -392,9 +664,11 @@ Downloads: each system's own link below (the SourceForge mirror, resumable); all
   - Galaxy S22 Ultra (SM-S908, s5e9925), not tested yet
   - Galaxy S22 Ultra (Snapdragon) (SM-S908, SM8450), not tested yet
   - Galaxy A55 5G (SM-A556, s5e8845), not tested yet
+  - Galaxy S25 FE (SM-S731, s5e9945), not tested yet
   - Galaxy S22 (Snapdragon) (SM-S901, SM8450), not tested yet
   - Galaxy M55s (SM-M558, SM7450), not tested yet
   - Galaxy S22 Ultra (au) (SCG14, SM8450), not tested yet
+  - Galaxy S24+ (Exynos) (SM-S926, s5e9945), not tested yet
   - Galaxy S23 Ultra (au) (SCG20, SM8550), not tested yet
   - Galaxy S22 (Exynos) (SM-S901, s5e9925), not tested yet
   - Galaxy A16 5G (MediaTek) (SM-A166, MT6835), not tested yet
@@ -402,7 +676,11 @@ Downloads: each system's own link below (the SourceForge mirror, resumable); all
   - Galaxy M35 5G (SM-M356, s5e8835), not tested yet
   - Galaxy M36 5G (SM-M366, s5e8835), not tested yet
   - Galaxy A15 5G (SM-A156, MT6835), not tested yet
+  - Galaxy S24+ (SM-S926, SM8650), not tested yet
+  - Galaxy S26 FE (SM-S741, s5e9955), not tested yet
   - Galaxy S22+ (Snapdragon) (SM-S906, SM8450), not tested yet
+  - Galaxy Tab A9 (SM-X115, MT8781V/CA), not tested yet
+  - Galaxy S25 (au) (SCG31, SM8750), not tested yet
   - Galaxy S22 (au) (SCG13, SM8450), not tested yet
   - Galaxy S22 (docomo) (SC-51C, SM8450), not tested yet
   - Galaxy S22 Ultra (docomo) (SC-52C, SM8450), not tested yet
@@ -446,16 +724,80 @@ Downloads: each system's own link below (the SourceForge mirror, resumable); all
   - Galaxy S23 (SM-S911, SM8550), not tested yet
   - Galaxy S23+ (SM-S916, SM8550), not tested yet
   - Galaxy S26+ (SM-S947, SM8850), not tested yet
+  - Galaxy S26+ (Exynos) (SM-S947, s5e9965), not tested yet
+  - Galaxy Z Flip7 (SM-F766, s5e9955), not tested yet
+  - Galaxy A56 (SM-A566, s5e8855), not tested yet
+  - Galaxy A57 (SM-A576, s5e8865), not tested yet
   - Galaxy Z Flip5 (SM-F731, SM8550), not tested yet
+  - Galaxy Z Fold6 (SM-F956, SM8650), not tested yet
+  - Galaxy A07 (SM-A075, MT6789), not tested yet
+  - Galaxy Z Flip8 (SM-F776, s5e9965), not tested yet
+  - Galaxy A36 (SM-A366, SM6475), not tested yet
   - Galaxy Z Fold5 (SM-F946, SM8550), not tested yet
+  - Galaxy Z Fold4 (SM-F936, SM8475), not tested yet
   - Galaxy S23 Ultra (SM-S918, SM8550), not tested yet
+  - Galaxy Z Flip6 (SM-F741, SM8650), not tested yet
   - Galaxy S24 (Exynos) (SM-S921, s5e9945), not tested yet
   - Galaxy S25 Edge (SM-S937, SM8750), not tested yet
+  - Galaxy S24 FE (SM-S721, s5e9945), not tested yet
+  - Galaxy A26 (SM-A266, s5e8835), not tested yet
+  - Galaxy A17 (SM-A175, MT6789), not tested yet
+  - Galaxy A16 5G (SM-A166, s5e8535), not tested yet
+  - Galaxy S26 (Exynos) (SM-S942, s5e9965), not tested yet
+  - Galaxy A16 4G (SM-A165, MT6789), not tested yet
+  - Galaxy A16 5G (SM-S166V) (SM-S166, s5e8535), not tested yet
+  - Galaxy A35 5G (SM-A356, s5e8835), not tested yet
+  - Galaxy A54 5G (SM-A546, s5e8835), not tested yet
+  - Galaxy A27 (SM-A276, SM6475), not tested yet
+  - Galaxy A17 5G (SM-A176, s5e8535), not tested yet
+  - Galaxy Z Flip7 FE (SM-F761, s5e9945), not tested yet
+  - Galaxy A06 (SM-A066, MT6835), not tested yet
+  - Galaxy A07 5G (SM-A076, MT6835), not tested yet
+  - Galaxy A15 (SM-A155, MT6789), not tested yet
+  - Galaxy A24 (SM-A245, MT6789), not tested yet
+  - Galaxy A25 (SM-A256, s5e8825), not tested yet
+  - Galaxy A33 5G (SM-A336, s5e8825), not tested yet
+  - Galaxy A34 5G (SM-A346, MT6877), not tested yet
+  - Galaxy A53 5G (SM-A536, s5e8825), not tested yet
+  - Galaxy F55/E55 (SM-E556, SM7450), not tested yet
+  - Galaxy S23 FE (SM-S711, s5e9925), not tested yet
+  - Galaxy S23 FE (Snapdragon) (SM-S711, SM8450), not tested yet
+  - Galaxy S22+ (SM-S906, s5e9925), not tested yet
+  - Galaxy S22 Ultra (SM-S908, s5e9925), not tested yet
+  - Galaxy S22 Ultra (Snapdragon) (SM-S908, SM8450), not tested yet
+  - Galaxy A55 5G (SM-A556, s5e8845), not tested yet
+  - Galaxy S25 FE (SM-S731, s5e9945), not tested yet
+  - Galaxy S22 (Snapdragon) (SM-S901, SM8450), not tested yet
+  - Galaxy M55s (SM-M558, SM7450), not tested yet
+  - Galaxy S22 Ultra (au) (SCG14, SM8450), not tested yet
   - Galaxy S24+ (Exynos) (SM-S926, s5e9945), not tested yet
   - Galaxy S23 Ultra (au) (SCG20, SM8550), not tested yet
+  - Galaxy S22 (Exynos) (SM-S901, s5e9925), not tested yet
+  - Galaxy A16 5G (MediaTek) (SM-A166, MT6835), not tested yet
   - Galaxy S23 (au) (SCG19, SM8550), not tested yet
+  - Galaxy M35 5G (SM-M356, s5e8835), not tested yet
+  - Galaxy M36 5G (SM-M366, s5e8835), not tested yet
+  - Galaxy A15 5G (SM-A156, MT6835), not tested yet
   - Galaxy S24+ (SM-S926, SM8650), not tested yet
+  - Galaxy S26 FE (SM-S741, s5e9955), not tested yet
+  - Galaxy S22+ (Snapdragon) (SM-S906, SM8450), not tested yet
+  - Galaxy Tab S9 (SM-X710, SM8550), not tested yet
+  - Galaxy Tab S10 FE 5G (SM-X526, s5e8855), not tested yet
+  - Galaxy Tab S10 FE (SM-X520, s5e8855), not tested yet
+  - Galaxy Tab S10 FE+ (SM-X620, s5e8855), not tested yet
+  - Galaxy Tab S12 Ultra (SM-X940, MT6993), not tested yet
+  - Galaxy Tab S9 FE+ (SM-X610, s5e8835), not tested yet
+  - Galaxy Tab S9 FE (SM-X510, s5e8835), not tested yet
+  - Galaxy Tab S9 FE 5G (SM-X516, s5e8835), not tested yet
+  - Galaxy Tab S9 Ultra (SM-X910, SM8550), not tested yet
+  - Galaxy Tab S11 (SM-X730, MT6991), not tested yet
+  - Galaxy Tab S11 Ultra (SM-X930, MT6991), not tested yet
+  - Galaxy Tab S11 Ultra 5G (SM-X936, MT6991), not tested yet
+  - Galaxy Tab A9 (SM-X115, MT8781V/CA), not tested yet
   - Galaxy S25 (au) (SCG31, SM8750), not tested yet
+  - Galaxy S22 (au) (SCG13, SM8450), not tested yet
+  - Galaxy S22 (docomo) (SC-51C, SM8450), not tested yet
+  - Galaxy S22 Ultra (docomo) (SC-52C, SM8450), not tested yet
 
 ## LineageOS 24, OnePlus 15 build
 
@@ -487,6 +829,7 @@ Downloads: each system's own link below (the SourceForge mirror, resumable); all
   - Galaxy Z Flip8 (SM-F776, s5e9965), not tested yet
   - Galaxy A36 (SM-A366, SM6475), not tested yet
   - Galaxy Z Fold5 (SM-F946, SM8550), not tested yet
+  - Galaxy Z Fold4 (SM-F936, SM8475), not tested yet
   - Galaxy S23 Ultra (SM-S918, SM8550), not tested yet
   - Galaxy Z Flip6 (SM-F741, SM8650), not tested yet
   - Galaxy S24 (Exynos) (SM-S921, s5e9945), not tested yet
@@ -503,18 +846,53 @@ Downloads: each system's own link below (the SourceForge mirror, resumable); all
   - Galaxy A27 (SM-A276, SM6475), not tested yet
   - Galaxy A17 5G (SM-A176, s5e8535), not tested yet
   - Galaxy Z Flip7 FE (SM-F761, s5e9945), not tested yet
+  - Galaxy A06 (SM-A066, MT6835), not tested yet
+  - Galaxy A07 5G (SM-A076, MT6835), not tested yet
   - Galaxy A15 (SM-A155, MT6789), not tested yet
+  - Galaxy A24 (SM-A245, MT6789), not tested yet
+  - Galaxy A25 (SM-A256, s5e8825), not tested yet
+  - Galaxy A33 5G (SM-A336, s5e8825), not tested yet
   - Galaxy A34 5G (SM-A346, MT6877), not tested yet
+  - Galaxy A53 5G (SM-A536, s5e8825), not tested yet
+  - Galaxy F55/E55 (SM-E556, SM7450), not tested yet
+  - Galaxy S23 FE (SM-S711, s5e9925), not tested yet
+  - Galaxy S23 FE (Snapdragon) (SM-S711, SM8450), not tested yet
+  - Galaxy S22+ (SM-S906, s5e9925), not tested yet
+  - Galaxy S22 Ultra (SM-S908, s5e9925), not tested yet
+  - Galaxy S22 Ultra (Snapdragon) (SM-S908, SM8450), not tested yet
   - Galaxy A55 5G (SM-A556, s5e8845), not tested yet
   - Galaxy S25 FE (SM-S731, s5e9945), not tested yet
+  - Galaxy S22 (Snapdragon) (SM-S901, SM8450), not tested yet
+  - Galaxy M55s (SM-M558, SM7450), not tested yet
+  - Galaxy S22 Ultra (au) (SCG14, SM8450), not tested yet
   - Galaxy S24+ (Exynos) (SM-S926, s5e9945), not tested yet
   - Galaxy S23 Ultra (au) (SCG20, SM8550), not tested yet
+  - Galaxy S22 (Exynos) (SM-S901, s5e9925), not tested yet
+  - Galaxy A16 5G (MediaTek) (SM-A166, MT6835), not tested yet
   - Galaxy S23 (au) (SCG19, SM8550), not tested yet
   - Galaxy M35 5G (SM-M356, s5e8835), not tested yet
   - Galaxy M36 5G (SM-M366, s5e8835), not tested yet
+  - Galaxy A15 5G (SM-A156, MT6835), not tested yet
   - Galaxy S24+ (SM-S926, SM8650), not tested yet
   - Galaxy S26 FE (SM-S741, s5e9955), not tested yet
+  - Galaxy S22+ (Snapdragon) (SM-S906, SM8450), not tested yet
+  - Galaxy Tab S9 (SM-X710, SM8550), not tested yet
+  - Galaxy Tab S10 FE 5G (SM-X526, s5e8855), not tested yet
+  - Galaxy Tab S10 FE (SM-X520, s5e8855), not tested yet
+  - Galaxy Tab S10 FE+ (SM-X620, s5e8855), not tested yet
+  - Galaxy Tab S12 Ultra (SM-X940, MT6993), not tested yet
+  - Galaxy Tab S9 FE+ (SM-X610, s5e8835), not tested yet
+  - Galaxy Tab S9 FE (SM-X510, s5e8835), not tested yet
+  - Galaxy Tab S9 FE 5G (SM-X516, s5e8835), not tested yet
+  - Galaxy Tab S9 Ultra (SM-X910, SM8550), not tested yet
+  - Galaxy Tab S11 (SM-X730, MT6991), not tested yet
+  - Galaxy Tab S11 Ultra (SM-X930, MT6991), not tested yet
+  - Galaxy Tab S11 Ultra 5G (SM-X936, MT6991), not tested yet
+  - Galaxy Tab A9 (SM-X115, MT8781V/CA), not tested yet
   - Galaxy S25 (au) (SCG31, SM8750), not tested yet
+  - Galaxy S22 (au) (SCG13, SM8450), not tested yet
+  - Galaxy S22 (docomo) (SC-51C, SM8450), not tested yet
+  - Galaxy S22 Ultra (docomo) (SC-52C, SM8450), not tested yet
 
 ## One UI 9.5, Galaxy S26 Ultra build
 
@@ -546,6 +924,7 @@ Downloads: each system's own link below (the SourceForge mirror, resumable); all
   - Galaxy Z Flip8 (SM-F776, s5e9965), not tested yet
   - Galaxy A36 (SM-A366, SM6475), not tested yet
   - Galaxy Z Fold5 (SM-F946, SM8550), not tested yet
+  - Galaxy Z Fold4 (SM-F936, SM8475), not tested yet
   - Galaxy S23 Ultra (SM-S918, SM8550), not tested yet
   - Galaxy Z Flip6 (SM-F741, SM8650), not tested yet
   - Galaxy S24 (Exynos) (SM-S921, s5e9945)
@@ -562,17 +941,36 @@ Downloads: each system's own link below (the SourceForge mirror, resumable); all
   - Galaxy A27 (SM-A276, SM6475), not tested yet
   - Galaxy A17 5G (SM-A176, s5e8535), not tested yet
   - Galaxy Z Flip7 FE (SM-F761, s5e9945), not tested yet
+  - Galaxy A06 (SM-A066, MT6835), not tested yet
+  - Galaxy A07 5G (SM-A076, MT6835), not tested yet
   - Galaxy A15 (SM-A155, MT6789), not tested yet
+  - Galaxy A24 (SM-A245, MT6789), not tested yet
+  - Galaxy A25 (SM-A256, s5e8825), not tested yet
+  - Galaxy A33 5G (SM-A336, s5e8825), not tested yet
   - Galaxy A34 5G (SM-A346, MT6877), not tested yet
+  - Galaxy A53 5G (SM-A536, s5e8825), not tested yet
+  - Galaxy F55/E55 (SM-E556, SM7450), not tested yet
+  - Galaxy S23 FE (SM-S711, s5e9925), not tested yet
+  - Galaxy S23 FE (Snapdragon) (SM-S711, SM8450), not tested yet
+  - Galaxy S22+ (SM-S906, s5e9925), not tested yet
+  - Galaxy S22 Ultra (SM-S908, s5e9925), not tested yet
+  - Galaxy S22 Ultra (Snapdragon) (SM-S908, SM8450), not tested yet
   - Galaxy A55 5G (SM-A556, s5e8845), not tested yet
   - Galaxy S25 FE (SM-S731, s5e9945), not tested yet
+  - Galaxy S22 (Snapdragon) (SM-S901, SM8450), not tested yet
+  - Galaxy M55s (SM-M558, SM7450), not tested yet
+  - Galaxy S22 Ultra (au) (SCG14, SM8450), not tested yet
   - Galaxy S24+ (Exynos) (SM-S926, s5e9945)
   - Galaxy S23 Ultra (au) (SCG20, SM8550), not tested yet
+  - Galaxy S22 (Exynos) (SM-S901, s5e9925), not tested yet
+  - Galaxy A16 5G (MediaTek) (SM-A166, MT6835), not tested yet
   - Galaxy S23 (au) (SCG19, SM8550)
   - Galaxy M35 5G (SM-M356, s5e8835), not tested yet
   - Galaxy M36 5G (SM-M366, s5e8835), not tested yet
+  - Galaxy A15 5G (SM-A156, MT6835), not tested yet
   - Galaxy S24+ (SM-S926, SM8650), not tested yet
   - Galaxy S26 FE (SM-S741, s5e9955), not tested yet
+  - Galaxy S22+ (Snapdragon) (SM-S906, SM8450), not tested yet
   - Galaxy Tab S9 (SM-X710, SM8550), not tested yet
   - Galaxy Tab S10 FE 5G (SM-X526, s5e8855), not tested yet
   - Galaxy Tab S10 FE (SM-X520, s5e8855), not tested yet
@@ -585,7 +983,11 @@ Downloads: each system's own link below (the SourceForge mirror, resumable); all
   - Galaxy Tab S11 (SM-X730, MT6991), not tested yet
   - Galaxy Tab S11 Ultra (SM-X930, MT6991), not tested yet
   - Galaxy Tab S11 Ultra 5G (SM-X936, MT6991), not tested yet
+  - Galaxy Tab A9 (SM-X115, MT8781V/CA), not tested yet
   - Galaxy S25 (au) (SCG31, SM8750)
+  - Galaxy S22 (au) (SCG13, SM8450), not tested yet
+  - Galaxy S22 (docomo) (SC-51C, SM8450), not tested yet
+  - Galaxy S22 Ultra (docomo) (SC-52C, SM8450), not tested yet
 
 ## PixelOS 17, POCO F7 build
 
@@ -593,10 +995,13 @@ Downloads: each system's own link below (the SourceForge mirror, resumable); all
 - SHA-256: `4362ae40bb217d9a51934d5e48f6678d460c0152327f74db654f3c4f9930f7ca`
 - Download: https://sourceforge.net/projects/oneos-mirror/files/images/OneOS_PixelOS17_POCOF7.img.gz/download
 - Phones:
+  - Z Fold (F8U) (SM-F976, SM8850), not tested yet
   - Galaxy S26 Ultra (SM-S948, SM8850), not tested yet
   - Galaxy S25 Ultra (SM-S938, SM8750), not tested yet
   - Galaxy S25 (SM-S931, SM8750), not tested yet
+  - Galaxy Z Fold7 (SM-F966, SM8750), not tested yet
   - Galaxy S25+ (SM-S936, SM8750), not tested yet
+  - Galaxy Z Fold8 (SM-F971, SM8850), not tested yet
   - Galaxy S26 (SM-S942, SM8850), not tested yet
   - Galaxy S26 (docomo) (SC-51G, SM8850), not tested yet
   - Galaxy S24 Ultra (SM-S928, SM8650), not tested yet
@@ -605,12 +1010,18 @@ Downloads: each system's own link below (the SourceForge mirror, resumable); all
   - Galaxy S23+ (SM-S916, SM8550), not tested yet
   - Galaxy S26+ (SM-S947, SM8850), not tested yet
   - Galaxy S26+ (Exynos) (SM-S947, s5e9965), not tested yet
+  - Galaxy Z Flip7 (SM-F766, s5e9955), not tested yet
   - Galaxy A56 (SM-A566, s5e8855), not tested yet
   - Galaxy A57 (SM-A576, s5e8865), not tested yet
   - Galaxy Z Flip5 (SM-F731, SM8550), not tested yet
+  - Galaxy Z Fold6 (SM-F956, SM8650), not tested yet
   - Galaxy A07 (SM-A075, MT6789), not tested yet
+  - Galaxy Z Flip8 (SM-F776, s5e9965), not tested yet
   - Galaxy A36 (SM-A366, SM6475), not tested yet
+  - Galaxy Z Fold5 (SM-F946, SM8550), not tested yet
+  - Galaxy Z Fold4 (SM-F936, SM8475), not tested yet
   - Galaxy S23 Ultra (SM-S918, SM8550), not tested yet
+  - Galaxy Z Flip6 (SM-F741, SM8650), not tested yet
   - Galaxy S24 (Exynos) (SM-S921, s5e9945), not tested yet
   - Galaxy S25 Edge (SM-S937, SM8750), not tested yet
   - Galaxy S24 FE (SM-S721, s5e9945), not tested yet
@@ -624,18 +1035,54 @@ Downloads: each system's own link below (the SourceForge mirror, resumable); all
   - Galaxy A54 5G (SM-A546, s5e8835), not tested yet
   - Galaxy A27 (SM-A276, SM6475), not tested yet
   - Galaxy A17 5G (SM-A176, s5e8535), not tested yet
+  - Galaxy Z Flip7 FE (SM-F761, s5e9945), not tested yet
+  - Galaxy A06 (SM-A066, MT6835), not tested yet
+  - Galaxy A07 5G (SM-A076, MT6835), not tested yet
   - Galaxy A15 (SM-A155, MT6789), not tested yet
+  - Galaxy A24 (SM-A245, MT6789), not tested yet
+  - Galaxy A25 (SM-A256, s5e8825), not tested yet
+  - Galaxy A33 5G (SM-A336, s5e8825), not tested yet
   - Galaxy A34 5G (SM-A346, MT6877), not tested yet
+  - Galaxy A53 5G (SM-A536, s5e8825), not tested yet
+  - Galaxy F55/E55 (SM-E556, SM7450), not tested yet
+  - Galaxy S23 FE (SM-S711, s5e9925), not tested yet
+  - Galaxy S23 FE (Snapdragon) (SM-S711, SM8450), not tested yet
+  - Galaxy S22+ (SM-S906, s5e9925), not tested yet
+  - Galaxy S22 Ultra (SM-S908, s5e9925), not tested yet
+  - Galaxy S22 Ultra (Snapdragon) (SM-S908, SM8450), not tested yet
   - Galaxy A55 5G (SM-A556, s5e8845), not tested yet
   - Galaxy S25 FE (SM-S731, s5e9945), not tested yet
+  - Galaxy S22 (Snapdragon) (SM-S901, SM8450), not tested yet
+  - Galaxy M55s (SM-M558, SM7450), not tested yet
+  - Galaxy S22 Ultra (au) (SCG14, SM8450), not tested yet
   - Galaxy S24+ (Exynos) (SM-S926, s5e9945), not tested yet
   - Galaxy S23 Ultra (au) (SCG20, SM8550), not tested yet
+  - Galaxy S22 (Exynos) (SM-S901, s5e9925), not tested yet
+  - Galaxy A16 5G (MediaTek) (SM-A166, MT6835), not tested yet
   - Galaxy S23 (au) (SCG19, SM8550), not tested yet
   - Galaxy M35 5G (SM-M356, s5e8835), not tested yet
   - Galaxy M36 5G (SM-M366, s5e8835), not tested yet
+  - Galaxy A15 5G (SM-A156, MT6835), not tested yet
   - Galaxy S24+ (SM-S926, SM8650), not tested yet
   - Galaxy S26 FE (SM-S741, s5e9955), not tested yet
+  - Galaxy S22+ (Snapdragon) (SM-S906, SM8450), not tested yet
+  - Galaxy Tab S9 (SM-X710, SM8550), not tested yet
+  - Galaxy Tab S10 FE 5G (SM-X526, s5e8855), not tested yet
+  - Galaxy Tab S10 FE (SM-X520, s5e8855), not tested yet
+  - Galaxy Tab S10 FE+ (SM-X620, s5e8855), not tested yet
+  - Galaxy Tab S12 Ultra (SM-X940, MT6993), not tested yet
+  - Galaxy Tab S9 FE+ (SM-X610, s5e8835), not tested yet
+  - Galaxy Tab S9 FE (SM-X510, s5e8835), not tested yet
+  - Galaxy Tab S9 FE 5G (SM-X516, s5e8835), not tested yet
+  - Galaxy Tab S9 Ultra (SM-X910, SM8550), not tested yet
+  - Galaxy Tab S11 (SM-X730, MT6991), not tested yet
+  - Galaxy Tab S11 Ultra (SM-X930, MT6991), not tested yet
+  - Galaxy Tab S11 Ultra 5G (SM-X936, MT6991), not tested yet
+  - Galaxy Tab A9 (SM-X115, MT8781V/CA), not tested yet
   - Galaxy S25 (au) (SCG31, SM8750), not tested yet
+  - Galaxy S22 (au) (SCG13, SM8450), not tested yet
+  - Galaxy S22 (docomo) (SC-51C, SM8450), not tested yet
+  - Galaxy S22 Ultra (docomo) (SC-52C, SM8450), not tested yet
 
 ## Evolution X 17, Redmi Note 13 Pro build
 
@@ -667,6 +1114,7 @@ Downloads: each system's own link below (the SourceForge mirror, resumable); all
   - Galaxy Z Flip8 (SM-F776, s5e9965), not tested yet
   - Galaxy A36 (SM-A366, SM6475), not tested yet
   - Galaxy Z Fold5 (SM-F946, SM8550), not tested yet
+  - Galaxy Z Fold4 (SM-F936, SM8475), not tested yet
   - Galaxy S23 Ultra (SM-S918, SM8550), not tested yet
   - Galaxy Z Flip6 (SM-F741, SM8650), not tested yet
   - Galaxy S24 (Exynos) (SM-S921, s5e9945), not tested yet
@@ -683,18 +1131,53 @@ Downloads: each system's own link below (the SourceForge mirror, resumable); all
   - Galaxy A27 (SM-A276, SM6475), not tested yet
   - Galaxy A17 5G (SM-A176, s5e8535), not tested yet
   - Galaxy Z Flip7 FE (SM-F761, s5e9945), not tested yet
+  - Galaxy A06 (SM-A066, MT6835), not tested yet
+  - Galaxy A07 5G (SM-A076, MT6835), not tested yet
   - Galaxy A15 (SM-A155, MT6789), not tested yet
+  - Galaxy A24 (SM-A245, MT6789), not tested yet
+  - Galaxy A25 (SM-A256, s5e8825), not tested yet
+  - Galaxy A33 5G (SM-A336, s5e8825), not tested yet
   - Galaxy A34 5G (SM-A346, MT6877), not tested yet
+  - Galaxy A53 5G (SM-A536, s5e8825), not tested yet
+  - Galaxy F55/E55 (SM-E556, SM7450), not tested yet
+  - Galaxy S23 FE (SM-S711, s5e9925), not tested yet
+  - Galaxy S23 FE (Snapdragon) (SM-S711, SM8450), not tested yet
+  - Galaxy S22+ (SM-S906, s5e9925), not tested yet
+  - Galaxy S22 Ultra (SM-S908, s5e9925), not tested yet
+  - Galaxy S22 Ultra (Snapdragon) (SM-S908, SM8450), not tested yet
   - Galaxy A55 5G (SM-A556, s5e8845), not tested yet
   - Galaxy S25 FE (SM-S731, s5e9945), not tested yet
+  - Galaxy S22 (Snapdragon) (SM-S901, SM8450), not tested yet
+  - Galaxy M55s (SM-M558, SM7450), not tested yet
+  - Galaxy S22 Ultra (au) (SCG14, SM8450), not tested yet
   - Galaxy S24+ (Exynos) (SM-S926, s5e9945), not tested yet
   - Galaxy S23 Ultra (au) (SCG20, SM8550), not tested yet
+  - Galaxy S22 (Exynos) (SM-S901, s5e9925), not tested yet
+  - Galaxy A16 5G (MediaTek) (SM-A166, MT6835), not tested yet
   - Galaxy S23 (au) (SCG19, SM8550), not tested yet
   - Galaxy M35 5G (SM-M356, s5e8835), not tested yet
   - Galaxy M36 5G (SM-M366, s5e8835), not tested yet
+  - Galaxy A15 5G (SM-A156, MT6835), not tested yet
   - Galaxy S24+ (SM-S926, SM8650), not tested yet
   - Galaxy S26 FE (SM-S741, s5e9955), not tested yet
+  - Galaxy S22+ (Snapdragon) (SM-S906, SM8450), not tested yet
+  - Galaxy Tab S9 (SM-X710, SM8550), not tested yet
+  - Galaxy Tab S10 FE 5G (SM-X526, s5e8855), not tested yet
+  - Galaxy Tab S10 FE (SM-X520, s5e8855), not tested yet
+  - Galaxy Tab S10 FE+ (SM-X620, s5e8855), not tested yet
+  - Galaxy Tab S12 Ultra (SM-X940, MT6993), not tested yet
+  - Galaxy Tab S9 FE+ (SM-X610, s5e8835), not tested yet
+  - Galaxy Tab S9 FE (SM-X510, s5e8835), not tested yet
+  - Galaxy Tab S9 FE 5G (SM-X516, s5e8835), not tested yet
+  - Galaxy Tab S9 Ultra (SM-X910, SM8550), not tested yet
+  - Galaxy Tab S11 (SM-X730, MT6991), not tested yet
+  - Galaxy Tab S11 Ultra (SM-X930, MT6991), not tested yet
+  - Galaxy Tab S11 Ultra 5G (SM-X936, MT6991), not tested yet
+  - Galaxy Tab A9 (SM-X115, MT8781V/CA), not tested yet
   - Galaxy S25 (au) (SCG31, SM8750), not tested yet
+  - Galaxy S22 (au) (SCG13, SM8450), not tested yet
+  - Galaxy S22 (docomo) (SC-51C, SM8450), not tested yet
+  - Galaxy S22 Ultra (docomo) (SC-52C, SM8450), not tested yet
 
 ## Android 18 Developer Preview, Google GSI
 
@@ -702,19 +1185,13 @@ Downloads: each system's own link below (the SourceForge mirror, resumable); all
 - SHA-256: `9bb2391ff46e16ac10b4579782966c66d339a1584c3e282ac8d104defcacf532`
 - Download: https://sourceforge.net/projects/oneos-mirror/files/images/OneOS_Android18_GSI_DP21.img.gz/download
 - Phones:
-  - Galaxy A36 (SM-A366, SM6475), not tested yet
-  - Galaxy A27 (SM-A276, SM6475), not tested yet
-
-## Pixel 18 (Android 18 Developer Preview, Pixel 7 build)
-
-- File: `OneOS_Pixel7_Android18_DP21.img.gz` (3.30 GB)
-- SHA-256: `ee241b04ddaf599c4a4f0458279fd810d87d129377bc33a0019896ac2cdba95e`
-- Download: https://sourceforge.net/projects/oneos-mirror/files/images/OneOS_Pixel7_Android18_DP21.img.gz/download
-- Phones:
+  - Z Fold (F8U) (SM-F976, SM8850), not tested yet
   - Galaxy S26 Ultra (SM-S948, SM8850), not tested yet
   - Galaxy S25 Ultra (SM-S938, SM8750), not tested yet
   - Galaxy S25 (SM-S931, SM8750), not tested yet
+  - Galaxy Z Fold7 (SM-F966, SM8750), not tested yet
   - Galaxy S25+ (SM-S936, SM8750), not tested yet
+  - Galaxy Z Fold8 (SM-F971, SM8850), not tested yet
   - Galaxy S26 (SM-S942, SM8850), not tested yet
   - Galaxy S26 (docomo) (SC-51G, SM8850), not tested yet
   - Galaxy S24 Ultra (SM-S928, SM8650), not tested yet
@@ -723,11 +1200,18 @@ Downloads: each system's own link below (the SourceForge mirror, resumable); all
   - Galaxy S23+ (SM-S916, SM8550), not tested yet
   - Galaxy S26+ (SM-S947, SM8850), not tested yet
   - Galaxy S26+ (Exynos) (SM-S947, s5e9965), not tested yet
+  - Galaxy Z Flip7 (SM-F766, s5e9955), not tested yet
   - Galaxy A56 (SM-A566, s5e8855), not tested yet
   - Galaxy A57 (SM-A576, s5e8865), not tested yet
+  - Galaxy Z Flip5 (SM-F731, SM8550), not tested yet
+  - Galaxy Z Fold6 (SM-F956, SM8650), not tested yet
   - Galaxy A07 (SM-A075, MT6789), not tested yet
+  - Galaxy Z Flip8 (SM-F776, s5e9965), not tested yet
   - Galaxy A36 (SM-A366, SM6475), not tested yet
+  - Galaxy Z Fold5 (SM-F946, SM8550), not tested yet
+  - Galaxy Z Fold4 (SM-F936, SM8475), not tested yet
   - Galaxy S23 Ultra (SM-S918, SM8550), not tested yet
+  - Galaxy Z Flip6 (SM-F741, SM8650), not tested yet
   - Galaxy S24 (Exynos) (SM-S921, s5e9945), not tested yet
   - Galaxy S25 Edge (SM-S937, SM8750), not tested yet
   - Galaxy S24 FE (SM-S721, s5e9945), not tested yet
@@ -741,15 +1225,146 @@ Downloads: each system's own link below (the SourceForge mirror, resumable); all
   - Galaxy A54 5G (SM-A546, s5e8835), not tested yet
   - Galaxy A27 (SM-A276, SM6475), not tested yet
   - Galaxy A17 5G (SM-A176, s5e8535), not tested yet
+  - Galaxy Z Flip7 FE (SM-F761, s5e9945), not tested yet
+  - Galaxy A06 (SM-A066, MT6835), not tested yet
+  - Galaxy A07 5G (SM-A076, MT6835), not tested yet
   - Galaxy A15 (SM-A155, MT6789), not tested yet
+  - Galaxy A24 (SM-A245, MT6789), not tested yet
+  - Galaxy A25 (SM-A256, s5e8825), not tested yet
+  - Galaxy A33 5G (SM-A336, s5e8825), not tested yet
   - Galaxy A34 5G (SM-A346, MT6877), not tested yet
+  - Galaxy A53 5G (SM-A536, s5e8825), not tested yet
+  - Galaxy F55/E55 (SM-E556, SM7450), not tested yet
+  - Galaxy S23 FE (SM-S711, s5e9925), not tested yet
+  - Galaxy S23 FE (Snapdragon) (SM-S711, SM8450), not tested yet
+  - Galaxy S22+ (SM-S906, s5e9925), not tested yet
+  - Galaxy S22 Ultra (SM-S908, s5e9925), not tested yet
+  - Galaxy S22 Ultra (Snapdragon) (SM-S908, SM8450), not tested yet
   - Galaxy A55 5G (SM-A556, s5e8845), not tested yet
   - Galaxy S25 FE (SM-S731, s5e9945), not tested yet
+  - Galaxy S22 (Snapdragon) (SM-S901, SM8450), not tested yet
+  - Galaxy M55s (SM-M558, SM7450), not tested yet
+  - Galaxy S22 Ultra (au) (SCG14, SM8450), not tested yet
   - Galaxy S24+ (Exynos) (SM-S926, s5e9945), not tested yet
   - Galaxy S23 Ultra (au) (SCG20, SM8550), not tested yet
+  - Galaxy S22 (Exynos) (SM-S901, s5e9925), not tested yet
+  - Galaxy A16 5G (MediaTek) (SM-A166, MT6835), not tested yet
   - Galaxy S23 (au) (SCG19, SM8550), not tested yet
   - Galaxy M35 5G (SM-M356, s5e8835), not tested yet
   - Galaxy M36 5G (SM-M366, s5e8835), not tested yet
+  - Galaxy A15 5G (SM-A156, MT6835), not tested yet
   - Galaxy S24+ (SM-S926, SM8650), not tested yet
   - Galaxy S26 FE (SM-S741, s5e9955), not tested yet
+  - Galaxy S22+ (Snapdragon) (SM-S906, SM8450), not tested yet
+  - Galaxy Tab S9 (SM-X710, SM8550), not tested yet
+  - Galaxy Tab S10 FE 5G (SM-X526, s5e8855), not tested yet
+  - Galaxy Tab S10 FE (SM-X520, s5e8855), not tested yet
+  - Galaxy Tab S10 FE+ (SM-X620, s5e8855), not tested yet
+  - Galaxy Tab S12 Ultra (SM-X940, MT6993), not tested yet
+  - Galaxy Tab S9 FE+ (SM-X610, s5e8835), not tested yet
+  - Galaxy Tab S9 FE (SM-X510, s5e8835), not tested yet
+  - Galaxy Tab S9 FE 5G (SM-X516, s5e8835), not tested yet
+  - Galaxy Tab S9 Ultra (SM-X910, SM8550), not tested yet
+  - Galaxy Tab S11 (SM-X730, MT6991), not tested yet
+  - Galaxy Tab S11 Ultra (SM-X930, MT6991), not tested yet
+  - Galaxy Tab S11 Ultra 5G (SM-X936, MT6991), not tested yet
+  - Galaxy Tab A9 (SM-X115, MT8781V/CA), not tested yet
   - Galaxy S25 (au) (SCG31, SM8750), not tested yet
+  - Galaxy S22 (au) (SCG13, SM8450), not tested yet
+  - Galaxy S22 (docomo) (SC-51C, SM8450), not tested yet
+  - Galaxy S22 Ultra (docomo) (SC-52C, SM8450), not tested yet
+
+## Pixel 18 (Android 18 Developer Preview, Pixel 7 build)
+
+- File: `OneOS_Pixel7_Android18_DP21.img.gz` (3.30 GB)
+- SHA-256: `ee241b04ddaf599c4a4f0458279fd810d87d129377bc33a0019896ac2cdba95e`
+- Download: https://sourceforge.net/projects/oneos-mirror/files/images/OneOS_Pixel7_Android18_DP21.img.gz/download
+- Phones:
+  - Z Fold (F8U) (SM-F976, SM8850), not tested yet
+  - Galaxy S26 Ultra (SM-S948, SM8850), not tested yet
+  - Galaxy S25 Ultra (SM-S938, SM8750), not tested yet
+  - Galaxy S25 (SM-S931, SM8750), not tested yet
+  - Galaxy Z Fold7 (SM-F966, SM8750), not tested yet
+  - Galaxy S25+ (SM-S936, SM8750), not tested yet
+  - Galaxy Z Fold8 (SM-F971, SM8850), not tested yet
+  - Galaxy S26 (SM-S942, SM8850), not tested yet
+  - Galaxy S26 (docomo) (SC-51G, SM8850), not tested yet
+  - Galaxy S24 Ultra (SM-S928, SM8650), not tested yet
+  - Galaxy S24 (SM-S921, SM8650), not tested yet
+  - Galaxy S23 (SM-S911, SM8550), not tested yet
+  - Galaxy S23+ (SM-S916, SM8550), not tested yet
+  - Galaxy S26+ (SM-S947, SM8850), not tested yet
+  - Galaxy S26+ (Exynos) (SM-S947, s5e9965), not tested yet
+  - Galaxy Z Flip7 (SM-F766, s5e9955), not tested yet
+  - Galaxy A56 (SM-A566, s5e8855), not tested yet
+  - Galaxy A57 (SM-A576, s5e8865), not tested yet
+  - Galaxy Z Flip5 (SM-F731, SM8550), not tested yet
+  - Galaxy Z Fold6 (SM-F956, SM8650), not tested yet
+  - Galaxy A07 (SM-A075, MT6789), not tested yet
+  - Galaxy Z Flip8 (SM-F776, s5e9965), not tested yet
+  - Galaxy A36 (SM-A366, SM6475), not tested yet
+  - Galaxy Z Fold5 (SM-F946, SM8550), not tested yet
+  - Galaxy Z Fold4 (SM-F936, SM8475), not tested yet
+  - Galaxy S23 Ultra (SM-S918, SM8550), not tested yet
+  - Galaxy Z Flip6 (SM-F741, SM8650), not tested yet
+  - Galaxy S24 (Exynos) (SM-S921, s5e9945), not tested yet
+  - Galaxy S25 Edge (SM-S937, SM8750), not tested yet
+  - Galaxy S24 FE (SM-S721, s5e9945), not tested yet
+  - Galaxy A26 (SM-A266, s5e8835), not tested yet
+  - Galaxy A17 (SM-A175, MT6789), not tested yet
+  - Galaxy A16 5G (SM-A166, s5e8535), not tested yet
+  - Galaxy S26 (Exynos) (SM-S942, s5e9965), not tested yet
+  - Galaxy A16 4G (SM-A165, MT6789), not tested yet
+  - Galaxy A16 5G (SM-S166V) (SM-S166, s5e8535), not tested yet
+  - Galaxy A35 5G (SM-A356, s5e8835), not tested yet
+  - Galaxy A54 5G (SM-A546, s5e8835), not tested yet
+  - Galaxy A27 (SM-A276, SM6475), not tested yet
+  - Galaxy A17 5G (SM-A176, s5e8535), not tested yet
+  - Galaxy Z Flip7 FE (SM-F761, s5e9945), not tested yet
+  - Galaxy A06 (SM-A066, MT6835), not tested yet
+  - Galaxy A07 5G (SM-A076, MT6835), not tested yet
+  - Galaxy A15 (SM-A155, MT6789), not tested yet
+  - Galaxy A24 (SM-A245, MT6789), not tested yet
+  - Galaxy A25 (SM-A256, s5e8825), not tested yet
+  - Galaxy A33 5G (SM-A336, s5e8825), not tested yet
+  - Galaxy A34 5G (SM-A346, MT6877), not tested yet
+  - Galaxy A53 5G (SM-A536, s5e8825), not tested yet
+  - Galaxy F55/E55 (SM-E556, SM7450), not tested yet
+  - Galaxy S23 FE (SM-S711, s5e9925), not tested yet
+  - Galaxy S23 FE (Snapdragon) (SM-S711, SM8450), not tested yet
+  - Galaxy S22+ (SM-S906, s5e9925), not tested yet
+  - Galaxy S22 Ultra (SM-S908, s5e9925), not tested yet
+  - Galaxy S22 Ultra (Snapdragon) (SM-S908, SM8450), not tested yet
+  - Galaxy A55 5G (SM-A556, s5e8845), not tested yet
+  - Galaxy S25 FE (SM-S731, s5e9945), not tested yet
+  - Galaxy S22 (Snapdragon) (SM-S901, SM8450), not tested yet
+  - Galaxy M55s (SM-M558, SM7450), not tested yet
+  - Galaxy S22 Ultra (au) (SCG14, SM8450), not tested yet
+  - Galaxy S24+ (Exynos) (SM-S926, s5e9945), not tested yet
+  - Galaxy S23 Ultra (au) (SCG20, SM8550), not tested yet
+  - Galaxy S22 (Exynos) (SM-S901, s5e9925), not tested yet
+  - Galaxy A16 5G (MediaTek) (SM-A166, MT6835), not tested yet
+  - Galaxy S23 (au) (SCG19, SM8550), not tested yet
+  - Galaxy M35 5G (SM-M356, s5e8835), not tested yet
+  - Galaxy M36 5G (SM-M366, s5e8835), not tested yet
+  - Galaxy A15 5G (SM-A156, MT6835), not tested yet
+  - Galaxy S24+ (SM-S926, SM8650), not tested yet
+  - Galaxy S26 FE (SM-S741, s5e9955), not tested yet
+  - Galaxy S22+ (Snapdragon) (SM-S906, SM8450), not tested yet
+  - Galaxy Tab S9 (SM-X710, SM8550), not tested yet
+  - Galaxy Tab S10 FE 5G (SM-X526, s5e8855), not tested yet
+  - Galaxy Tab S10 FE (SM-X520, s5e8855), not tested yet
+  - Galaxy Tab S10 FE+ (SM-X620, s5e8855), not tested yet
+  - Galaxy Tab S12 Ultra (SM-X940, MT6993), not tested yet
+  - Galaxy Tab S9 FE+ (SM-X610, s5e8835), not tested yet
+  - Galaxy Tab S9 FE (SM-X510, s5e8835), not tested yet
+  - Galaxy Tab S9 FE 5G (SM-X516, s5e8835), not tested yet
+  - Galaxy Tab S9 Ultra (SM-X910, SM8550), not tested yet
+  - Galaxy Tab S11 (SM-X730, MT6991), not tested yet
+  - Galaxy Tab S11 Ultra (SM-X930, MT6991), not tested yet
+  - Galaxy Tab S11 Ultra 5G (SM-X936, MT6991), not tested yet
+  - Galaxy Tab A9 (SM-X115, MT8781V/CA), not tested yet
+  - Galaxy S25 (au) (SCG31, SM8750), not tested yet
+  - Galaxy S22 (au) (SCG13, SM8450), not tested yet
+  - Galaxy S22 (docomo) (SC-51C, SM8450), not tested yet
+  - Galaxy S22 Ultra (docomo) (SC-52C, SM8450), not tested yet

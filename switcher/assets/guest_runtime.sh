@@ -225,7 +225,7 @@ prepare)
     chmod 755 "$A/oneos/run" "$A/oneos/run/zygisk"
     : > "$A/oneos/run/session.log"
     rm -f "$A/oneos/run/injection.pid" "$A/oneos/run/su.sock" "$A/oneos/run/zygisk/cp64.sock" "$A/oneos/run/module-props"
-    if [ ! -d "$A/modules/zygisk_vector" ] && [ ! -d "$A/modules_update/zygisk_vector" ]; then
+    if [ -f "$S/guest_vector.bundle" ] && [ ! -d "$A/modules/zygisk_vector" ] && [ ! -d "$A/modules_update/zygisk_vector" ]; then
         mkdir "$A/modules_update/zygisk_vector"
         "$S/guest_root" --unpack "$A/modules_update/zygisk_vector" < "$S/guest_vector.bundle" || exit 1
     fi

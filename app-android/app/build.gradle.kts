@@ -48,8 +48,8 @@ gradle.taskGraph.whenReady {
         }
     }
 }
-// 0.5.57: -Poneos.aospOnA16=true (the Evolution X testing APK, aospOnA16 below) asked for; read here for packageSets.
-val aospOnA16Requested: Boolean = (findProperty("oneos.aospOnA16") as String?)?.trim() == "true"
+// Enable Evolution X / AOSP One UI 8 sets by default; -Poneos.aospOnA16=false disables it.
+val aospOnA16Requested: Boolean = (findProperty("oneos.aospOnA16") as String?)?.trim() != "false"
 // Every set carries OneOSGuest.apk (app-android/guest, the in-guest "Back to
 // One UI" app; the ColorOS sets since their 2026-10-25 rebuild), and
 // guest_prepare.sh puts it in the guest's /oem/app.
@@ -234,6 +234,7 @@ fun renderShaList(entries: Map<String, String>): String =
 // Guest, Probe and unit-test tasks can run before the generated manager APK
 // exists. Every full staging build must have it before any task executes.
 val hasGuestManager = sessionScripts.getValue("guest_manager.apk").isFile
+val hasGuestVector = sessionScripts.getValue("guest_vector.bundle").isFile
 if (!hasGuestManager) {
     gradle.taskGraph.whenReady {
         check(allTasks.none { it.path == ":app:oneosFiles" }) {
@@ -241,7 +242,10 @@ if (!hasGuestManager) {
         }
     }
 }
-val scriptsList: String = renderShaList(sessionScripts.filterKeys { hasGuestManager || it != "guest_manager.apk" }.mapValues { (n, f) ->
+val includedScripts: Map<String, File> = sessionScripts.filterKeys {
+    (hasGuestManager || it != "guest_manager.apk") && (hasGuestVector || it != "guest_vector.bundle")
+}
+val scriptsList: String = renderShaList(includedScripts.mapValues { (_, f) ->
     if (!f.isFile) throw GradleException("session script missing: $f (build the guest APK with scripts/build-guest-manager.sh first)")
     sha256(f)
 })
@@ -266,12 +270,11 @@ val aospOnA16: Boolean = a17OnA16 && aospOnA16Requested
 val a17OnA16Suffix: String? = (findProperty("oneos.a17OnA16Suffix") as String?)?.trim()?.takeIf { it.isNotEmpty() }
 if (a17OnA16Suffix != null && !Regex("[a-z0-9]{1,24}").matches(a17OnA16Suffix)) throw GradleException("oneos.a17OnA16Suffix: '$a17OnA16Suffix' is not a short lowercase word")
 if (aospOnA16Requested && !a17OnA16) throw GradleException("oneos.aospOnA16 needs the One UI 8 tester switch (drop -Poneos.a17OnA16=false)")
-if (aospOnA16 && a17OnA16Suffix == null) throw GradleException("oneos.aospOnA16 is for testing APKs: give it -Poneos.a17OnA16Suffix=<word> too")
 val fullAssetsSource: File = file("src/full/assets")
 val fullAssetsA17OnA16: File = layout.buildDirectory.dir("generated/oneos/a17OnA16/assets").get().asFile
 if (a17OnA16) {
     fullAssetsA17OnA16.deleteRecursively()
-    fullAssetsSource.copyRecursively(fullAssetsA17OnA16)
+    fullAssetsSource.copyRecursively(fullAssetsA17OnA16, overwrite = true)
     val copy = File(fullAssetsA17OnA16, "root/oneos_root.sh")
     val text = copy.readText()
     val off = "\nONEOS_A17_ON_A16=0\n"
@@ -461,11 +464,11 @@ val oneosFiles = tasks.register<OneOsFilesTask>("oneosFiles") {
     group = "build"
     description = "Packs the OneOS package sets and session scripts into the APK's assets, checked against app-android/packages."
     for ((dir, _) in packageSets.filterKeys { it in packedSets }.values) sources.from(fileTree(dir))
-    for (f in sessionScripts.values) sources.from(f)
+    for (f in includedScripts.values) sources.from(f)
     sources.from(rootScript)
     sources.from(fileTree(File(repoRoot, "switcher/assets")))
     sets.set(packageSets.filterKeys { it in packedSets }.mapValues { (_, v) -> "${v.first.path}|${v.second.joinToString(",")}" })
-    scripts.set(sessionScripts.mapValues { it.value.path })
+    scripts.set(includedScripts.mapValues { it.value.path })
     notShipped.set(switcherNotShipped)
     packSets.set(packSetsInApk)
     remoteIds.set(setRemoteIds)
@@ -609,8 +612,8 @@ android {
         // 0.5.00 (129, published 11-13): every system on the S23 family (SM8550, HIDL audio HAL) plays A2DP through
         // the vendor's Bluetooth module with offload off, as One UI does; 0.4.99's bridge got the session but the
         // offload path failed with -38 (ColorOS 7eeafc87, 5528e31a; Pixel e353ca45). Not tried yet.
-        versionCode = 207
-        versionName = "0.5.64"
+        versionCode = 208
+        versionName = "0.5.65"
         // 0.4.56 (73), TEST CHANNEL ONLY: the Find N6 set's Theme Store logs every OkHttp request and reply (n6g_r7,
         // patches/theme_store_netlog.py) for the owner's "No Data" log; the next public build goes back to n6g_r6.
         // Send to the OneOS team (0.4.29, both editions): the report service's

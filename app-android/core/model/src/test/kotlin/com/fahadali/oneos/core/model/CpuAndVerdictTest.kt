@@ -100,13 +100,20 @@ class CpuAndVerdictTest {
         assertEquals("Android version differs from the OneOS images (16, 17); switching may not work", f.title)
         assertNull(r.find(CompatEvaluator.ID_ANDROID_MATCHES))
         assertEquals(Level.OK, CompatEvaluator.evaluate(Fixtures.facts(model = "SM-S948B", device = "m3s", soc = noProfile, sdk = 36)).level(CompatEvaluator.ID_ANDROID_MATCHES))
-        // 0.4.85: a profiled phone with its own systems (the Z Fold8 Ultra's are all Android 17).
-        for (sdk in listOf(35, 36)) {
-            val fold = CompatEvaluator.evaluate(Fixtures.facts(sdk = sdk))
-            assertEquals("The systems for this phone need Android 17: update One UI first", fold.find(CompatEvaluator.ID_ANDROID_DIFFERS)!!.title)
-            assertEquals(Verdict.WARNING, fold.verdict)
-            assertNull(fold.find(CompatEvaluator.ID_ANDROID_MATCHES))
-        }
+        // Every enabled profile now offers OxygenOS 16 (SDK 36) as well as Android 17 systems.
+        val fold35 = CompatEvaluator.evaluate(Fixtures.facts(sdk = 35))
+        assertEquals("The systems for this phone need Android 16, 17: update One UI first", fold35.find(CompatEvaluator.ID_ANDROID_DIFFERS)!!.title)
+        assertEquals(Verdict.WARNING, fold35.verdict)
+        assertNull(fold35.find(CompatEvaluator.ID_ANDROID_MATCHES))
+
+        val fold36 = CompatEvaluator.evaluate(Fixtures.facts(sdk = 36))
+        assertEquals(Level.OK, fold36.level(CompatEvaluator.ID_ANDROID_MATCHES))
+
+        val sdk37Only = Profiles.F8U.copy(choices = Profiles.F8U.choices.filter { Images.byId(it.imageId)!!.sdk == 37 })
+        val fold36Only17 = CompatEvaluator.evaluate(Fixtures.facts(sdk = 36), profiles = listOf(sdk37Only))
+        assertEquals("The systems for this phone need Android 17: update One UI first", fold36Only17.find(CompatEvaluator.ID_ANDROID_DIFFERS)!!.title)
+        assertEquals(Verdict.WARNING, fold36Only17.verdict)
+        assertNull(fold36Only17.find(CompatEvaluator.ID_ANDROID_MATCHES))
 
         val same = CompatEvaluator.evaluate(Fixtures.facts(sdk = 37))
         assertNull(same.find(CompatEvaluator.ID_ANDROID_DIFFERS))

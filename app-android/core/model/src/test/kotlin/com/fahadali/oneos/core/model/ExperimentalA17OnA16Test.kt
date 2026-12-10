@@ -47,7 +47,7 @@ class ExperimentalA17OnA16Test {
     fun offByDefaultAndTheNormalProfilesStay() {
         assertFalse(Experimental.a17OnA16)
         assertSame(Profiles.STABLE, Profiles.BUILT_IN)
-        assertNull(Profiles.S_ULTRA_8450.choice(Images.ID_ONEUI95))
+        assertEquals(PackageSets.ID_ONEUI95, Profiles.S_ULTRA_8450.choice(Images.ID_ONEUI95)?.packageSetId)
         assertEquals(Experimental.a17OnA16Pair(36, Images.ONEUI95), false)
         assertTrue(Experimental.a17OnA16Pair(36, Images.ONEUI95, on = true))
         // Only that image, only on an SDK 36 phone.
@@ -58,8 +58,8 @@ class ExperimentalA17OnA16Test {
     }
 
     /**
-     * One UI 9.5 last on every enabled phone that lacks it (the ones held on One UI 8); oneui8test5: the plain One UI 9.5
-     * set swapped for the One UI 8 one where a phone offers it (the A35 on One UI 8); the others unchanged.
+     * One UI 9.5 on every enabled phone: the plain One UI 9.5 set swapped for the One UI 8 one where a phone offers it;
+     * Folds with their own Fold8 set unchanged.
      */
     @Test
     fun theTesterBuildOffersOneUi95Everywhere() {
@@ -70,19 +70,18 @@ class ExperimentalA17OnA16Test {
                     if (it.imageId == Images.ID_ONEUI95 && it.packageSetId == PackageSets.ID_ONEUI95) it.copy(packageSetId = PackageSets.ID_ONEUI95_A16) else it
                 }, test.choices)
                 assertEquals(stable.id, stable.copy(choices = test.choices), test)
-            } else if (!stable.enabled || stable.choice(Images.ID_ONEUI95) != null || stable.choices.all { it.imageId == Images.ID_OXYGEN17_PAD }) {
-                // 0.5.41: a Galaxy Tab with only the Android 17 tablet system keeps it.
-                assertSame(stable.id, stable, test)
             } else {
-                assertEquals(stable.id, stable.choices + ImageChoice(Images.ID_ONEUI95, PackageSets.ID_ONEUI95_A16, tested = true), test.choices)
+                assertSame(stable.id, stable, test)
             }
         }
-        assertTrue(tester.filter { it.enabled && !it.choices.all { c -> c.imageId == Images.ID_OXYGEN17_PAD } }.all { it.choice(Images.ID_ONEUI95) != null })
-        val added = tester.filter { Profiles.byId(it.id, Profiles.STABLE)!!.let { s -> !s.choices.all { c -> c.imageId == Images.ID_OXYGEN17_PAD } && s.choice(Images.ID_ONEUI95) == null } }.map { it.id }.toSet()
+        assertTrue(tester.filter { it.enabled }.all { it.choice(Images.ID_ONEUI95) != null })
+        val swapped = tester.filter { p ->
+            val stable = Profiles.byId(p.id, Profiles.STABLE)!!
+            stable.choice(Images.ID_ONEUI95)?.packageSetId == PackageSets.ID_ONEUI95 && p.choice(Images.ID_ONEUI95)?.packageSetId == PackageSets.ID_ONEUI95_A16
+        }.map { it.id }.toSet()
         assertEquals(PackageSets.ID_ONEUI95_A16, tester.first { it.id == Profiles.A35.id }.choice(Images.ID_ONEUI95)!!.packageSetId)
-        assertTrue(added.containsAll(setOf(Profiles.S_ULTRA_8450.id, Profiles.S_ULTRA_9925.id, Profiles.A06.id, Profiles.A07_5G.id, Profiles.TAB_A9.id)))
-        // Exactly the devices whose only system is OxygenOS 16 (One UI 8 only).
-        assertEquals(Profiles.STABLE.filter { p -> p.choices.all { it.imageId == Images.ID_OXYGEN16 } }.map { it.id }.toSet(), added)
+        assertTrue(swapped.containsAll(setOf(Profiles.S_ULTRA_8450.id, Profiles.S_ULTRA_9925.id, Profiles.A06.id, Profiles.A07_5G.id, Profiles.TAB_A9.id)))
+        assertEquals(Profiles.STABLE.filter { it.enabled && it.id != Profiles.ID_F8U && it.id != Profiles.ID_FOLD8 }.map { it.id }.toSet(), swapped)
     }
 
     @Test
@@ -99,15 +98,14 @@ class ExperimentalA17OnA16Test {
         }
     }
 
-    /** ColorOS 17 on the S22s (0.5.51 tester build): its own set only, a WARN like One UI 9.5; the regular X9U set is refused. */
+    /** ColorOS 17 on the S22s (0.5.51 tester build): swaps to its One UI 8 set in place; the regular X9U set is refused. */
     @Test
     fun colorOsOnS22UltraOnOneUi8() {
         val cos = Profiles.withColorOsOnA16(tester)
         val p = cos.first { it.id == Profiles.S_ULTRA_8450.id }
         val choice = p.choice(Images.ID_FIND_X9U_IN_1105)!!
         assertEquals(PackageSets.ID_X9U_IN_1105_A16, choice.packageSetId)
-        // Right after One UI 9.5 in the list.
-        assertEquals(p.choices.indexOfFirst { it.imageId == Images.ID_ONEUI95 } + 1, p.choices.indexOf(choice))
+        assertEquals(0, p.choices.indexOf(choice))
         // Only the S22 series takes it.
         assertNull(cos.first { it.id == Profiles.A35.id }.choice(Images.ID_FIND_X9U_IN_1105)?.takeIf { it.packageSetId == PackageSets.ID_X9U_IN_1105_A16 })
         val image = Images.byId(Images.ID_FIND_X9U_IN_1105)
@@ -127,8 +125,8 @@ class ExperimentalA17OnA16Test {
     }
 
     /**
-     * Evolution X on the S22s (0.5.57 testing APK, [Experimental.aospOnA16]): its own One UI 8 set only, untested, after
-     * ColorOS 17; the plain evox set is refused on such a phone; no other phone takes it.
+     * Evolution X on the S22s (0.5.57 testing APK, [Experimental.aospOnA16]): swaps to its One UI 8 set in place, untested;
+     * the plain evox set is refused on such a phone; no other phone takes it.
      */
     @Test
     fun evoxOnS22UltraOnOneUi8() {
@@ -138,9 +136,8 @@ class ExperimentalA17OnA16Test {
         val choice = p.choice(Images.ID_EVOX_GARNET)!!
         assertEquals(PackageSets.ID_EVOX_A16, choice.packageSetId)
         assertFalse(choice.tested)
-        assertEquals(p.choices.indexOfFirst { it.packageSetId == PackageSets.ID_X9U_IN_1105_A16 } + 1, p.choices.indexOf(choice))
-        // Without the flag's step the S22 has no Evolution X; other phones keep their choices.
-        assertNull(cos.first { it.id == Profiles.S_ULTRA_8450.id }.choice(Images.ID_EVOX_GARNET))
+        // Without the flag's step the S22 uses the regular evox set; other phones keep their choices.
+        assertEquals(PackageSets.ID_EVOX, cos.first { it.id == Profiles.S_ULTRA_8450.id }.choice(Images.ID_EVOX_GARNET)?.packageSetId)
         assertEquals(cos.filter { it.id !in Profiles.COLOROS_A16_PROFILES }, aosp.filter { it.id !in Profiles.COLOROS_A16_PROFILES })
         assertTrue(Profiles.COLOROS_A16_PROFILES.all { id -> aosp.first { it.id == id }.let { !it.enabled || it.choice(Images.ID_EVOX_GARNET)?.packageSetId == PackageSets.ID_EVOX_A16 } })
         val image = Images.byId(Images.ID_EVOX_GARNET)
@@ -156,7 +153,7 @@ class ExperimentalA17OnA16Test {
     }
 
     /**
-     * Nothing OS 5 on the S22s (0.5.59, pull request #416): its own One UI 8 set only, untested, after ColorOS 17; the
+     * Nothing OS 5 on the S22s (0.5.59, pull request #416): swaps to its One UI 8 set in place, untested; the
      * plain nothing-a set is refused on such a phone; no other phone takes it.
      */
     @Test
@@ -167,8 +164,7 @@ class ExperimentalA17OnA16Test {
         val choice = p.choice(Images.ID_NOTHING_ASTEROIDS)!!
         assertEquals(PackageSets.ID_NOTHING_A_A16, choice.packageSetId)
         assertFalse(choice.tested)
-        assertEquals(p.choices.indexOfFirst { it.packageSetId == PackageSets.ID_X9U_IN_1105_A16 } + 1, p.choices.indexOf(choice))
-        assertNull(cos.first { it.id == Profiles.S_8450.id }.choice(Images.ID_NOTHING_ASTEROIDS))
+        assertEquals(PackageSets.ID_NOTHING_A, cos.first { it.id == Profiles.S_8450.id }.choice(Images.ID_NOTHING_ASTEROIDS)?.packageSetId)
         assertEquals(cos.filter { it.id !in Profiles.COLOROS_A16_PROFILES }, nt.filter { it.id !in Profiles.COLOROS_A16_PROFILES })
         assertTrue(Profiles.COLOROS_A16_PROFILES.all { id -> nt.first { it.id == id }.let { !it.enabled || it.choice(Images.ID_NOTHING_ASTEROIDS)?.packageSetId == PackageSets.ID_NOTHING_A_A16 } })
         val image = Images.byId(Images.ID_NOTHING_ASTEROIDS)
@@ -183,15 +179,15 @@ class ExperimentalA17OnA16Test {
         }
     }
 
-    /** The S22 Ultra on One UI 8.0 with One UI 9.5 staged: refused in a normal build, a WARN and a tick in the tester build. */
+    /** The S22 Ultra on One UI 8.0 with One UI 9.5 staged: refused at Android version without the flag, OK in the tester build. */
     @Test
     fun s22UltraOnOneUi8() {
         val p = tester.first { it.id == Profiles.S_ULTRA_8450.id }
         val stage = staged(p, Images.ID_ONEUI95, PackageSets.ID_ONEUI95_A16)
-        // Normal build: the phone does not take the image at all.
+        // Normal build: the Android gate refuses One UI 9.5 on SDK 36 without the experimental flag.
         val normal = switch(s22Ultra, a80, staged(Profiles.S_ULTRA_8450, Images.ID_ONEUI95, PackageSets.ID_ONEUI95), false, Profiles.STABLE)
         assertTrue(normal.blocked)
-        assertEquals(SwitchGates.R_IMAGE_OTHER_PHONE, normal.find(SwitchGates.ID_IMAGE)!!.finding.reason)
+        assertEquals(SwitchGates.R_ANDROID_DIFFERS, normal.find(SwitchGates.ID_ANDROID)!!.finding.reason)
         // The tester build's profiles without the flag (cannot happen in an APK): the Android and installd gates refuse.
         val flagOff = switch(s22Ultra, a80, stage, false, tester)
         assertEquals(Level.BLOCK, flagOff.find(SwitchGates.ID_ANDROID)!!.level)
@@ -220,10 +216,11 @@ class ExperimentalA17OnA16Test {
         assertEquals(Level.OK, oneUi9.find(SwitchGates.ID_ANDROID)!!.level)
     }
 
-    /** The Galaxy A56 on One UI 8.5, every system Android 17: "update One UI first" normally, One UI 9.5 on trial in the tester build. */
+    /** The Galaxy A56 on One UI 8.5: Android 17 systems are refused unless One UI 9.5 or OxygenOS 16 is staged. */
     @Test
     fun a56OnOneUi85() {
-        val normal = switch(a56, a85, null, false, Profiles.STABLE).find(SwitchGates.ID_ANDROID)!!.finding
+        val sdk37Only = listOf(Profiles.A56.copy(choices = Profiles.A56.choices.filter { Images.byId(it.imageId)!!.sdk == 37 }))
+        val normal = switch(a56, a85, null, false, sdk37Only).find(SwitchGates.ID_ANDROID)!!.finding
         assertEquals(Level.BLOCK to SwitchGates.R_ANDROID_OLDER, normal.level to normal.reason)
         val nothing = switch(a56, a85, null, true, tester)
         assertEquals(Level.OK to null, nothing.find(SwitchGates.ID_ANDROID)!!.level to nothing.find(SwitchGates.ID_ANDROID)!!.finding.reason)
@@ -242,10 +239,12 @@ class ExperimentalA17OnA16Test {
 
     @Test
     fun deviceReport() {
-        val normal = CompatEvaluator.evaluate(a56)
+        val sdk37Only = listOf(Profiles.A56.copy(choices = Profiles.A56.choices.filter { Images.byId(it.imageId)!!.sdk == 37 }))
+        val normal = CompatEvaluator.evaluate(a56, profiles = sdk37Only)
         assertEquals(Level.WARN, normal.findings.first { it.id == CompatEvaluator.ID_ANDROID_DIFFERS }.level)
         assertTrue(normal.findings.none { it.id == CompatEvaluator.ID_ANDROID_EXPERIMENTAL })
-        val test = CompatEvaluator.evaluate(a56, profiles = tester, a17OnA16 = true)
+        val sdk37Tester = Profiles.withOneUi95OnA16(sdk37Only)
+        val test = CompatEvaluator.evaluate(a56, profiles = sdk37Tester, a17OnA16 = true)
         assertEquals(Level.OK, test.findings.first { it.id == CompatEvaluator.ID_ANDROID_EXPERIMENTAL }.level)
         assertTrue(test.findings.none { it.id == CompatEvaluator.ID_ANDROID_DIFFERS })
         assertTrue(test.findings.none { it.id == "oneui-unseen" })

@@ -2447,10 +2447,10 @@ class StageScriptTest {
             return out
         }
         val s22u = tester.first { it.id == Profiles.S_ULTRA_8450.id }
-        // The shipped script: the S22 Ultra does not run One UI 9.5.
+        // The shipped script (ONEOS_A17_ON_A16=0): refuses the One UI 8 set oneui95-a16 on the S22 Ultra.
         eachShell(shipped) { fr ->
             phone(fr, "SM-S908B", "b0q", "SM8450")
-            refused(Stager(fr, s22u, Images.ID_ONEUI95).begin(), "does not run")
+            refused(Stager(fr, s22u, Images.ID_ONEUI95).begin(), "not the file set")
         }
         // One UI 8.0's table (S22 Ultra, BP2A), core/model's test fixture.
         val a80 = File("../model/src/test/resources/host_installd_oneui80.txt").readText()

@@ -72,12 +72,16 @@ object AppAssets {
         val files = channel?.files?.associate { it.name to it.sha256 } ?: base
         val problems = set.check(ShaList.render(files))
         if (problems.isNotEmpty()) throw Broken(problems.first())
-        if (scripts.keys != RootScript.SCRIPTS.toSet() + INSTALLD_A16) throw Broken("the app's script list is not ${RootScript.SCRIPTS}")
+        val optionalScripts = setOf("guest_vector.bundle")
+        if (scripts.keys - optionalScripts != (RootScript.SCRIPTS.toSet() + INSTALLD_A16) - optionalScripts) {
+            throw Broken("the app's script list is not ${RootScript.SCRIPTS}")
+        }
         val size = sizes(ctx)
         // The installd table of the set's host One UI, staged as host_installd.txt (0.4.66: Android 16 images'
         // sets carry One UI 8.5's codes).
         val installd = scripts.getValue(InstalldExpected.assetName(sdkOf(set)))
-        return (RootScript.SCRIPTS.map { it to if (it == "host_installd.txt") installd else scripts.getValue(it) } +
+        return (RootScript.SCRIPTS.filter { it == "host_installd.txt" || it in scripts }
+            .map { it to if (it == "host_installd.txt") installd else scripts.getValue(it) } +
             set.names.map { it to files.getValue(it) }).map { (n, sha) ->
             // Only a file the channel really replaced (PatchManifest.REPLACEABLE) comes from its source.
             val override = channel?.files?.firstOrNull { it.name == n && it.sha256 != base[n] }

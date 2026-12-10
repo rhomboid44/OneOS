@@ -289,8 +289,13 @@ class CompatEvaluatorTest {
         assertTrue(a24.findings.none { it.level == Level.BLOCK })
         assertEquals(Verdict.WARNING, a24.verdict)
 
-        // Galaxy A56: every system is Android 17, so One UI 8.5 is too old for it, and still "not seen".
-        val a56 = eval(bar("SM-A566B", "a56x", SocProps(manufacturer = "Samsung", model = "s5e8855")))
+        // Galaxy A56: now includes OxygenOS 16 (SDK 36), so One UI 8.5 matches it; when all offered systems are
+        // Android 17, One UI 8.5 is too old for it and still "not seen".
+        val a56OnStock = eval(bar("SM-A566B", "a56x", SocProps(manufacturer = "Samsung", model = "s5e8855")))
+        assertNull(a56OnStock.find("oneui-unseen"))
+        assertTrue(a56OnStock.find(CompatEvaluator.ID_ANDROID_MATCHES)!!.detail.startsWith(oxygen.label))
+        val sdk37Only = listOf(Profiles.A56.copy(choices = Profiles.A56.choices.filter { Images.byId(it.imageId)!!.sdk == 37 }))
+        val a56 = CompatEvaluator.evaluate(bar("SM-A566B", "a56x", SocProps(manufacturer = "Samsung", model = "s5e8855")), profiles = sdk37Only)
         assertEquals(Level.WARN, a56.level("oneui-unseen"))
         val differs = a56.find(CompatEvaluator.ID_ANDROID_DIFFERS)!!
         assertEquals("The systems for this phone need Android 17: update One UI first", differs.title)
